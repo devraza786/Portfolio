@@ -87,6 +87,8 @@ const Contact = () => {
     message: "",
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -97,13 +99,39 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    try {
-      const response = await axios.post("https://api.web3forms.com/submit", {
-        access_key: EMAIL_PASSKEY,
-        ...formData,
-      });
+    if (!EMAIL_PASSKEY) {
+      toast.warn(
+        "Missing VITE_EMAIL_PASSKEY. Add it to your .env and restart the dev server.",
+        {
+          position: "top-right",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: false,
+          theme: "dark",
+          transition: Bounce,
+        }
+      );
+      return;
+    }
 
-      if (response.data.success) {
+    setIsSubmitting(true);
+    try {
+      // Use FormData to match the fetch example and avoid content-type issues
+      const payload = new FormData();
+      payload.append("access_key", EMAIL_PASSKEY);
+      payload.append("name", formData.name);
+      payload.append("email", formData.email);
+      payload.append("message", formData.message);
+
+      const response = await axios.post("https://api.web3forms.com/submit", payload);
+
+      // Debug log for developer troubleshooting
+      // eslint-disable-next-line no-console
+      console.log("Web3Forms response:", response);
+
+      if (response?.data?.success) {
         toast.success("Message sent successfully!", {
           position: "top-right",
           autoClose: 3000,
@@ -116,9 +144,10 @@ const Contact = () => {
         });
         setFormData({ name: "", email: "", message: "" });
       } else {
-        toast.error("Please Enter Correct Data", {
+        const errMsg = response?.data?.message || "Please enter correct data.";
+        toast.error(errMsg, {
           position: "top-right",
-          autoClose: 3000,
+          autoClose: 4000,
           hideProgressBar: false,
           closeOnClick: true,
           pauseOnHover: true,
@@ -128,9 +157,12 @@ const Contact = () => {
         });
       }
     } catch (error) {
-      toast.warn("Something went wrong. Please try again.", {
+      // eslint-disable-next-line no-console
+      console.error("Web3Forms submit error:", error);
+      const detail = error?.response?.data || error.message || "Unknown error";
+      toast.warn(`Submission failed: ${JSON.stringify(detail)}`, {
         position: "top-right",
-        autoClose: 3000,
+        autoClose: 6000,
         hideProgressBar: false,
         closeOnClick: true,
         pauseOnHover: true,
@@ -138,6 +170,8 @@ const Contact = () => {
         theme: "dark",
         transition: Bounce,
       });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -222,7 +256,7 @@ const Contact = () => {
 
           <button
             type="submit"
-            className="btn btn-primary [&]:!max-w-full w-full justify-center"
+            className="btn btn-primary w-full justify-center"
           >
             Submit
           </button>
