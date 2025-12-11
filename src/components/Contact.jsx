@@ -78,6 +78,7 @@ const Contact = () => {
     },
   ];
 
+  // Read Web3Forms access key from Vite environment variables
   const EMAIL_PASSKEY = import.meta.env.VITE_EMAIL_PASSKEY;
 
   const [formData, setFormData] = useState({
