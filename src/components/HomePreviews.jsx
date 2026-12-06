@@ -44,52 +44,30 @@ const DeckCard = ({ project, index }) => {
   const style = { "--tilt": `${tilt}deg`, "--rise": `${rise}px`, "--z": index + 1 };
 
   return (
-    <div className="deck-card" style={style}>
-      <div className="deck-inner">
-        <div className={`${faceBase} ${tint}`}>
-          <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
-            <span className="normal-case underline">{host}</span>
-            <span>[ {number} ]</span>
-          </div>
-          <div className="min-h-0 flex-1 overflow-hidden border border-black/10 bg-white">
-            <img src={project.imgSrc} alt={project.title} loading="lazy" className="h-full w-full object-cover object-top" />
-          </div>
-          <div>
-            <h3 className="font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
-            <p className={`mt-2 font-mono-ui text-[10px] uppercase tracking-wide ${accent}`}>
-              {project.tags.join(" / ")}
-            </p>
-          </div>
+    <a
+      href={project.projectLink}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Visit ${project.title} live site`}
+      className="deck-card"
+      style={style}
+    >
+      <div className={`${faceBase} ${tint}`}>
+        <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
+          <span className="normal-case underline">{host}</span>
+          <span>[ {number} ]</span>
         </div>
-        <div className={`${faceBase} deck-back bg-white`}>
-          <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
-            <span className={accent}>[ {number} ]</span>
-            <span className="text-neutral-500">{host}</span>
-          </div>
-          <p className={`font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em] ${accent}`}>
-            {project.title}
+        <div className="min-h-0 flex-1 overflow-hidden border border-black/10 bg-white">
+          <img src={project.imgSrc} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+        </div>
+        <div>
+          <h3 className="font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
+          <p className={`mt-2 font-mono-ui text-[10px] uppercase tracking-wide ${accent}`}>
+            {project.tags.join(" / ")}
           </p>
-          <div>
-            <ul className="flex flex-wrap gap-2 font-mono-ui text-[10px] uppercase tracking-wide">
-              {project.tags.map((tag) => (
-                <li key={tag} className="border border-black/10 px-2 py-1">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={project.projectLink}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Visit ${project.title} live site`}
-              className={`mt-6 inline-block font-mono-ui text-[11px] uppercase tracking-wide underline ${accent}`}
-            >
-              Visit live site →
-            </a>
-          </div>
         </div>
       </div>
-    </div>
+    </a>
   );
 };
 
