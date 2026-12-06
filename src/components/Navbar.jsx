@@ -7,7 +7,7 @@ const navItems = [
   { index: "02", label: "Services", to: "/#services" },
   { index: "03", label: "Stack", to: "/#stack" },
   { index: "04", label: "About", to: "/about" },
-  { index: "05", label: "Contact", to: "/#contact" },
+  { index: "05", label: "Contact", to: "/contact" },
 ];
 
 const isActive = (to, { pathname, hash }) => {

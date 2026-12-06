@@ -13,7 +13,7 @@ export const sitemap = [
   },
   {
     label: 'Contact me',
-    to: '/#contact'
+    to: '/contact'
   }
 ];
 

@@ -1,281 +1,207 @@
 import { useState } from "react";
 import axios from "axios";
-import { toast, ToastContainer, Bounce } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+
+const channels = [
+  { label: "Email", value: "dev.razaurrehaman@gmail.com", href: "mailto:dev.razaurrehaman@gmail.com" },
+  { label: "GitHub", value: "github.com/Raza-ur-Rehman", href: "https://www.github.com/Raza-ur-Rehman" },
+  { label: "LinkedIn", value: "linkedin.com/in/raza-ur-rehman786", href: "https://www.linkedin.com/in/raza-ur-rehman786/" },
+];
+
+const engagements = ["Web app", "Front-end UI", "API and database", "Bug fix or upgrade", "Other"];
+const timelines = ["ASAP", "1–3 months", "3–6 months", "Just exploring"];
+const stack = ["MongoDB", "Express.js", "React.js", "Node.js"];
+
+const initialForm = { name: "", email: "", engagement: "", timeline: "", message: "" };
+const EMAIL_PASSKEY = import.meta.env.VITE_EMAIL_PASSKEY;
+
+const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500";
+
+const Row = ({ label, children }) => (
+  <div className="grid gap-3 py-5 border-b border-black/10 md:grid-cols-[200px_1fr] md:items-start">
+    <span className={monoLabel}>{label}</span>
+    {children}
+  </div>
+);
+
+const Chips = ({ label, options, value, onSelect }) => (
+  <div role="group" aria-label={label} className="flex flex-wrap gap-2 font-mono-ui text-[11px] uppercase tracking-wide">
+    {options.map((option) => (
+      <button
+        key={option}
+        type="button"
+        aria-pressed={value === option}
+        onClick={() => onSelect(option)}
+        className={
+          "h-8 px-3 border border-black/10 transition-colors " +
+          (value === option ? "bg-spec-ink text-white" : "bg-white text-neutral-600 hover:text-spec-ink")
+        }
+      >
+        {option}
+      </button>
+    ))}
+  </div>
+);
+
 const Contact = () => {
-  const socialLinks = [
-    {
-      href: "https://www.github.com/Raza-ur-Rehman",
-      icon: (
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M12 2C6.48603 2 2 6.48604 2 12C2 17.514 6.48603 22 12 22C17.514 22 22 17.514 22 12C22 6.48604 17.514 2 12 2ZM12 3.5C16.7033 3.5 20.5 7.2967 20.5 12C20.5 15.8327 17.9785 19.0613 14.5 20.126V17.5684C14.5 16.6133 13.9497 15.7943 13.1543 15.3867C13.9276 15.2388 14.6457 14.9454 15.249 14.5309C15.8522 14.1165 16.3232 13.5929 16.6228 13.0037C16.9224 12.4145 17.0421 11.7765 16.9718 11.1429C16.9015 10.5093 16.6434 9.89818 16.2188 9.36035C16.4405 8.67771 16.6883 7.48034 16.0996 6.53809C14.9647 6.53809 14.2323 7.31604 13.8828 7.7998C13.2853 7.60352 12.6459 7.5017 12 7.5C11.3537 7.50057 10.7136 7.60139 10.1152 7.79688C9.76487 7.31289 9.03311 6.53809 7.90039 6.53809C7.22486 7.61941 7.64246 8.78228 7.86621 9.25684C7.41288 9.79235 7.12862 10.4078 7.03781 11.0505C6.94699 11.6931 7.05233 12.3438 7.34478 12.9468C7.63723 13.5498 8.10809 14.087 8.71698 14.5124C9.32587 14.9379 10.0546 15.2389 10.8408 15.3896C10.1877 15.7262 9.69864 16.337 9.54883 17.0781H8.8916C8.2431 17.0781 7.99112 16.8146 7.64062 16.3701C7.29463 15.9256 6.92259 15.6269 6.47559 15.5029C6.23459 15.4774 6.07223 15.6607 6.28223 15.8232C6.99173 16.3062 7.0407 17.0968 7.3252 17.6143C7.5842 18.0803 8.11484 18.5 8.71484 18.5H9.5V20.126C6.02153 19.0613 3.5 15.8327 3.5 12C3.5 7.2967 7.29669 3.5 12 3.5Z"
-            fill="currentColor"
-          />
-        </svg>
-      ),
-      alt: "GitHub",
-    },
-    {
-      href: "https://www.linkedin.com/in/Raza-ur-Rehman786",
-      icon: (
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M5.75 3C4.24011 3 3 4.24011 3 5.75V18.25C3 19.7599 4.24011 21 5.75 21H18.25C19.7599 21 21 19.7599 21 18.25V5.75C21 4.24011 19.7599 3 18.25 3H5.75ZM5.75 4.5H18.25C18.9491 4.5 19.5 5.05089 19.5 5.75V18.25C19.5 18.9491 18.9491 19.5 18.25 19.5H5.75C5.05089 19.5 4.5 18.9491 4.5 18.25V5.75C4.5 5.05089 5.05089 4.5 5.75 4.5ZM7.75 6.5C7.41848 6.5 7.10054 6.6317 6.86612 6.86612C6.6317 7.10054 6.5 7.41848 6.5 7.75C6.5 8.08152 6.6317 8.39946 6.86612 8.63388C7.10054 8.8683 7.41848 9 7.75 9C8.08152 9 8.39946 8.8683 8.63388 8.63388C8.8683 8.39946 9 8.08152 9 7.75C9 7.41848 8.8683 7.10054 8.63388 6.86612C8.39946 6.6317 8.08152 6.5 7.75 6.5ZM7 10C6.7235 10 6.5 10.2235 6.5 10.5V17C6.5 17.2765 6.7235 17.5 7 17.5H8.5C8.7765 17.5 9 17.2765 9 17V10.5C9 10.2235 8.7765 10 8.5 10H7ZM10.5 10C10.2235 10 10 10.2235 10 10.5V17C10 17.2765 10.2235 17.5 10.5 17.5H12C12.2765 17.5 12.5 17.2765 12.5 17V13.25C12.5 12.5605 13.0605 12 13.75 12C14.4395 12 15 12.5605 15 13.25V17C15 17.2765 15.2235 17.5 15.5 17.5H17C17.2765 17.5 17.5 17.2765 17.5 17V13C17.5 11.3455 16.1545 10 14.5 10C13.731 10 13.0315 10.293 12.5 10.7705V10.5C12.5 10.2235 12.2765 10 12 10H10.5Z"
-            fill="currentColor"
-          />
-        </svg>
-      ),
-      alt: "LinkedIn",
-    },
-    {
-      href: "https://x.com",
-      icon: (
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M6.25 3C4.46403 3 3 4.46403 3 6.25V17.75C3 19.536 4.46403 21 6.25 21H17.75C19.536 21 21 19.536 21 17.75V6.25C21 4.46403 19.536 3 17.75 3H6.25ZM6.25 4.5H17.75C18.725 4.5 19.5 5.27497 19.5 6.25V17.75C19.5 18.725 18.725 19.5 17.75 19.5H6.25C5.27497 19.5 4.5 18.725 4.5 17.75V6.25C4.5 5.27497 5.27497 4.5 6.25 4.5ZM6.91406 7L10.7822 12.5283L6.91113 17H7.93262L11.2344 13.1758L13.9102 17H17.1289L13.0127 11.1172L16.5684 7H15.5684L12.5615 10.4717L10.1328 7H6.91406ZM8.46777 7.84766H9.74902L15.5752 16.1523H14.2939L8.46777 7.84766Z"
-            fill="currentColor"
-          />
-        </svg>
-      ),
-      alt: "Twitter X",
-    },
-    {
-      href: "https://www.instagram.com",
-      icon: (
-        <svg
-          width="25"
-          height="24"
-          viewBox="0 0 25 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M8.75 2.5C5.58319 2.5 3 5.08319 3 8.25V15.75C3 18.9164 5.5831 21.5 8.75 21.5H16.25C19.4165 21.5 22 18.9165 22 15.75V8.25C22 5.0831 19.4164 2.5 16.25 2.5H8.75ZM8.75 4H16.25C18.6056 4 20.5 5.8939 20.5 8.25V15.75C20.5 18.1055 18.6055 20 16.25 20H8.75C6.3939 20 4.5 18.1056 4.5 15.75V8.25C4.5 5.89381 6.39381 4 8.75 4ZM17.5 6C16.9475 6 16.5 6.4475 16.5 7C16.5 7.5525 16.9475 8 17.5 8C18.0525 8 18.5 7.5525 18.5 7C18.5 6.4475 18.0525 6 17.5 6ZM12.5 7C9.74759 7 7.5 9.24759 7.5 12C7.5 14.7524 9.74759 17 12.5 17C15.2524 17 17.5 14.7524 17.5 12C17.5 9.24759 15.2524 7 12.5 7ZM12.5 8.5C14.4416 8.5 16 10.0584 16 12C16 13.9416 14.4416 15.5 12.5 15.5C10.5584 15.5 9 13.9416 9 12C9 10.0584 10.5584 8.5 12.5 8.5Z"
-            fill="currentColor"
-          />
-        </svg>
-      ),
-      alt: "Instagram",
-    },
-  ];
-
-  // Read Web3Forms access key from Vite environment variables
-  const EMAIL_PASSKEY = import.meta.env.VITE_EMAIL_PASSKEY;
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
+  const [form, setForm] = useState(initialForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const updateField = (field) => (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
+  const toggleChoice = (field, option) =>
+    setForm((prev) => ({ ...prev, [field]: prev[field] === option ? "" : option }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!EMAIL_PASSKEY) {
-      toast.warn(
-        "Missing VITE_EMAIL_PASSKEY. Add it to your .env and restart the dev server.",
-        {
-          position: "top-right",
-          autoClose: 5000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: false,
-          theme: "dark",
-          transition: Bounce,
-        }
-      );
+      toast.warn("Missing VITE_EMAIL_PASSKEY. Add it to your .env and restart the dev server.");
       return;
     }
 
     setIsSubmitting(true);
     try {
-      // Use FormData to match the fetch example and avoid content-type issues
       const payload = new FormData();
       payload.append("access_key", EMAIL_PASSKEY);
-      payload.append("name", formData.name);
-      payload.append("email", formData.email);
-      payload.append("message", formData.message);
+      payload.append("name", form.name);
+      payload.append("email", form.email);
+      payload.append("engagement", form.engagement);
+      payload.append("timeline", form.timeline);
+      payload.append("message", form.message);
 
       const response = await axios.post("https://api.web3forms.com/submit", payload);
 
-      // Debug log for developer troubleshooting
-      // eslint-disable-next-line no-console
-      console.log("Web3Forms response:", response);
-
       if (response?.data?.success) {
-        toast.success("Message sent successfully!", {
-          position: "top-right",
-          autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: false,
-          theme: "dark",
-          transition: Bounce,
-        });
-        setFormData({ name: "", email: "", message: "" });
+        toast.success("Message sent successfully!");
+        setForm(initialForm);
       } else {
-        const errMsg = response?.data?.message || "Please enter correct data.";
-        toast.error(errMsg, {
-          position: "top-right",
-          autoClose: 4000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: false,
-          theme: "dark",
-          transition: Bounce,
-        });
+        toast.error(response?.data?.message || "Please enter correct data.");
       }
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Web3Forms submit error:", error);
       const detail = error?.response?.data || error.message || "Unknown error";
-      toast.warn(`Submission failed: ${JSON.stringify(detail)}`, {
-        position: "top-right",
-        autoClose: 6000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: false,
-        theme: "dark",
-        transition: Bounce,
-      });
+      toast.warn(`Submission failed: ${JSON.stringify(detail)}`);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section className="section" id="contact">
-      <div className="container lg:grid lg:grid-cols-2 lg:items-stretch">
-        <div className="mb-12 lg:mb-0 lg:flex lg:flex-col">
-          <h2 className="headline_2 lg:max-w-[12ch] reveal-up ">
-            Contact me for collaboration
-          </h2>
+    <div className="px-6 md:px-10 pt-28 pb-24">
+      <p className={monoLabel}>§ 05 — Project intake</p>
+      <h1 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(4rem,10vw,9rem)]">
+        /contact
+      </h1>
 
-          <p className="text-zinc-400 mt-3 mb-8 max-w-[50ch] lg:max-w-[30ch]  reveal-up">
-            Reach out today to discuss your project needs and start
-            collaborating on something amazing!
-          </p>
+      <div className="mt-14 grid border-t border-black/10 lg:grid-cols-[1fr_1.6fr]">
+        <aside className="py-10 lg:pr-12 lg:border-r lg:border-black/10">
+          <p className={monoLabel}>Direct channels</p>
+          <ul className="mt-5 border-t border-black/10">
+            {channels.map(({ label, value, href }) => (
+              <li key={label} className="border-b border-black/10">
+                <a
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="group flex items-center justify-between gap-4 py-4 font-grotesk text-[17px] hover:text-spec-blue"
+                >
+                  <span>{label}</span>
+                  <span className="font-mono-ui text-[12px] text-neutral-500 group-hover:text-spec-blue">
+                    {value} ↗
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
 
-          <div className="flex items-center gap-4 mt-auto reveal-up ">
-            {socialLinks.map(({ href, icon }, key) => (
-              <a
-                key={key}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="w-12 h-12 grid place-items-center ring-inset ring-2 ring-zinc-50/5 rounded-lg transition-[background-color,color] hover:bg-zinc-50 hover:text-zinc-950 active:bg-zinc-50/80"
-              >
-                {icon}
-              </a>
+          <p className={`mt-12 ${monoLabel}`}>Availability</p>
+          <p className="mt-3 font-grotesk text-[22px] leading-tight tracking-[-0.02em]">Open to entry-level roles.</p>
+
+          <p className={`mt-10 ${monoLabel}`}>Core stack</p>
+          <div className="mt-4 flex flex-wrap gap-2 font-mono-ui text-[11px] uppercase tracking-wide">
+            {stack.map((item) => (
+              <span key={item} className="px-3 py-1.5 border border-black/10 text-neutral-700">
+                {item}
+              </span>
             ))}
           </div>
-        </div>
+        </aside>
 
-        <form onSubmit={handleSubmit} className="xl:pl-10 2xl:pl-20 reveal-up border rounded-2xl border-zinc-700 p-6 md:p-8 lg:p-10 bg-zinc-900/50 backdrop-blur-sm">
-          <div className="md:grid md:items-center md:gap-2 md:grid-cols-2">
-            <div className="mb-4">
-              <label htmlFor="name" className="label">
-                Name
-              </label>
+        <form onSubmit={handleSubmit} className="py-10 lg:pl-12">
+          <p className="max-w-[52ch] font-grotesk text-[20px] leading-snug tracking-[-0.01em]">
+            Tell me what you want to build or improve. A short message is enough.
+          </p>
+
+          <div className="mt-8 border-t border-black/10">
+            <Row label="[ A ] Name">
               <input
                 type="text"
-                id="name"
                 name="name"
-                placeholder="Raza Ur Rehman"
-                value={formData.name}
-                onChange={handleChange}
-                className="text-field"
+                aria-label="Name"
+                placeholder="Your name"
+                value={form.name}
+                onChange={updateField("name")}
                 autoComplete="name"
                 required
+                className="w-full bg-transparent font-grotesk text-[17px] outline-none placeholder:text-neutral-400"
               />
-            </div>
-            <div className="mb-4">
-              <label htmlFor="email" className="label">
-                Email
-              </label>
+            </Row>
+            <Row label="[ B ] Email">
               <input
                 type="email"
-                id="email"
                 name="email"
-                placeholder="raza@example.com"
-                value={formData.email}
-                onChange={handleChange}
-                className="text-field"
+                aria-label="Email"
+                placeholder="you@example.com"
+                value={form.email}
+                onChange={updateField("email")}
                 autoComplete="email"
                 required
+                className="w-full bg-transparent font-grotesk text-[17px] outline-none placeholder:text-neutral-400"
               />
-            </div>
+            </Row>
+            <Row label="[ C ] Engagement">
+              <Chips
+                label="Engagement"
+                options={engagements}
+                value={form.engagement}
+                onSelect={(option) => toggleChoice("engagement", option)}
+              />
+            </Row>
+            <Row label="[ D ] Timeline">
+              <Chips
+                label="Timeline"
+                options={timelines}
+                value={form.timeline}
+                onSelect={(option) => toggleChoice("timeline", option)}
+              />
+            </Row>
+            <Row label="[ E ] Brief">
+              <textarea
+                name="message"
+                aria-label="Brief"
+                placeholder="A few sentences is enough."
+                value={form.message}
+                onChange={updateField("message")}
+                required
+                rows={6}
+                className="w-full min-h-[140px] resize-y bg-transparent font-grotesk text-[17px] leading-relaxed outline-none placeholder:text-neutral-400"
+              />
+            </Row>
           </div>
 
-          <div className="mb-4">
-            <label htmlFor="message" className="label">
-              Message
-            </label>
-            <textarea
-              name="message"
-              id="message"
-              placeholder="Hi!"
-              value={formData.message}
-              onChange={handleChange}
-              className="text-field resize-y min-h-32 max-h-80"
-              required
-            ></textarea>
+          <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <p className={monoLabel}>Sent over HTTPS. Never shared.</p>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="h-11 px-6 bg-spec-ink font-mono-ui text-[11px] uppercase tracking-wide text-white transition-opacity disabled:opacity-60"
+            >
+              + {isSubmitting ? "Sending…" : "Submit brief"}
+            </button>
           </div>
-
-          <button
-            type="submit"
-            className="btn btn-primary w-full justify-center"
-          >
-            Submit
-          </button>
         </form>
       </div>
-      <ToastContainer
-        position="top-right"
-        autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick={false}
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-        transition={Bounce}
-      />
-    </section>
+    </div>
   );
 };
 

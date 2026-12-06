@@ -11,6 +11,7 @@ gsap.registerPlugin(useGSAP);
 //****components***
 import { ToastContainer } from "react-toastify"
 import About from "./components/About"
+import Contact from "./components/Contact"
 import Header from "./components/Header"
 import Hero from "./components/Hero"
 import Services from "./components/Services"
@@ -78,6 +79,7 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />
           <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
         </Routes>
       </main>
       <Footer />
