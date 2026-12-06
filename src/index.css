@@ -96,6 +96,40 @@ body {
     @apply opacity-0 translate-y-30  ;
 }
 
+.door-cell {
+    position: relative;
+    isolation: isolate;
+}
+.door-cell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--wash);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+}
+.door-table.is-visible .door-cell::before {
+    clip-path: inset(0 0 0 0);
+}
+.door-arrow {
+    display: inline-block;
+    transition: transform 300ms ease;
+}
+.door-row:hover .door-arrow {
+    transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .door-cell::before {
+        clip-path: inset(0 0 0 0);
+        transition: none;
+    }
+    .door-arrow {
+        transition: none;
+    }
+}
+
 
 
 
