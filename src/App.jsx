@@ -25,8 +25,6 @@ const Home = () => (
   <>
     <Hero />
     <Start />
-    <Services />
-    <Skill />
   </>
 );
 
@@ -77,6 +75,8 @@ const App = () => {
         <ToastContainer />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/stack" element={<Skill />} />
           <Route path="/work" element={<Work />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />

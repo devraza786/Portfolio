@@ -25,7 +25,7 @@ const services = [
 
 const Services = () => {
   return (
-    <section id="services" className="px-6 md:px-10 pt-24 pb-24 border-t border-black/10">
+    <div className="px-6 md:px-10 pt-28 pb-24">
       <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">§ 02 — Services</p>
@@ -38,12 +38,12 @@ const Services = () => {
           <p className="font-grotesk text-[22px] leading-tight tracking-[-0.02em] text-neutral-500">
             Let&apos;s talk.
           </p>
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="mt-5 inline-flex h-10 items-center px-4 bg-spec-blue font-mono-ui text-[11px] uppercase tracking-wide text-white"
           >
             Get in touch →
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -69,7 +69,7 @@ const Services = () => {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 };
 

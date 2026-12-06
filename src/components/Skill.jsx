@@ -8,7 +8,7 @@ const groups = [
 
 const Skill = () => {
   return (
-    <section id="stack" className="px-6 md:px-10 pt-24 pb-24 border-t border-black/10">
+    <div className="px-6 md:px-10 pt-28 pb-24">
       <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">§ 05 — Tech stack</p>
       <h2 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(4rem,10vw,9rem)]">
         /stack
@@ -39,7 +39,7 @@ const Skill = () => {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 };
 

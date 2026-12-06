@@ -8,6 +8,14 @@ export const sitemap = [
     to: '/about'
   },
   {
+    label: 'Services',
+    to: '/services'
+  },
+  {
+    label: 'Stack',
+    to: '/stack'
+  },
+  {
     label: 'Work',
     to: '/work'
   },

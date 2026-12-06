@@ -4,16 +4,11 @@ import PropTypes from "prop-types";
 const navItems = [
   { index: "00", label: "Index", to: "/" },
   { index: "01", label: "Work", to: "/work" },
-  { index: "02", label: "Services", to: "/#services" },
-  { index: "03", label: "Stack", to: "/#stack" },
+  { index: "02", label: "Services", to: "/services" },
+  { index: "03", label: "Stack", to: "/stack" },
   { index: "04", label: "About", to: "/about" },
   { index: "05", label: "Contact", to: "/contact" },
 ];
-
-const isActive = (to, { pathname, hash }) => {
-  const [path, fragment] = to.split("#");
-  return pathname === path && hash === (fragment ? `#${fragment}` : "");
-};
 
 const Navbar = ({ navOpen, onNavigate }) => {
   const location = useLocation();
@@ -28,7 +23,7 @@ const Navbar = ({ navOpen, onNavigate }) => {
       }
     >
       {navItems.map(({ index, label, to }) => {
-        const active = isActive(to, location);
+        const active = location.pathname === to;
         return (
           <Link
             key={to}
