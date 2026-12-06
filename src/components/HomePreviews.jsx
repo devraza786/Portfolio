@@ -1,12 +1,18 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import ProjectCard from "./ProjectCard";
 import { works } from "../utils/Work";
 import { services } from "../utils/Services";
 import { stackGroups } from "../utils/Stack";
 
-const tints = ["bg-spec-mint", "bg-spec-lavender", "bg-spec-peach"];
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500";
+
+const deckPose = [
+  { tilt: -3.4, shift: -5, tint: "bg-spec-mint", accent: "text-spec-green" },
+  { tilt: 2.6, shift: 4, tint: "bg-spec-peach", accent: "text-spec-orange" },
+  { tilt: -1.8, shift: -2.5, tint: "bg-spec-lavender", accent: "text-spec-blue" },
+  { tilt: 3.2, shift: 6, tint: "bg-spec-mint", accent: "text-spec-green" },
+  { tilt: -2.4, shift: -4, tint: "bg-spec-peach", accent: "text-spec-orange" },
+];
 
 const SectionHeader = ({ label, title, to }) => (
   <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -28,20 +34,93 @@ SectionHeader.propTypes = {
   to: PropTypes.string.isRequired,
 };
 
+const DeckCard = ({ project, index }) => {
+  const { tilt, shift, tint, accent } = deckPose[index];
+  const number = String(index + 1).padStart(2, "0");
+  const style = { "--tilt": `${tilt}deg`, "--shift": `${shift}%`, "--z": index + 1 };
+
+  return (
+    <div className="deck-card" style={style}>
+      <div className="deck-inner">
+        <div className={`deck-face border border-black/10 ${tint}`}>
+          <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
+            <span>[ {number} ]</span>
+            <span className="text-neutral-500">Live ↗</span>
+          </div>
+          <div className="aspect-[4/3] overflow-hidden border border-black/10 bg-white">
+            <img src={project.imgSrc} alt={project.title} loading="lazy" className="h-full w-full object-cover" />
+          </div>
+          <div>
+            <h3 className="font-grotesk text-[28px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
+            <p className={`mt-2 font-mono-ui text-[10px] uppercase tracking-wide ${accent}`}>
+              {project.tags.join(" / ")}
+            </p>
+          </div>
+        </div>
+        <div className="deck-face deck-back border border-black/10 bg-white">
+          <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
+            <span className={accent}>[ {number} ]</span>
+            <span className="text-neutral-500">{new URL(project.projectLink).host}</span>
+          </div>
+          <p className={`font-grotesk text-[28px] font-medium leading-tight tracking-[-0.03em] ${accent}`}>
+            {project.title}
+          </p>
+          <div>
+            <ul className="flex flex-wrap gap-2 font-mono-ui text-[10px] uppercase tracking-wide">
+              {project.tags.map((tag) => (
+                <li key={tag} className="border border-black/10 px-2 py-1">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={project.projectLink}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Visit ${project.title} live site`}
+              className={`mt-6 inline-block font-mono-ui text-[11px] uppercase tracking-wide underline ${accent}`}
+            >
+              Visit live site →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+DeckCard.propTypes = {
+  project: PropTypes.shape({
+    imgSrc: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    tags: PropTypes.array.isRequired,
+    projectLink: PropTypes.string.isRequired,
+  }).isRequired,
+  index: PropTypes.number.isRequired,
+};
+
 export const WorkPreview = () => (
-  <section className="px-6 md:px-10 pt-24 pb-24 border-t border-black/10">
-    <SectionHeader label="§ 03 — Selected work" title="/work" to="/work" />
-    <div className="mt-14 grid gap-4 md:grid-cols-3">
-      {works.slice(0, 3).map((project, i) => (
-        <ProjectCard
-          key={project.title}
-          number={String(i + 1).padStart(2, "0")}
-          imgSrc={project.imgSrc}
-          title={project.title}
-          tags={project.tags}
-          projectLink={project.projectLink}
-          tint={tints[i % tints.length]}
-        />
+  <section
+    aria-labelledby="work-preview-heading"
+    className="isolate border-t border-black/10 px-6 pt-8 pb-16 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all md:px-14 md:pt-18 md:pb-36"
+  >
+    <div className="mb-9 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start">
+      <div>
+        <p className={`mb-3 ${monoLabel}`}>§ 03 — Selected work</p>
+        <h2
+          id="work-preview-heading"
+          className="m-0 font-medium leading-none tracking-[-0.03em] text-[44px] md:text-[72px]"
+        >
+          /work
+        </h2>
+      </div>
+      <Link to="/work" className="font-mono-ui text-[11px] uppercase tracking-wide text-spec-blue underline">
+        View full page →
+      </Link>
+    </div>
+    <div className="featured-deck mt-6 md:mt-16">
+      {works.slice(0, deckPose.length).map((project, i) => (
+        <DeckCard key={project.title} project={project} index={i} />
       ))}
     </div>
   </section>
