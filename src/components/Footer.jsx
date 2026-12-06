@@ -1,73 +1,57 @@
 import { sitemap, socials } from "../utils/Footer";
-import { ButtonPrimary } from "./Button";
 
 const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="section">
-      <div className="container">
-        <div className="lg:grid lg:grid-cols-2">
-          <div className="mb-10">
-            <h2 className="headline_1 mb-8 lg:max-w-[12ch]">
-              Let&apos;s work together today!
-            </h2>
-
-            <ButtonPrimary
+    <footer className="bg-spec-ink text-white">
+      <section id="contact" className="px-6 md:px-10 pt-24 pb-20">
+        <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-400">§ 06 — Contact</p>
+        <div className="mt-10 grid gap-12 md:grid-cols-2 md:items-end">
+          <h2 className="font-grotesk font-medium leading-[0.95] tracking-[-0.05em] text-[clamp(3.5rem,8vw,7.5rem)]">
+            Ready when
+            <br />
+            you are.
+          </h2>
+          <div className="flex flex-col gap-8 md:items-end">
+            <div className="grid grid-cols-2 gap-8 font-mono-ui text-[11px] uppercase tracking-wide">
+              <div>
+                <p className="text-neutral-500">Email</p>
+                <a href="mailto:dev.razaurrehaman@gmail.com" className="mt-2 block normal-case tracking-normal text-[13px] hover:underline">
+                  dev.razaurrehaman@gmail.com
+                </a>
+              </div>
+              <div>
+                <p className="text-neutral-500">Availability</p>
+                <p className="mt-2 normal-case tracking-normal text-[13px]">Open to entry-level roles</p>
+              </div>
+            </div>
+            <a
               href="mailto:dev.razaurrehaman@gmail.com"
-              label="Connect"
-              icon="chevron_right"
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-4 lg:pl-20">
-            <div>
-              <p className="mb-2">Sitemap</p>
-              <ul>
-                {sitemap.map(({ label, href }, key) => (
-                  <li key={key}>
-                    <a
-                      href={href}
-                      className="block text-sm text-zinc-400 py-1 transition-colors hover:text-zinc-200"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className="mb-2">Socials</p>
-              <ul>
-                {socials.map(({ label, href }, key) => (
-                  <li key={key}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      className="block text-sm text-zinc-400 py-1 transition-colors hover:text-zinc-200"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+              className="inline-flex h-11 items-center px-5 bg-spec-blue font-mono-ui text-[11px] uppercase tracking-wide text-white"
+            >
+              Send an email →
+            </a>
           </div>
         </div>
+      </section>
 
-        <div className="flex item-center justify-between pt-10 mb-8">
-          <a href="" className="">
-            <img src="/images/logo.svg" alt="logo" width={25} height={25} />
-          </a>
-          <div className="flex items-center px-4">
-            <p className="text-zinc-500 text-sm ">
-              &copy; {year}{" "}
-              <span className="text-zinc-200">
-                Raza-ur-Rehman. All rights reserved.
-              </span>
-            </p>
-          </div>
-        </div>
+      <div className="px-6 md:px-10 py-6 border-t border-white/10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between font-mono-ui text-[10px] uppercase tracking-wide text-neutral-500">
+        <p>
+          &copy; {year} Raza Ur Rehman
+        </p>
+        <nav className="flex flex-wrap gap-x-6 gap-y-2">
+          {sitemap.map(({ label, href }) => (
+            <a key={label} href={href} className="hover:text-white">
+              {label}
+            </a>
+          ))}
+          {socials.map(({ label, href }) => (
+            <a key={label} href={href} target="_blank" rel="noreferrer" className="hover:text-white">
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
   );

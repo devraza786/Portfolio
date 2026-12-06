@@ -3,9 +3,11 @@ import PropTypes from "prop-types";
 
 const navItems = [
   { index: "00", label: "Index", link: "#" },
-  { index: "01", label: "About", link: "#about" },
-  { index: "02", label: "Work", link: "#work" },
-  { index: "03", label: "Contact", link: "#contact" },
+  { index: "01", label: "Work", link: "#work" },
+  { index: "02", label: "Services", link: "#services" },
+  { index: "03", label: "Stack", link: "#stack" },
+  { index: "04", label: "About", link: "#about" },
+  { index: "05", label: "Contact", link: "#contact" },
 ];
 
 const Navbar = ({ navOpen, onNavigate }) => {

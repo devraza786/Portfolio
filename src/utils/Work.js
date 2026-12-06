@@ -26,7 +26,7 @@ export const works = [
   {
     imgSrc: '/images/project-5.jpg',
     title: 'Daily Blogging App',
-    tags: ['BOLG',"Firebase","JS", 'Development'],
+    tags: ['Blog',"Firebase","JS", 'Development'],
     projectLink: 'https://daily-bloging.vercel.app/'
   },
   // {

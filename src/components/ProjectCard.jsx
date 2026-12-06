@@ -1,44 +1,22 @@
 import PropTypes from "prop-types";
 
-const ProjectCard = ({ imgSrc, title, tags, projectLink, classes }) => {
+const ProjectCard = ({ imgSrc, title, tags, projectLink, className }) => {
   return (
-
-
-    <div className={"relative p-4 rounded-2xl bg-zinc-800 hover:inset ring-zinc-50/5 transition-colors" + classes}>
-
-      <figure className="img-box aspect-square rounded-lg mb-4 ">
-
-        <img src={imgSrc} alt={title} loading="lazy" className="img-cover" />
-
-      </figure>
-
-      <div className=" flex items-center justify-between gap-4 ">
-        <div>
-          <h3 className="title-1 mb-3 ">{title}</h3>
-          
-          <div className="flex flex-wrap items-center gap-2">
-            {tags.map((lable, key) => (
-              <span key={key} className="h-8 text-sm text-zinc-400 bg-zinc-50/5 grid items-center px-3 rounded-xl">
-                {lable}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="w-11 h-11 rounded-lg grid place-items-center bg-sky-400 text-zinc-950 shrink-0">
-          <span className="material-symbols-rounded" aria-hidden="true">
-            arrow_outward
-          </span>
-        </div>
+    <a
+      href={projectLink || "#"}
+      target="_blank"
+      rel="noreferrer"
+      className={
+        "block w-full md:w-60 bg-white border border-black/10 rounded-xl overflow-hidden shadow-[0_24px_48px_-24px_rgba(17,17,17,0.35)] transition-transform duration-300 hover:-translate-y-2 " +
+        className
+      }
+    >
+      <img src={imgSrc} alt={title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+      <div className="p-4">
+        <p className="font-grotesk text-[16px] font-medium">{title}</p>
+        <p className="mt-1 font-mono-ui text-[10px] uppercase tracking-wide text-neutral-500">{tags.join(" / ")}</p>
       </div>
-
-
-      <a
-        href={projectLink ? projectLink : "#"}
-        target="_blank"
-        className="absolute inset-0"
-      ></a>
-    </div>
+    </a>
   );
 };
 
@@ -47,7 +25,7 @@ ProjectCard.propTypes = {
   title: PropTypes.string.isRequired,
   tags: PropTypes.array.isRequired,
   projectLink: PropTypes.string,
-  classes: PropTypes.string,
+  className: PropTypes.string,
 };
 
 export default ProjectCard;

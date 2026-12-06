@@ -9,10 +9,11 @@ gsap.registerPlugin(useGSAP);
 //****components***
 import { ToastContainer } from "react-toastify"
 import About from "./components/About"
-import Contact from "./components/Contact"
 import Header from "./components/Header"
 import Hero from "./components/Hero"
+import Services from "./components/Services"
 import Skill from "./components/Skill"
+import Start from "./components/Start"
 import Work from "./components/Work"
 import Footer from "./components/Footer"
 import { element } from 'prop-types';
@@ -48,10 +49,11 @@ const App = () => {
     <main>
       <ToastContainer />
       <Hero />
-      <About />
-      <Skill />
+      <Start />
       <Work />
-      <Contact />
+      <About />
+      <Services />
+      <Skill />
       <Footer />
     </main>
 

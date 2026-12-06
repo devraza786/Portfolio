@@ -18,7 +18,7 @@ html{
 }
 
 body {
-    @apply bg-zinc-900 text-zinc-50 ;
+    @apply bg-white text-spec-ink ;
 }
 
 /* ___________________________ *\
@@ -117,31 +117,3 @@ body {
 .text-field::placeholder {
     @apply text-zinc-400 ;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
