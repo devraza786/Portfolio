@@ -8,7 +8,7 @@ const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral
 
 const deckPose = [
   { tilt: -3, rise: 12, tint: "bg-spec-mint", accent: "text-spec-green" },
-  { tilt: 1.5, rise: -4, tint: "bg-white", accent: "text-spec-blue" },
+  { tilt: 1.5, rise: -4, tint: "bg-white", accent: "text-spec-blue", flip: false },
   { tilt: -1, rise: -10, tint: "bg-spec-lavender", accent: "text-spec-blue" },
   { tilt: 2.5, rise: -6, tint: "bg-spec-mint", accent: "text-spec-green" },
   { tilt: -2.5, rise: 6, tint: "bg-spec-peach", accent: "text-spec-orange" },
@@ -38,13 +38,13 @@ const faceBase =
   "deck-face flex flex-col p-4 overflow-hidden border border-[#d9dadd] font-grotesk text-base leading-6 text-spec-ink shadow-2xl cursor-pointer";
 
 const DeckCard = ({ project, index }) => {
-  const { tilt, rise, tint, accent } = deckPose[index];
+  const { tilt, rise, tint, accent, flip = true } = deckPose[index];
   const number = String(index + 1).padStart(2, "0");
   const host = new URL(project.projectLink).host;
   const style = { "--tilt": `${tilt}deg`, "--rise": `${rise}px`, "--z": index + 1 };
 
   return (
-    <div className="deck-card" style={style}>
+    <div className={flip ? "deck-card" : "deck-card deck-card-static"} style={style}>
       <div className="deck-inner">
         <div className={`${faceBase} ${tint}`}>
           <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
@@ -55,39 +55,55 @@ const DeckCard = ({ project, index }) => {
             <img src={project.imgSrc} alt={project.title} loading="lazy" className="h-full w-full object-cover object-top" />
           </div>
           <div>
-            <h3 className="font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
+            <h3 className="font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em]">
+              {flip ? (
+                project.title
+              ) : (
+                <a
+                  href={project.projectLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Visit ${project.title} live site`}
+                  className="hover:underline"
+                >
+                  {project.title}
+                </a>
+              )}
+            </h3>
             <p className={`mt-2 font-mono-ui text-[10px] uppercase tracking-wide ${accent}`}>
               {project.tags.join(" / ")}
             </p>
           </div>
         </div>
-        <div className={`${faceBase} deck-back bg-white`}>
-          <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
-            <span className={accent}>[ {number} ]</span>
-            <span className="text-neutral-500">{host}</span>
+        {flip && (
+          <div className={`${faceBase} deck-back bg-white`}>
+            <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
+              <span className={accent}>[ {number} ]</span>
+              <span className="text-neutral-500">{host}</span>
+            </div>
+            <p className={`font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em] ${accent}`}>
+              {project.title}
+            </p>
+            <div>
+              <ul className="flex flex-wrap gap-2 font-mono-ui text-[10px] uppercase tracking-wide">
+                {project.tags.map((tag) => (
+                  <li key={tag} className="border border-black/10 px-2 py-1">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={project.projectLink}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Visit ${project.title} live site`}
+                className={`mt-6 inline-block font-mono-ui text-[11px] uppercase tracking-wide underline ${accent}`}
+              >
+                Visit live site →
+              </a>
+            </div>
           </div>
-          <p className={`font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em] ${accent}`}>
-            {project.title}
-          </p>
-          <div>
-            <ul className="flex flex-wrap gap-2 font-mono-ui text-[10px] uppercase tracking-wide">
-              {project.tags.map((tag) => (
-                <li key={tag} className="border border-black/10 px-2 py-1">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={project.projectLink}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Visit ${project.title} live site`}
-              className={`mt-6 inline-block font-mono-ui text-[11px] uppercase tracking-wide underline ${accent}`}
-            >
-              Visit live site →
-            </a>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );
