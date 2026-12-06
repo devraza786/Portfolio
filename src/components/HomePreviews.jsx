@@ -7,11 +7,11 @@ import { stackGroups } from "../utils/Stack";
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500";
 
 const deckPose = [
-  { tilt: -3.4, shift: -5, tint: "bg-spec-mint", accent: "text-spec-green" },
-  { tilt: 2.6, shift: 4, tint: "bg-spec-peach", accent: "text-spec-orange" },
-  { tilt: -1.8, shift: -2.5, tint: "bg-spec-lavender", accent: "text-spec-blue" },
-  { tilt: 3.2, shift: 6, tint: "bg-spec-mint", accent: "text-spec-green" },
-  { tilt: -2.4, shift: -4, tint: "bg-spec-peach", accent: "text-spec-orange" },
+  { tilt: -3, rise: 12, tint: "bg-spec-mint", accent: "text-spec-green" },
+  { tilt: 1.5, rise: -4, tint: "bg-white", accent: "text-spec-blue" },
+  { tilt: -1, rise: -10, tint: "bg-spec-lavender", accent: "text-spec-blue" },
+  { tilt: 2.5, rise: -6, tint: "bg-spec-mint", accent: "text-spec-green" },
+  { tilt: -2.5, rise: 6, tint: "bg-spec-peach", accent: "text-spec-orange" },
 ];
 
 const SectionHeader = ({ label, title, to }) => (
@@ -38,23 +38,24 @@ const faceBase =
   "deck-face flex flex-col p-4 overflow-hidden border border-black/15 font-grotesk text-base leading-normal text-spec-ink shadow-2xl cursor-pointer transition-shadow duration-150";
 
 const DeckCard = ({ project, index }) => {
-  const { tilt, shift, tint, accent } = deckPose[index];
+  const { tilt, rise, tint, accent } = deckPose[index];
   const number = String(index + 1).padStart(2, "0");
-  const style = { "--tilt": `${tilt}deg`, "--shift": `${shift}%`, "--z": index + 1 };
+  const host = new URL(project.projectLink).host;
+  const style = { "--tilt": `${tilt}deg`, "--rise": `${rise}px`, "--z": index + 1 };
 
   return (
     <div className="deck-card" style={style}>
       <div className="deck-inner">
         <div className={`${faceBase} ${tint}`}>
           <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
+            <span className="normal-case underline">{host}</span>
             <span>[ {number} ]</span>
-            <span className="text-neutral-500">Live ↗</span>
           </div>
-          <div className="aspect-[4/3] overflow-hidden border border-black/10 bg-white">
-            <img src={project.imgSrc} alt={project.title} loading="lazy" className="h-full w-full object-cover" />
+          <div className="min-h-0 flex-1 overflow-hidden border border-black/10 bg-white">
+            <img src={project.imgSrc} alt={project.title} loading="lazy" className="h-full w-full object-cover object-top" />
           </div>
           <div>
-            <h3 className="font-grotesk text-[28px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
+            <h3 className="font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
             <p className={`mt-2 font-mono-ui text-[10px] uppercase tracking-wide ${accent}`}>
               {project.tags.join(" / ")}
             </p>
@@ -63,9 +64,9 @@ const DeckCard = ({ project, index }) => {
         <div className={`${faceBase} deck-back bg-white`}>
           <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
             <span className={accent}>[ {number} ]</span>
-            <span className="text-neutral-500">{new URL(project.projectLink).host}</span>
+            <span className="text-neutral-500">{host}</span>
           </div>
-          <p className={`font-grotesk text-[28px] font-medium leading-tight tracking-[-0.03em] ${accent}`}>
+          <p className={`font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em] ${accent}`}>
             {project.title}
           </p>
           <div>
@@ -109,7 +110,7 @@ export const WorkPreview = () => (
   >
     <div className="mb-9 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start">
       <div>
-        <p className={`mb-3 ${monoLabel}`}>§ 03 — Selected work</p>
+        <p className={`mb-3 ${monoLabel}`}>01 — Featured projects</p>
         <h2
           id="work-preview-heading"
           className="m-0 font-medium leading-none tracking-[-0.03em] text-[44px] md:text-[72px]"
@@ -118,10 +119,10 @@ export const WorkPreview = () => (
         </h2>
       </div>
       <Link to="/work" className="font-mono-ui text-[11px] uppercase tracking-wide text-spec-blue underline">
-        View full page →
+        Show all {works.length} →
       </Link>
     </div>
-    <div className="featured-deck mt-6 md:mt-16">
+    <div className="featured-deck mt-4 md:mt-10">
       {works.slice(0, deckPose.length).map((project, i) => (
         <DeckCard key={project.title} project={project} index={i} />
       ))}
