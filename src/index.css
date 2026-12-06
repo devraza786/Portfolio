@@ -116,7 +116,7 @@ body {
     display: inline-block;
     transition: transform 300ms ease;
 }
-.door-row:hover .door-arrow {
+.door-group:hover .door-arrow {
     transform: translateX(4px);
 }
 

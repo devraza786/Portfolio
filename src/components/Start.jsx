@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide";
@@ -9,60 +9,69 @@ const tones = {
   orange: { wash: "var(--color-spec-peach)", text: "text-spec-orange", chip: "bg-spec-peach text-spec-orange" },
 };
 
-const rows = [
+const groups = [
   {
-    need: "I want a web app for my business",
-    offer: "Full-stack build",
-    lead: "React + Express",
-    body: "A React front end with a Node.js and Express API behind it.",
-    stack: "React / Node / Express",
+    label: "Full-stack builds",
     to: "/services",
     tone: "blue",
+    rows: [
+      {
+        need: "I want a web app for my business",
+        offer: "Full-stack build",
+        lead: "React + Express",
+        body: "A React front end with a Node.js and Express API behind it.",
+        to: "/services",
+      },
+      {
+        need: "I need a small, focused tool",
+        offer: "Single-purpose app",
+        lead: "Simple and fast",
+        body: "A JavaScript app built around one job, with a clean interface.",
+        to: "/services",
+      },
+    ],
   },
   {
-    need: "I need a small, focused tool",
-    offer: "Single-purpose app",
-    lead: "Simple and fast",
-    body: "A JavaScript app built around one job, with a clean interface.",
-    stack: "JavaScript / API",
-    to: "/services",
-    tone: "blue",
-  },
-  {
-    need: "I need an API and a database",
-    offer: "API and data layer",
-    lead: "Planned first",
-    body: "Express.js routes backed by MongoDB, with the data shape planned first.",
-    stack: "Express / MongoDB",
+    label: "APIs & responsive UI",
     to: "/stack",
     tone: "green",
+    rows: [
+      {
+        need: "I need an API and a database",
+        offer: "API and data layer",
+        lead: "Planned first",
+        body: "Express.js routes backed by MongoDB, with the data shape planned first.",
+        to: "/stack",
+      },
+      {
+        need: "I need a site that works on mobile",
+        offer: "Responsive interface",
+        lead: "Works on any screen",
+        body: "Layouts built with React and Tailwind CSS.",
+        to: "/work",
+      },
+    ],
   },
   {
-    need: "I need a site that works on mobile",
-    offer: "Responsive interface",
-    lead: "Works on any screen",
-    body: "Layouts built with React and Tailwind CSS.",
-    stack: "React / Tailwind",
-    to: "/work",
-    tone: "green",
-  },
-  {
-    need: "I want something live quickly",
-    offer: "Quick deployment",
-    lead: "Live fast",
-    body: "Deployment to Vercel, Netlify or GitHub Pages once the build is ready.",
-    stack: "Deployment",
-    to: "/services",
+    label: "Launch & hiring",
+    to: "/contact",
     tone: "orange",
-  },
-  {
-    need: "I am hiring for an entry-level role",
-    offer: "Developer hire",
-    lead: "Open to work",
-    body: "A developer who learns quickly and wants to grow with an experienced team.",
-    stack: "Open to work",
-    to: "/about",
-    tone: "orange",
+    rows: [
+      {
+        need: "I want something live quickly",
+        offer: "Quick deployment",
+        lead: "Live fast",
+        body: "Deployment to Vercel, Netlify or GitHub Pages once the build is ready.",
+        to: "/services",
+      },
+      {
+        need: "I am hiring for an entry-level role",
+        offer: "Developer hire",
+        lead: "Open to work",
+        body: "A developer who learns quickly and wants to grow with an experienced team.",
+        to: "/about",
+      },
+    ],
   },
 ];
 
@@ -74,44 +83,54 @@ const headers = [
 
 const cellBase = "px-4 py-3 border-b border-black/10 md:py-4.5";
 
-const DoorRow = ({ row, index }) => {
-  const { need, offer, lead, body, stack, to, tone } = row;
+const rowOffset = (index) => 2 + groups.slice(0, index).reduce((sum, group) => sum + group.rows.length, 0);
+
+const DoorGroup = ({ group, index }) => {
+  const { label, to, tone, rows } = group;
   const { wash, text, chip } = tones[tone];
-  const style = { "--wash": wash, "--delay": `${index * 110}ms` };
+  const style = { "--wash": wash, "--delay": `${index * 220}ms` };
+  const gridRow = `${rowOffset(index)} / span ${rows.length}`;
 
   return (
-    <div className="door-row contents">
-      <Link to={to} style={style} className={`door-cell ${cellBase} font-semibold md:border-r`}>
-        {need}
-      </Link>
+    <div className="door-group contents">
+      {rows.map((row) => (
+        <Fragment key={row.need}>
+          <Link to={row.to} className={`${cellBase} font-semibold md:border-r`}>
+            {row.need}
+          </Link>
+          <Link to={row.to} tabIndex={-1} className={`${cellBase} text-right md:border-r md:text-left ${text}`}>
+            {row.offer}
+            <div className="mt-1.5 hidden text-[13px] leading-[1.5] font-normal text-neutral-700 md:block">
+              <p className="text-spec-ink">
+                <span className={`px-1 font-semibold ${chip}`}>{row.lead}</span>
+              </p>
+              <p className="mt-1">{row.body}</p>
+            </div>
+          </Link>
+          <Link
+            to={to}
+            tabIndex={-1}
+            style={style}
+            className="door-cell col-span-2 block border-b border-black/10 px-4 py-3 font-mono-ui text-[11px] tracking-[0.02em] text-neutral-500 md:hidden"
+          >
+            {label}
+          </Link>
+        </Fragment>
+      ))}
       <Link
         to={to}
         tabIndex={-1}
-        style={style}
-        className={`door-cell ${cellBase} text-right md:border-r md:text-left ${text}`}
+        style={{ ...style, gridColumn: 3, gridRow }}
+        className="door-cell hidden items-center border-b border-black/10 px-4 py-4.5 font-mono-ui text-[11px] tracking-[0.02em] text-neutral-500 md:flex md:border-r"
       >
-        {offer}
-        <div className="mt-1.5 hidden text-[13px] leading-[1.5] font-normal text-neutral-700 md:block">
-          <p className="text-spec-ink">
-            <span className={`px-1 font-semibold ${chip}`}>{lead}</span>
-          </p>
-          <p className="mt-1">{body}</p>
-        </div>
-      </Link>
-      <Link
-        to={to}
-        tabIndex={-1}
-        style={style}
-        className={`door-cell ${cellBase} col-span-2 font-mono-ui text-[11px] tracking-[0.02em] text-neutral-500 md:col-span-1 md:border-r md:flex md:items-center`}
-      >
-        {stack}
+        {label}
       </Link>
       <Link
         to={to}
         tabIndex={-1}
         aria-hidden="true"
-        style={style}
-        className={`door-cell ${cellBase} hidden items-center justify-center text-neutral-500 md:flex`}
+        style={{ ...style, gridColumn: 4, gridRow }}
+        className="door-cell hidden items-center justify-center border-b border-black/10 text-neutral-500 md:flex"
       >
         <span className="door-arrow">→</span>
       </Link>
@@ -170,8 +189,8 @@ const Start = () => {
         ))}
         <div className="hidden border-b border-black/10 bg-white md:block" />
 
-        {rows.map((row, index) => (
-          <DoorRow key={row.need} row={row} index={index} />
+        {groups.map((group, index) => (
+          <DoorGroup key={group.label} group={group} index={index} />
         ))}
       </div>
     </section>
