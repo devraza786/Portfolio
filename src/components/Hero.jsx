@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const stats = [
   { label: "Years", value: "12", suffix: "", caption: "Years in operation", color: "text-spec-ink" },
   { label: "Clients", value: "50", suffix: "+", caption: "Clients shipped", color: "text-spec-blue" },
@@ -10,37 +12,39 @@ const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide";
 
 const Hero = () => {
   return (
-    <section className="bg-white text-spec-ink font-grotesk pt-11">
-      <div className="spec-grid-lines relative lg:grid lg:grid-cols-12">
+    <section className="bg-white text-spec-ink pt-11">
+      <div className="spec-grid-lines relative">
         <div className="absolute left-0 bottom-12 hidden md:flex flex-col gap-[7px]" aria-hidden="true">
           <span className="w-1 h-[27px] bg-spec-orange" />
           <span className="w-1 h-[27px] bg-spec-blue" />
           <span className="w-1 h-[27px] bg-spec-green" />
         </div>
 
-        <div className="lg:col-span-9 px-6 md:px-10 pt-12 lg:pt-[70px] pb-10 lg:pb-11">
-          <p className={`${monoLabel} text-neutral-500`}>§ 00 — Raza Ur Rehman</p>
-          <h1 className="mt-6 font-medium leading-[1.06] tracking-[-0.035em] text-[clamp(2.75rem,5.4vw,5.5rem)]">
-            MERN Stack Developer.
-          </h1>
-          <p className="mt-6 lg:mt-9 font-normal tracking-[-0.03em] leading-none text-[clamp(1.75rem,2.6vw,2.4rem)]">
-            Building dynamic web apps
-          </p>
-        </div>
-
-        <div className="lg:col-span-3 px-6 md:px-10 lg:px-5 pb-12 lg:pt-[96px] lg:pb-0">
-          <p className={`${monoLabel} text-[10px] text-neutral-500`}>Abstract</p>
-          <p className="mt-2.5 text-[13px] leading-[1.55] text-neutral-700 max-w-[300px]">
-            Self-motivated developer skilled in MongoDB, Express.js, React.js, and Node.js. I build everything from small
-            projects to full-stack systems, and I am looking for an entry-level role to grow with a team.
-          </p>
-          <a
-            href="#contact"
-            className="mt-5 inline-flex h-8 items-stretch font-mono-ui text-[10px] uppercase tracking-wide text-white"
-          >
-            <span className="grid place-items-center w-[26px] bg-spec-blue">→</span>
-            <span className="flex items-center px-3 bg-spec-ink">Contact me</span>
-          </a>
+        <div className="relative z-10 px-6 py-8 md:px-14 md:py-20 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all">
+          <p className={`${monoLabel} mb-8 text-neutral-500`}>§ 00 — Raza Ur Rehman</p>
+          <div className="grid gap-10 lg:grid-cols-[3fr_1fr] lg:gap-20">
+            <h1 className="m-0 font-medium leading-[0.94] tracking-[-0.04em] text-[48px] md:text-[96px] lg:text-[120px]">
+              MERN Stack
+              <br />
+              Developer.
+              <br />
+              <span className="text-[24px] md:text-[48px] lg:text-[60px]">Building dynamic web apps</span>
+            </h1>
+            <div className="border-l border-black/10 pl-6 lg:ml-2">
+              <p className={`${monoLabel} text-neutral-500`}>Abstract</p>
+              <p className="mt-3 text-[14px] leading-[1.6]">
+                Self-motivated developer skilled in MongoDB, Express.js, React.js, and Node.js. I build everything from
+                small projects to full-stack systems, and I am looking for an entry-level role to grow with a team.
+              </p>
+              <Link
+                to="/contact"
+                className="mt-6 flex w-full items-center font-mono-ui text-[12px] md:inline-flex md:w-auto"
+              >
+                <span className="bg-spec-blue px-3.5 py-3 text-white">→</span>
+                <span className="flex-1 bg-spec-ink px-4.5 py-3 text-center text-white md:flex-none">CONTACT ME</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
 
