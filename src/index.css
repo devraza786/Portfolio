@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@theme {
+    --font-grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-mono-ui: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --color-spec-ink: #111111;
+    --color-spec-blue: #3b4de8;
+    --color-spec-green: #0b7a55;
+    --color-spec-orange: #b4540a;
+}
+
 /* ___________________________ *\
  * BASE STYLES
 \* ___________________________ */
@@ -10,8 +19,6 @@ html{
 
 body {
     @apply bg-zinc-900 text-zinc-50 ;
-    max-width: 1200px;
-    margin: 0 auto;
 }
 
 /* ___________________________ *\
@@ -56,6 +63,10 @@ body {
 .img-cover {
     @apply w-full h-full object-cover ;
 }
+.spec-grid-lines {
+    background-image: linear-gradient(to left, rgba(17, 17, 17, 0.07) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+}
 .section {
     @apply pt-20 lg:pt-32
 }
@@ -72,30 +83,6 @@ body {
 /* ___________________________ *\
  * COMPONENTS
 \* ___________________________ */
-
-/* Menu btn */
-
-.menu-btn {
-    @apply w-10 h-10 grid place-items-center bg-zinc-50/10 rounded-xl ring-inset ring-1 ring-zinc-50/[0.02] backdrop-blur-2xl hover:bg-zinc-50/15 transition-[transform,background-color] active:scale-95 ;
-}
-
-/* Navbar */
-.navbar {
-    @apply absolute top-full mt-2 right-0 min-w-40 p-2 bg-zinc-100/10 rounded-2xl ring-inset ring-1 ring-zinc-50/5 scale-90 isolate blur-xl opacity-0 invisible transition-[opacity,transform,filter] ease-in-out duration-300 md:static md:flex md:items-center md:mt-0 md:scale-100 md:opacity-100 md:visible md:blur-none md:bg-transparent backdrop-blur-3xl ;
-}
-.navbar.active {
-    @apply scale-100 opacity-100 visible blur-none ease-in-out duration-300 ;
-}
-
-.nav-link {
-   @apply grid items-center h-9  px-4 text-sm font-medium tracking-wide text-zinc-50/90 hover:text-sky-400 transition-colors duration-300 ;
-}
-.nav-link.active {
-   @apply text-zinc-900 duration-400;
-}
-.navbar .active-box {
-    @apply absolute top-2 left-2 right-2 h-9  bg-zinc-50 rounded-lg -z-10 transition-[top,left] duration-400 ease-in-out;
-}
 
 /* Button */
 

@@ -1,81 +1,48 @@
-/**
- * Node module
- */
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import PropTypes from "prop-types";
 
-const Navbar = ({ navOpen }) => {
-  const lastActiveLink = useRef();
-  const activeBox = useRef();
+const navItems = [
+  { index: "00", label: "Index", link: "#" },
+  { index: "01", label: "About", link: "#about" },
+  { index: "02", label: "Work", link: "#work" },
+  { index: "03", label: "Contact", link: "#contact" },
+];
 
-  const initActiveBox = () => {
-    activeBox.current.style.top = lastActiveLink.current.offsetTop + "px";
-    activeBox.current.style.left = lastActiveLink.current.offsetLeft + "px";
-    activeBox.current.style.width = lastActiveLink.current.offsetWidth + "px";
-    activeBox.current.style.height = lastActiveLink.current.offsetHeight + "px";
-  };
+const Navbar = ({ navOpen, onNavigate }) => {
+  const [active, setActive] = useState(0);
 
-  useEffect(initActiveBox, []);
-  window.addEventListener("resize", initActiveBox);
-
-  const activeCurrentLink = (e) => {
-    lastActiveLink.current?.classList.remove("active");
-    e.target.classList.add("active");
-    lastActiveLink.current = e.target;
-
-    activeBox.current.style.top = e.target.offsetTop + "px";
-    activeBox.current.style.left = e.target.offsetLeft + "px";
-    activeBox.current.style.width = e.target.offsetWidth + "px";
-    activeBox.current.style.height = e.target.offsetHeight + "px";
-  };
-
-  const navItems = [
-    {
-      label: "Home",
-      link: "#",
-      className: "nav-link active",
-      ref: lastActiveLink,
-    },
-    {
-      label: "About",
-      link: "#about",
-      className: "nav-link",
-    },
-    {
-      label: "Work",
-      link: "#work",
-      className: "nav-link",
-    },
-    // {
-    //   label: "Reviews",
-    //   link: "#reviews",
-    //   className: "nav-link",
-    // },
-    {
-      label: "Contact",
-      link: "#contact",
-      className: "nav-link md:hidden",
-    },
-  ];
   return (
-    <nav className={" navbar  " + (navOpen ? "active" : "")}>
-      {navItems.map(({ label, link, className, ref }, index) => (
+    <nav
+      className={
+        "font-mono-ui text-[11px] uppercase tracking-wide bg-white " +
+        "max-md:absolute max-md:top-full max-md:left-0 max-md:w-full max-md:flex-col max-md:border-b max-md:border-black/10 " +
+        (navOpen ? "max-md:flex " : "max-md:hidden ") +
+        "md:flex md:h-full"
+      }
+    >
+      {navItems.map(({ index, label, link }, i) => (
         <a
+          key={link}
           href={link}
-          key={index}
-          ref={ref}
-          className={className}
-          onClick={activeCurrentLink}
+          onClick={() => {
+            setActive(i);
+            onNavigate?.();
+          }}
+          className={
+            "flex items-center gap-1.5 px-5 h-11 md:h-full whitespace-pre border-black/10 max-md:border-t md:border-r transition-colors hover:text-spec-ink " +
+            (active === i ? "font-bold text-spec-ink" : "text-neutral-500")
+          }
         >
-          {label}
+          <span>[ {index} ]</span>
+          <span>{label}</span>
         </a>
       ))}
-      <div className="active-box" ref={activeBox}></div>
     </nav>
   );
 };
 
 Navbar.propTypes = {
   navOpen: PropTypes.bool.isRequired,
+  onNavigate: PropTypes.func,
 };
 export default Navbar;
