@@ -172,6 +172,7 @@ body {
     gap: 16px;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+    transition: box-shadow 0.15s;
 }
 .deck-back {
     transform: rotateY(180deg);

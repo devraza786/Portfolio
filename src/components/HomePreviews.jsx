@@ -35,7 +35,7 @@ SectionHeader.propTypes = {
 };
 
 const faceBase =
-  "deck-face flex flex-col p-4 overflow-hidden border border-black/15 font-grotesk text-base leading-normal text-spec-ink shadow-2xl cursor-pointer transition-shadow duration-150";
+  "deck-face flex flex-col p-4 overflow-hidden border border-[#d9dadd] font-grotesk text-base leading-6 text-spec-ink shadow-2xl cursor-pointer";
 
 const DeckCard = ({ project, index }) => {
   const { tilt, rise, tint, accent } = deckPose[index];
