@@ -19,12 +19,18 @@ import Skill from "./components/Skill"
 import Start from "./components/Start"
 import Work from "./components/Work"
 import Footer from "./components/Footer"
+import { AboutPreview, ContactPreview, ServicesPreview, StackPreview, WorkPreview } from "./components/HomePreviews"
 import { element } from 'prop-types';
 
 const Home = () => (
   <>
     <Hero />
     <Start />
+    <WorkPreview />
+    <ServicesPreview />
+    <StackPreview />
+    <AboutPreview />
+    <ContactPreview />
   </>
 );
 

@@ -1,10 +1,5 @@
 import { skillItem } from "../utils/Skill";
-
-const groups = [
-  { title: "Languages & markup", items: ["HTML5", "CSS", "JavaScript"] },
-  { title: "Frameworks & libraries", items: ["React", "ExpressJS", "TailwindCSS"] },
-  { title: "Platform & data", items: ["NodeJS", "MongoDB"] },
-];
+import { stackGroups } from "../utils/Stack";
 
 const Skill = () => {
   return (
@@ -15,7 +10,7 @@ const Skill = () => {
       </h2>
 
       <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
-        {groups.map(({ title, items }, i) => (
+        {stackGroups.map(({ title, items }, i) => (
           <div key={title} className={"md:px-6 " + (i > 0 ? "md:border-l border-black/10" : "md:pl-0")}>
             <p className="pb-3 border-b border-black/10 font-mono-ui text-[10px] uppercase tracking-wide text-neutral-500">
               {title}
