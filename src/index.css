@@ -165,7 +165,6 @@ body {
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
-    padding: 20px;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }

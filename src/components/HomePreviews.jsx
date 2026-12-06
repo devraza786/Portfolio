@@ -34,6 +34,9 @@ SectionHeader.propTypes = {
   to: PropTypes.string.isRequired,
 };
 
+const faceBase =
+  "deck-face flex flex-col p-4 overflow-hidden border border-black/15 font-grotesk text-base leading-normal text-spec-ink shadow-2xl cursor-pointer transition-shadow duration-150";
+
 const DeckCard = ({ project, index }) => {
   const { tilt, shift, tint, accent } = deckPose[index];
   const number = String(index + 1).padStart(2, "0");
@@ -42,7 +45,7 @@ const DeckCard = ({ project, index }) => {
   return (
     <div className="deck-card" style={style}>
       <div className="deck-inner">
-        <div className={`deck-face border border-black/10 ${tint}`}>
+        <div className={`${faceBase} ${tint}`}>
           <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
             <span>[ {number} ]</span>
             <span className="text-neutral-500">Live ↗</span>
@@ -57,7 +60,7 @@ const DeckCard = ({ project, index }) => {
             </p>
           </div>
         </div>
-        <div className="deck-face deck-back border border-black/10 bg-white">
+        <div className={`${faceBase} deck-back bg-white`}>
           <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
             <span className={accent}>[ {number} ]</span>
             <span className="text-neutral-500">{new URL(project.projectLink).host}</span>
