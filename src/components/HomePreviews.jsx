@@ -113,10 +113,14 @@ export const ServicesPreview = () => (
     <SectionHeader label="§ 02 — Services" title="/services" to="/services" />
     <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-4 border-t border-l border-black/10">
       {services.map(({ title, desc }, i) => (
-        <div key={title} className="p-6 border-r border-b border-black/10">
-          <p className={monoLabel}>[ 0{i + 1} ]</p>
+        <div
+          key={title}
+          className="model-card border-r border-[#d9dadd]"
+          style={{ "--in-delay": `${i * 110}ms` }}
+        >
+          <p className="font-mono-ui text-[11px] uppercase tracking-wide text-ink/60">[ 0{i + 1} ]</p>
           <h3 className="mt-4 font-grotesk text-[22px] font-medium tracking-[-0.03em]">{title}</h3>
-          <p className="mt-3 text-[14px] leading-relaxed text-neutral-700">{desc}</p>
+          <p className="mt-3 text-[14px] leading-relaxed text-ink/75">{desc}</p>
         </div>
       ))}
     </div>

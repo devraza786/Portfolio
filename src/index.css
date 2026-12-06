@@ -14,6 +14,7 @@
     --color-spec-peach: #fbeedd;
     --color-ink: #0e1012;
     --color-magenta-soft: #fbeefc;
+    --color-green-soft: #e6f7f1;
     --font-body: "Space Grotesk", Söhne, "GT America", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -166,9 +167,44 @@ body {
     transition: box-shadow 0.15s;
 }
 
+.model-card {
+    display: block;
+    padding: 32px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--color-ink);
+    background-color: var(--color-green-soft);
+    background-image: linear-gradient(
+        135deg,
+        rgb(230, 247, 241) 0px,
+        rgb(230, 247, 241) 49%,
+        rgb(255, 255, 255) 51%,
+        rgb(255, 255, 255) 100%
+    );
+    background-size: 400% 400%;
+    border-bottom: 1px solid #d9dadd;
+    cursor: crosshair;
+    transition: all;
+    animation: model-fill 0.9s cubic-bezier(0.33, 0.9, 0.3, 1) var(--in-delay, 0ms) forwards;
+}
+
+@keyframes model-fill {
+    from {
+        background-position: 100% 100%;
+    }
+    to {
+        background-position: 0% 0%;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .deck-card {
         transition: none;
+    }
+    .model-card {
+        animation: none;
     }
 }
 
