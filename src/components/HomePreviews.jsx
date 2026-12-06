@@ -7,11 +7,11 @@ import { stackGroups } from "../utils/Stack";
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500";
 
 const deckPose = [
-  { tilt: -3, rise: 12, tint: "bg-spec-mint", accent: "text-spec-green" },
-  { tilt: 1.5, rise: -4, tint: "bg-white", accent: "text-spec-blue" },
-  { tilt: -1, rise: -10, tint: "bg-spec-lavender", accent: "text-spec-blue" },
-  { tilt: 2.5, rise: -6, tint: "bg-spec-mint", accent: "text-spec-green" },
-  { tilt: -2.5, rise: 6, tint: "bg-spec-peach", accent: "text-spec-orange" },
+  { tilt: -3, rise: 12, accent: "text-spec-green" },
+  { tilt: 1.5, rise: -4, accent: "text-spec-blue" },
+  { tilt: -1, rise: -10, accent: "text-spec-blue" },
+  { tilt: 2.5, rise: -6, accent: "text-spec-green" },
+  { tilt: -2.5, rise: 6, accent: "text-spec-orange" },
 ];
 
 const SectionHeader = ({ label, title, to }) => (
@@ -35,10 +35,10 @@ SectionHeader.propTypes = {
 };
 
 const faceBase =
-  "deck-face flex flex-col p-4 overflow-hidden border border-[#d9dadd] font-grotesk text-base leading-6 text-spec-ink shadow-2xl cursor-pointer";
+  "deck-face flex flex-col p-4 overflow-hidden border border-[#d9dadd] font-body font-normal text-base leading-6 text-ink bg-magenta-soft shadow-2xl cursor-pointer";
 
 const DeckCard = ({ project, index }) => {
-  const { tilt, rise, tint, accent } = deckPose[index];
+  const { tilt, rise, accent } = deckPose[index];
   const number = String(index + 1).padStart(2, "0");
   const host = new URL(project.projectLink).host;
   const style = { "--tilt": `${tilt}deg`, "--rise": `${rise}px`, "--z": index + 1 };
@@ -52,7 +52,7 @@ const DeckCard = ({ project, index }) => {
       className="deck-card"
       style={style}
     >
-      <div className={`${faceBase} ${tint}`}>
+      <div className={faceBase}>
         <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
           <span className="normal-case underline">{host}</span>
           <span>[ {number} ]</span>

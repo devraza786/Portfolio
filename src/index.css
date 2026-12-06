@@ -12,6 +12,9 @@
     --color-spec-mint: #e3f4ec;
     --color-spec-lavender: #e6e9fb;
     --color-spec-peach: #fbeedd;
+    --color-ink: #0e1012;
+    --color-magenta-soft: #fbeefc;
+    --font-body: "Space Grotesk", Söhne, "GT America", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .dark {
