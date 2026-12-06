@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { sitemap, socials } from "../utils/Footer";
 
 const Footer = () => {
@@ -41,10 +42,10 @@ const Footer = () => {
           &copy; {year} Raza Ur Rehman
         </p>
         <nav className="flex flex-wrap gap-x-6 gap-y-2">
-          {sitemap.map(({ label, href }) => (
-            <a key={label} href={href} className="hover:text-white">
+          {sitemap.map(({ label, to }) => (
+            <Link key={label} to={to} className="hover:text-white">
               {label}
-            </a>
+            </Link>
           ))}
           {socials.map(({ label, href }) => (
             <a key={label} href={href} target="_blank" rel="noreferrer" className="hover:text-white">

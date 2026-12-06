@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const services = [
   {
     title: "Full-stack web apps",
@@ -58,12 +60,12 @@ const Services = () => {
                 </li>
               ))}
             </ul>
-            <a
-              href="#work"
+            <Link
+              to="/work"
               className="mt-6 inline-block font-mono-ui text-[11px] uppercase tracking-wide text-spec-blue hover:underline"
             >
               See projects →
-            </a>
+            </Link>
           </div>
         ))}
       </div>

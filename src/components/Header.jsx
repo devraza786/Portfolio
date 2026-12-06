@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
 
 const Header = () => {
@@ -6,15 +7,15 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 left-0 w-full h-11 z-90 flex items-stretch bg-white text-spec-ink border-b border-black/10">
-      <a
-        href="/"
+      <Link
+        to="/"
         className="flex items-center gap-2 px-5 border-r border-black/10 font-grotesk font-bold text-[17px] tracking-tight"
       >
         <span className="grid place-items-center w-[22px] h-[22px] rounded-full bg-spec-ink">
           <img src="/images/logo.svg" width={9} height={9} alt="" />
         </span>
         RAZA
-      </a>
+      </Link>
 
       <Navbar navOpen={navOpen} onNavigate={() => setNavOpen(false)} />
 

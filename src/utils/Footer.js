@@ -1,19 +1,19 @@
 export const sitemap = [
   {
     label: 'Home',
-    href: '#'
+    to: '/'
   },
   {
     label: 'About',
-    href: '#about'
+    to: '/about'
   },
   {
     label: 'Work',
-    href: '#work'
+    to: '/work'
   },
   {
     label: 'Contact me',
-    href: '#contact'
+    to: '/#contact'
   }
 ];
 

@@ -1,17 +1,22 @@
-import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
 
 const navItems = [
-  { index: "00", label: "Index", link: "#" },
-  { index: "01", label: "Work", link: "#work" },
-  { index: "02", label: "Services", link: "#services" },
-  { index: "03", label: "Stack", link: "#stack" },
-  { index: "04", label: "About", link: "#about" },
-  { index: "05", label: "Contact", link: "#contact" },
+  { index: "00", label: "Index", to: "/" },
+  { index: "01", label: "Work", to: "/work" },
+  { index: "02", label: "Services", to: "/#services" },
+  { index: "03", label: "Stack", to: "/#stack" },
+  { index: "04", label: "About", to: "/about" },
+  { index: "05", label: "Contact", to: "/#contact" },
 ];
 
+const isActive = (to, { pathname, hash }) => {
+  const [path, fragment] = to.split("#");
+  return pathname === path && hash === (fragment ? `#${fragment}` : "");
+};
+
 const Navbar = ({ navOpen, onNavigate }) => {
-  const [active, setActive] = useState(0);
+  const location = useLocation();
 
   return (
     <nav
@@ -22,23 +27,23 @@ const Navbar = ({ navOpen, onNavigate }) => {
         "md:flex md:h-full"
       }
     >
-      {navItems.map(({ index, label, link }, i) => (
-        <a
-          key={link}
-          href={link}
-          onClick={() => {
-            setActive(i);
-            onNavigate?.();
-          }}
-          className={
-            "flex items-center gap-1.5 px-5 h-11 md:h-full whitespace-pre border-black/10 max-md:border-t md:border-r transition-colors hover:text-spec-ink " +
-            (active === i ? "font-bold text-spec-ink" : "text-neutral-500")
-          }
-        >
-          <span>[ {index} ]</span>
-          <span>{label}</span>
-        </a>
-      ))}
+      {navItems.map(({ index, label, to }) => {
+        const active = isActive(to, location);
+        return (
+          <Link
+            key={to}
+            to={to}
+            onClick={() => onNavigate?.()}
+            className={
+              "flex items-center gap-1.5 px-5 h-11 md:h-full whitespace-pre border-black/10 max-md:border-t md:border-r transition-colors hover:text-spec-ink " +
+              (active ? "font-bold text-spec-ink" : "text-neutral-500")
+            }
+          >
+            <span>[ {index} ]</span>
+            <span>{label}</span>
+          </Link>
+        );
+      })}
     </nav>
   );
 };

@@ -1,4 +1,6 @@
 //****node modules***
+import { useEffect } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { ReactLenis, useLenis } from 'lenis/react'
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -17,6 +19,30 @@ import Start from "./components/Start"
 import Work from "./components/Work"
 import Footer from "./components/Footer"
 import { element } from 'prop-types';
+
+const Home = () => (
+  <>
+    <Hero />
+    <Start />
+    <Services />
+    <Skill />
+  </>
+);
+
+const ScrollManager = () => {
+  const lenis = useLenis();
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      lenis?.scrollTo(hash);
+    } else {
+      lenis?.scrollTo(0, { immediate: true });
+    }
+  }, [lenis, pathname, hash]);
+
+  return null;
+};
 
 const App = () => {
 
@@ -43,23 +69,19 @@ const App = () => {
 });
 
   return (
-    <>
-    <ReactLenis root options={{ smooth: true, lerp: 0.1 }} />
-   <Header />
-    <main>
-      <ToastContainer />
-      <Hero />
-      <Start />
-      <Work />
-      <About />
-      <Services />
-      <Skill />
+    <ReactLenis root options={{ smooth: true, lerp: 0.1 }}>
+      <Header />
+      <ScrollManager />
+      <main>
+        <ToastContainer />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/about" element={<About />} />
+        </Routes>
+      </main>
       <Footer />
-    </main>
-
-
-
-    </>
+    </ReactLenis>
   )
 }
 
