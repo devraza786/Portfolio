@@ -141,6 +141,7 @@ body {
     position: relative;
     flex: 0 0 clamp(210px, 20vw, 290px);
     height: 380px;
+    perspective: 1200px;
     z-index: var(--z);
     transform: translateY(var(--rise)) rotate(var(--tilt));
     transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
