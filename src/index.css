@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --font-grotesk: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
     --font-mono-ui: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -10,6 +12,22 @@
     --color-spec-mint: #e3f4ec;
     --color-spec-lavender: #e6e9fb;
     --color-spec-peach: #fbeedd;
+}
+
+.dark {
+    --color-white: #0f0f10;
+    --color-black: #ffffff;
+    --color-spec-ink: #f2f2f2;
+    --color-spec-blue: #7f8dff;
+    --color-spec-green: #5fd3a6;
+    --color-spec-orange: #f0a36a;
+    --color-spec-mint: #173028;
+    --color-spec-lavender: #1d2140;
+    --color-spec-peach: #3a2a1a;
+    --color-neutral-400: #737373;
+    --color-neutral-500: #8c8c8c;
+    --color-neutral-600: #a3a3a3;
+    --color-neutral-700: #c4c4c4;
 }
 
 /* ___________________________ *\

@@ -4,17 +4,20 @@ import Navbar from "./Navbar";
 
 const Header = () => {
   const [navOpen, setNavOpen] = useState(false);
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+
+  const toggleTheme = () => {
+    const next = !dark;
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("theme", next ? "dark" : "light");
+    setDark(next);
+  };
 
   return (
     <header className="fixed top-0 left-0 w-full h-11 z-90 flex items-stretch bg-white text-spec-ink border-b border-black/10">
-      <Link
-        to="/"
-        className="flex items-center gap-2 px-5 border-r border-black/10 font-grotesk font-bold text-[17px] tracking-tight"
-      >
-        <span className="grid place-items-center w-[22px] h-[22px] rounded-full bg-spec-ink">
-          <img src="/images/logo.svg" width={9} height={9} alt="" />
-        </span>
-        RAZA
+      <Link to="/" className="flex items-center px-5 border-r border-black/10">
+        <img src="/images/logo-light.webp" alt="RAZA" className="h-4 w-auto dark:hidden" />
+        <img src="/images/logo-dark.webp" alt="RAZA" className="hidden h-4 w-auto dark:block" />
       </Link>
 
       <Navbar navOpen={navOpen} onNavigate={() => setNavOpen(false)} />
@@ -23,6 +26,17 @@ const Header = () => {
         <span aria-hidden="true">●</span>
         <span className="max-sm:hidden">Accepting new work</span>
       </div>
+
+      <button
+        type="button"
+        aria-label="Toggle colour mode"
+        onClick={toggleTheme}
+        className="grid place-items-center w-11 border-l border-black/10"
+      >
+        <span className="material-symbols-rounded text-[20px]! text-spec-ink">
+          {dark ? "light_mode" : "dark_mode"}
+        </span>
+      </button>
 
       <button
         type="button"
