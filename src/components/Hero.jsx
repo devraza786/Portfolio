@@ -21,9 +21,7 @@ const Hero = () => {
         <div className="lg:col-span-9 px-6 md:px-10 pt-12 lg:pt-[70px] pb-10 lg:pb-11">
           <p className={`${monoLabel} text-neutral-500`}>§ 00 — Studio specification</p>
           <h1 className="mt-6 font-medium leading-[1.06] tracking-[-0.035em] text-[clamp(2.75rem,5.4vw,5.5rem)]">
-            A full-stack
-            <br />
-            engineering studio
+            MERN Stack Developer.
           </h1>
           <p className="mt-6 lg:mt-9 font-normal tracking-[-0.03em] leading-none text-[clamp(1.75rem,2.6vw,2.4rem)]">
             Shipping since 2014
