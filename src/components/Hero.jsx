@@ -19,27 +19,27 @@ const Hero = () => {
         </div>
 
         <div className="lg:col-span-9 px-6 md:px-10 pt-12 lg:pt-[70px] pb-10 lg:pb-11">
-          <p className={`${monoLabel} text-neutral-500`}>§ 00 — Studio specification</p>
+          <p className={`${monoLabel} text-neutral-500`}>§ 00 — Raza Ur Rehman</p>
           <h1 className="mt-6 font-medium leading-[1.06] tracking-[-0.035em] text-[clamp(2.75rem,5.4vw,5.5rem)]">
             MERN Stack Developer.
           </h1>
           <p className="mt-6 lg:mt-9 font-normal tracking-[-0.03em] leading-none text-[clamp(1.75rem,2.6vw,2.4rem)]">
-            Shipping since 2014
+            Building dynamic web apps
           </p>
         </div>
 
         <div className="lg:col-span-3 px-6 md:px-10 lg:px-5 pb-12 lg:pt-[96px] lg:pb-0">
           <p className={`${monoLabel} text-[10px] text-neutral-500`}>Abstract</p>
           <p className="mt-2.5 text-[13px] leading-[1.55] text-neutral-700 max-w-[300px]">
-            Raza designs, builds, and operates custom web applications for product teams in 20+ verticals. Small senior
-            teams, weekly demos, production on a known date.
+            Self-motivated developer skilled in MongoDB, Express.js, React.js, and Node.js. I build everything from small
+            projects to full-stack systems, and I am looking for an entry-level role to grow with a team.
           </p>
           <a
             href="#contact"
             className="mt-5 inline-flex h-8 items-stretch font-mono-ui text-[10px] uppercase tracking-wide text-white"
           >
             <span className="grid place-items-center w-[26px] bg-spec-blue">→</span>
-            <span className="flex items-center px-3 bg-spec-ink">Request proposal</span>
+            <span className="flex items-center px-3 bg-spec-ink">Contact me</span>
           </a>
         </div>
       </div>
