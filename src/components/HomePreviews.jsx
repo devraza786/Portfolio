@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { works } from "../utils/Work";
 import { services } from "../utils/Services";
@@ -108,20 +109,117 @@ export const WorkPreview = () => (
   </section>
 );
 
+const modelFills = [
+  "var(--color-blue-soft)",
+  "var(--color-green-soft)",
+  "var(--color-orange-soft)",
+  "var(--color-magenta-soft)",
+];
+
+const modelAccents = ["text-spec-blue", "text-spec-green", "text-spec-orange", "text-ink"];
+
+const ModelCard = ({ title, desc, items, index }) => {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.99) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 1 },
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const accent = modelAccents[index];
+
+  return (
+    <div
+      ref={ref}
+      className={`model-card p-5 md:p-8 ${inView ? "is-in" : ""}`}
+      style={{ "--fill": modelFills[index], "--in-delay": `${(index % 2) * 110}ms` }}
+    >
+      <span className={`font-mono-ui text-[11px] font-semibold uppercase tracking-wide ${accent}`}>
+        MODEL.0{index + 1}
+      </span>
+      <h3 className="mt-3.5 m-0 font-grotesk text-[15px] leading-[1.2] font-medium tracking-[-0.015em] md:text-[30px] md:leading-[1.1]">
+        {title}
+      </h3>
+      <p className="mt-2.5 text-[14px] leading-[1.55] text-ink/75">{desc}</p>
+      <div className="mt-5 border-t border-[#d9dadd] pt-4">
+        {items.map((item) => (
+          <div key={item} className="mb-1.5 flex gap-2.5 font-mono-ui text-[11px] tracking-[0.02em]">
+            <span className={accent}>›</span>
+            <span>{item}</span>
+          </div>
+        ))}
+      </div>
+      <Link
+        to="/services"
+        className={`mt-4 inline-block font-mono-ui text-[11px] tracking-[0.02em] underline ${accent}`}
+      >
+        {title.toUpperCase()} →
+      </Link>
+    </div>
+  );
+};
+
+ModelCard.propTypes = {
+  title: PropTypes.string.isRequired,
+  desc: PropTypes.string.isRequired,
+  items: PropTypes.arrayOf(PropTypes.string).isRequired,
+  index: PropTypes.number.isRequired,
+};
+
 export const ServicesPreview = () => (
-  <section className="px-6 md:px-10 pt-24 pb-24 border-t border-black/10">
-    <SectionHeader label="§ 02 — Services" title="/services" to="/services" />
-    <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-4 border-t border-l border-black/10">
-      {services.map(({ title, desc }, i) => (
-        <div
-          key={title}
-          className="model-card border-r border-[#d9dadd]"
-          style={{ "--in-delay": `${i * 110}ms` }}
-        >
-          <p className="font-mono-ui text-[11px] uppercase tracking-wide text-ink/60">[ 0{i + 1} ]</p>
-          <h3 className="mt-4 font-grotesk text-[22px] font-medium tracking-[-0.03em]">{title}</h3>
-          <p className="mt-3 text-[14px] leading-relaxed text-ink/75">{desc}</p>
+  <section id="services" className="services-section border-t border-[#d9dadd] bg-paper px-6 py-8 md:px-14 md:py-18">
+    <div className="mb-12 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start">
+      <div>
+        <p className="mb-3 font-mono-ui text-[11px] uppercase tracking-wide text-ink/60">§ 02 — Services</p>
+        <h2 className="m-0 font-grotesk font-medium leading-none tracking-[-0.03em] text-[44px] md:text-[72px]">
+          /services
+        </h2>
+      </div>
+      <Link to="/services" className="font-mono-ui text-[11px] uppercase tracking-wide underline">
+        View full page →
+      </Link>
+    </div>
+    <div className="mb-10 grid gap-8 md:grid-cols-2 md:items-center md:gap-14">
+      <p className="max-w-[640px] text-[18px] leading-[1.45] text-ink/75 md:text-[20px]">
+        Four core services below. Smaller work, like{" "}
+        <span className="bg-green-soft px-1 text-spec-green">a landing page</span>, or{" "}
+        <span className="bg-magenta-soft px-1 text-ink">a single custom feature</span>, fits here too.
+      </p>
+      <div className="md:text-right">
+        <p className="mb-5 font-grotesk text-[24px] leading-[1.15] font-medium tracking-[-0.02em] md:text-[32px]">
+          Something else in mind?
+          <br />
+          Let&apos;s talk it through.
+        </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 font-mono-ui text-[13px] md:justify-end">
+          <Link to="/contact" className="flex w-full items-center md:inline-flex md:w-auto max-[359px]:text-[12px]">
+            <span className="bg-spec-blue px-[18px] py-4 text-white">→</span>
+            <span className="flex-1 bg-ink px-6 py-4 text-center text-white md:flex-none max-[359px]:px-3">
+              CONTACT ME
+            </span>
+          </Link>
         </div>
+      </div>
+    </div>
+    <div className="grid grid-cols-2 border border-[#d9dadd] bg-white max-[359px]:grid-cols-1">
+      {services.map((service, i) => (
+        <ModelCard
+          key={service.title}
+          title={service.title}
+          desc={service.desc}
+          items={service.items}
+          index={i}
+        />
       ))}
     </div>
   </section>
