@@ -225,22 +225,65 @@ export const ServicesPreview = () => (
   </section>
 );
 
+const stackColumns = [
+  {
+    title: "Languages & runtimes",
+    text: "text-spec-blue",
+    dot: "bg-spec-blue",
+    groups: ["Programming languages"],
+  },
+  {
+    title: "Frameworks & UI",
+    text: "text-spec-green",
+    dot: "bg-spec-green",
+    groups: ["Front-end"],
+  },
+  {
+    title: "Back-end & data",
+    text: "text-spec-orange",
+    dot: "bg-spec-orange",
+    groups: ["Back-end", "Databases & cloud"],
+  },
+  {
+    title: "Tools & AI",
+    text: "text-spec-ink",
+    dot: "bg-spec-ink",
+    groups: ["Tools & methods", "AI"],
+  },
+];
+
 export const StackPreview = () => (
   <section className="px-6 md:px-10 pt-24 pb-24 border-t border-black/10">
     <SectionHeader label="§ 05 — Tech stack" title="/stack" to="/stack" />
-    <div className="mt-14 grid gap-10 md:grid-cols-3">
-      {stackGroups.map(({ title, items }) => (
-        <div key={title}>
-          <p className="pb-3 border-b border-black/10 font-mono-ui text-[10px] uppercase tracking-wide text-neutral-500">
-            {title}
-          </p>
-          <ul>
-            {items.map(({ label }) => (
-              <li key={label} className="py-3 border-b border-black/10 font-grotesk text-[17px]">
-                {label}
-              </li>
+    <div className="mt-14 grid grid-cols-1 border border-[#d9dadd] bg-white md:grid-cols-4">
+      {stackColumns.map(({ title, text, dot, groups }) => (
+        <div
+          key={title}
+          className="px-5 py-6 border-black/10 max-md:border-b max-md:last:border-b-0 md:border-r md:last:border-r-0"
+        >
+          <p className={`font-mono-ui text-[10px] uppercase tracking-wide ${text}`}>{title}</p>
+          {stackGroups
+            .filter((group) => groups.includes(group.title))
+            .map((group) => (
+              <div key={group.title}>
+                {groups.length > 1 && (
+                  <p className="mt-6 font-mono-ui text-[10px] uppercase tracking-wide text-neutral-500">
+                    {group.title}
+                  </p>
+                )}
+                <ul className="mt-4">
+                  {group.items.map(({ label }) => (
+                    <li
+                      key={label}
+                      className="flex items-center justify-between py-3 border-b border-black/10 font-grotesk text-[17px]"
+                    >
+                      {label}
+                      <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 ${dot}`} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
         </div>
       ))}
     </div>
