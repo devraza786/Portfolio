@@ -290,12 +290,59 @@ export const StackPreview = () => (
   </section>
 );
 
+const aboutExperience = [
+  { title: "Front-end and web developer", detail: "CodeAlpha, DevelopersHub and Linkage", period: "From October 2025" },
+];
+
+const aboutEducation = [
+  { title: "MERN Stack Developer, Computer Science", detail: "Saylani Mass I.T. Training", period: "2023 to 2025" },
+  { title: "Front-end development training", detail: "Simplilearn", period: "Completed September 2025" },
+  { title: "Agentic AI training", detail: "Saylani", period: "Until July 2026" },
+];
+
+const AboutList = ({ heading, items }) => (
+  <div>
+    <p className={monoLabel}>{heading}</p>
+    <ul className="mt-4 border-t border-black/10">
+      {items.map(({ title, detail, period }) => (
+        <li key={title} className="py-4 border-b border-black/10">
+          <p className="font-grotesk text-[18px] font-medium tracking-[-0.01em]">{title}</p>
+          <p className="mt-1 text-[14px] text-neutral-700">{detail}</p>
+          <p className={`mt-2 ${monoLabel}`}>{period}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+AboutList.propTypes = {
+  heading: PropTypes.string.isRequired,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      title: PropTypes.string.isRequired,
+      detail: PropTypes.string.isRequired,
+      period: PropTypes.string.isRequired,
+    })
+  ).isRequired,
+};
+
 export const AboutPreview = () => (
   <section className="px-6 md:px-10 pt-24 pb-24 border-t border-black/10">
     <SectionHeader label="§ 04 — About me" title="/about" to="/about" />
-    <p className="mt-14 max-w-[32ch] font-grotesk text-[32px] leading-snug tracking-[-0.02em] md:text-[44px]">
-      A self-motivated MERN Stack Developer, looking for an entry-level role where I can contribute and grow.
-    </p>
+    <div className="mt-14 grid gap-12 md:grid-cols-[1.2fr_1fr_1fr] md:gap-10">
+      <div>
+        <p className={monoLabel}>Profile</p>
+        <p className="mt-4 font-grotesk text-[28px] leading-snug tracking-[-0.02em] md:text-[34px]">
+          Raza Ur Rehman, a MERN Stack Developer.
+        </p>
+        <p className="mt-6 max-w-[48ch] text-[15px] leading-relaxed text-neutral-700">
+          I build responsive user interfaces and RESTful APIs with MongoDB, Express.js, React.js and Node.js, from
+          small projects to full-stack systems.
+        </p>
+      </div>
+      <AboutList heading="Experience" items={aboutExperience} />
+      <AboutList heading="Education" items={aboutEducation} />
+    </div>
   </section>
 );
 
