@@ -2,11 +2,11 @@ import { Link } from "react-router-dom";
 import DownloadCv from "./DownloadCv";
 
 const stats = [
-  { label: "Roles", value: "4", suffix: "", caption: "Work experiences", color: "text-spec-ink" },
-  { label: "Projects", value: "5", suffix: "", caption: "Web apps shipped", color: "text-spec-blue" },
-  { label: "Certs", value: "3", suffix: "", caption: "Certifications", color: "text-spec-green" },
-  { label: "Languages", value: "3", suffix: "", caption: "English, Urdu, German", color: "text-spec-orange" },
-  { label: "Education", value: "3", suffix: "", caption: "Education and training", color: "text-spec-ink" },
+  { label: "Roles", value: "4", suffix: "+", caption: "Work experiences", color: "text-spec-ink" },
+  { label: "Projects", value: "5", suffix: "+", caption: "Web apps shipped", color: "text-spec-blue" },
+  { label: "Certs", value: "3", suffix: "+", caption: "Certifications", color: "text-spec-green" },
+  { label: "Languages", value: "3", suffix: "+", caption: "English, Urdu, German", color: "text-spec-orange" },
+  { label: "Education", value: "3", suffix: "+", caption: "Education and training", color: "text-spec-ink" },
 ];
 
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide";
