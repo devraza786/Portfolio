@@ -51,6 +51,8 @@ export const stackGroups = [
       { label: "Agile", desc: "Process" },
       { label: "Code reviews", desc: "Quality" },
       { label: "MS Office", desc: "Documents" },
+      { label: "Shopify", desc: "E-commerce platform" },
+      { label: "WordPress", desc: "CMS" },
     ],
   },
   {
