@@ -5,7 +5,6 @@ const stats = [
   { label: "Roles", value: "4", suffix: "+", caption: "Work experiences", color: "text-spec-ink" },
   { label: "Projects", value: "5", suffix: "+", caption: "Web apps shipped", color: "text-spec-blue" },
   { label: "Certs", value: "3", suffix: "+", caption: "Certifications", color: "text-spec-green" },
-  { label: "Languages", value: "3", suffix: "+", caption: "English, Urdu, German", color: "text-spec-orange" },
   { label: "Education", value: "3", suffix: "+", caption: "Education and training", color: "text-spec-ink" },
 ];
 
@@ -52,15 +51,13 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-5 border-y border-black/10">
+      <div className="grid grid-cols-2 md:grid-cols-4 border-y border-black/10">
         {stats.map(({ label, value, suffix, caption, color }, i) => (
           <div
             key={label}
             className={
-              "flex flex-col items-center text-center px-3 py-8 border-black/10 md:border-r md:last:border-r-0 " +
-              (i % 2 === 0 ? "max-md:border-r " : "") +
-              (i < 4 ? "max-md:border-b " : "") +
-              (i === 4 ? "max-md:col-span-2" : "")
+              "flex flex-col items-center text-center px-3 py-8 border-black/10 md:border-r md:last:border-r-0 max-md:border-b " +
+              (i % 2 === 0 ? "max-md:border-r" : "")
             }
           >
             <span className={`${monoLabel} text-[10px] font-medium ${color}`}>{label}</span>
