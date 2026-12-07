@@ -31,7 +31,7 @@ const About = () => {
         <div className="mt-14 grid gap-12 border-t border-black/10 pt-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
           <div>
             <p className="font-grotesk text-[28px] leading-snug tracking-[-0.02em] md:text-[34px]">
-              A self-motivated MERN Stack Developer, seeking experienced developer roles where I can contribute and grow.
+              Frontend-focused MERN stack developer building responsive, high-performance web applications. Seeking experienced developer roles.
             </p>
             <p className="mt-8 max-w-[60ch] text-[15px] leading-relaxed text-neutral-700">
               Frontend and web developer specializing in responsive, high-performance interfaces with React.js and
