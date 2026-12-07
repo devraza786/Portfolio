@@ -148,7 +148,7 @@ const ModelCard = ({ title, desc, items, index }) => {
       <span className={`font-mono-ui text-[11px] font-semibold uppercase tracking-wide ${accent}`}>
         MODEL.0{index + 1}
       </span>
-      <h3 className="mt-3.5 m-0 font-grotesk text-[15px] leading-[1.2] font-medium tracking-[-0.015em] md:text-[30px] md:leading-[1.1]">
+      <h3 className="mt-3.5 m-0 font-grotesk text-[22px] leading-[1.2] font-medium tracking-[-0.015em] md:text-[30px] md:leading-[1.1]">
         {title}
       </h3>
       <p className="mt-2.5 text-[14px] leading-[1.55] text-ink/75">{desc}</p>
@@ -182,7 +182,7 @@ export const ServicesPreview = () => (
     id="services"
     className="services-section border-t border-[#d9dadd] bg-paper px-6 py-8 dark:border-white/10 dark:bg-[#0f0f10] md:px-14 md:py-18"
   >
-    <div className="mb-12 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start">
+    <div className="mb-8 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start md:mb-12">
       <div>
         <p className="mb-3 font-mono-ui text-[11px] uppercase tracking-wide text-ink/60">§ 02 — Services</p>
         <h2 className="m-0 font-grotesk font-medium leading-none tracking-[-0.03em] text-[44px] md:text-[72px]">
@@ -193,7 +193,7 @@ export const ServicesPreview = () => (
         View full page →
       </Link>
     </div>
-    <div className="mb-10 grid gap-8 md:grid-cols-2 md:items-center md:gap-14">
+    <div className="mb-8 grid gap-6 md:mb-10 md:grid-cols-2 md:items-center md:gap-14">
       <p className="max-w-[640px] text-[18px] leading-[1.45] text-ink/75 md:text-[20px]">
         Four core services below. Smaller work, like{" "}
         <span className="bg-green-soft px-1 text-spec-green">a landing page</span>, or{" "}
@@ -206,16 +206,16 @@ export const ServicesPreview = () => (
           Let&apos;s talk it through.
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 font-mono-ui text-[13px] md:justify-end">
-          <Link to="/contact" className="flex w-full items-center md:inline-flex md:w-auto max-[359px]:text-[12px]">
+          <Link to="/contact" className="inline-flex items-center max-[359px]:text-[12px]">
             <span className="bg-spec-blue px-[18px] py-4 text-[#ffffff]">→</span>
-            <span className="flex-1 bg-ink px-6 py-4 text-center text-white md:flex-none max-[359px]:px-3">
+            <span className="bg-ink px-6 py-4 text-white max-[359px]:px-3">
               CONTACT ME
             </span>
           </Link>
         </div>
       </div>
     </div>
-    <div className="grid grid-cols-2 border border-[#d9dadd] bg-white dark:border-white/10 max-[359px]:grid-cols-1">
+    <div className="grid grid-cols-1 border border-[#d9dadd] bg-white dark:border-white/10 md:grid-cols-2">
       {services.map((service, i) => (
         <ModelCard
           key={service.title}
@@ -306,7 +306,7 @@ const AboutList = ({ heading, items }) => (
     <ul className="mt-4 border-t border-black/10">
       {items.map(({ title, detail, period }) => (
         <li key={title} className="py-4 border-b border-black/10">
-          <p className="font-grotesk text-[18px] font-medium tracking-[-0.01em]">{title}</p>
+          <p className="font-grotesk text-[17px] font-medium tracking-[-0.01em] md:text-[18px]">{title}</p>
           <p className="mt-1 text-[14px] text-neutral-700">{detail}</p>
           <p className={`mt-2 ${monoLabel}`}>{period}</p>
         </li>
@@ -327,12 +327,12 @@ AboutList.propTypes = {
 };
 
 export const AboutPreview = () => (
-  <section className="px-6 md:px-10 pt-24 pb-24 border-t border-black/10">
+  <section className="px-6 md:px-10 pt-16 pb-16 md:pt-24 md:pb-24 border-t border-black/10">
     <SectionHeader label="§ 04 — About me" title="/about" to="/about" />
-    <div className="mt-14 grid gap-12 md:grid-cols-[1.2fr_1fr_1fr] md:gap-10">
-      <div>
+    <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.2fr_1fr_1fr]">
+      <div className="md:col-span-2 lg:col-span-1">
         <p className={monoLabel}>Profile</p>
-        <p className="mt-4 font-grotesk text-[28px] leading-snug tracking-[-0.02em] md:text-[34px]">
+        <p className="mt-4 font-grotesk text-[26px] leading-snug tracking-[-0.02em] md:text-[34px]">
           Raza Ur Rehman, a MERN Stack Developer.
         </p>
         <p className="mt-6 max-w-[48ch] text-[15px] leading-relaxed text-neutral-700">

@@ -236,13 +236,35 @@ body {
     }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 767px) {
     .model-card:nth-child(n) {
         border-right: 0;
         border-bottom: 1px solid #d9dadd;
     }
     .model-card:last-child {
         border-bottom: 0;
+    }
+
+    .featured-deck {
+        justify-content: flex-start;
+        gap: 16px;
+        margin-inline: -24px;
+        padding: 8px 24px 24px;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 24px;
+    }
+    .deck-card {
+        flex: 0 0 min(78%, 280px);
+        height: 360px;
+        scroll-snap-align: start;
+        transform: none;
+    }
+    .deck-card + .deck-card {
+        margin-left: 0;
+    }
+    .deck-card:hover,
+    .deck-card:focus-within {
+        transform: none;
     }
 }
 
