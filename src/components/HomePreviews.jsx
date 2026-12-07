@@ -292,6 +292,7 @@ export const StackPreview = () => (
 
 const aboutExperience = [
   { title: "Front-end and web developer", detail: "CodeAlpha, DevelopersHub and Linkage", period: "From October 2025" },
+  { title: "Administrative Assistant", detail: "Al Munaf Traders", period: "February 2025 to May 2026" },
 ];
 
 const aboutEducation = [

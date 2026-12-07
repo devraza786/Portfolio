@@ -16,7 +16,7 @@ const principles = [
 const milestones = [
   { step: "01", title: "Foundations", desc: "Front-end development training at Simplilearn, completed September 2025.", color: "text-spec-blue" },
   { step: "02", title: "MERN stack", desc: "MERN Stack Developer, Computer Science, at Saylani Mass I.T. Training, 2023 to 2025.", color: "text-spec-green" },
-  { step: "03", title: "Experience", desc: "Front-end and web developer roles from October 2025 at CodeAlpha, DevelopersHub and Linkage.", color: "text-spec-orange" },
+  { step: "03", title: "Experience", desc: "Front-end and web developer roles from October 2025 at CodeAlpha, DevelopersHub and Linkage, plus an administrative role at Al Munaf Traders from February 2025.", color: "text-spec-orange" },
   { step: "04", title: "Next", desc: "Agentic AI training at Saylani until July 2026, and an entry-level role where I can contribute.", color: "text-spec-ink" },
 ];
 
