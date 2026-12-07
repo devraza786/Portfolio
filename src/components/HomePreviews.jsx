@@ -83,71 +83,32 @@ DeckCard.propTypes = {
   index: PropTypes.number.isRequired,
 };
 
-export const WorkPreview = () => {
-  const deckRef = useRef(null);
-
-  const scrollDeck = (direction) => {
-    const deck = deckRef.current;
-    const inset = parseFloat(getComputedStyle(deck).scrollPaddingLeft);
-    const start = deck.scrollLeft + inset;
-    const cards = Array.from(deck.children);
-    const target =
-      direction > 0
-        ? cards.find((card) => card.offsetLeft > start + 1)
-        : cards.reverse().find((card) => card.offsetLeft < start - 1);
-
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
-    } else {
-      deck.scrollTo({ left: direction > 0 ? deck.scrollWidth : 0, behavior: "smooth" });
-    }
-  };
-
-  return (
-    <section
-      aria-labelledby="work-preview-heading"
-      className="isolate border-t border-black/10 px-6 pt-8 pb-16 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all md:px-14 md:pt-18 md:pb-36"
-    >
-      <div className="mb-9 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start">
-        <div>
-          <p className={`mb-3 ${monoLabel}`}>01 — Featured projects</p>
-          <h2
-            id="work-preview-heading"
-            className="m-0 font-medium leading-none tracking-[-0.03em] text-[44px] md:text-[72px]"
-          >
-            /work
-          </h2>
-        </div>
-        <Link to="/work" className="font-mono-ui text-[11px] uppercase tracking-wide text-spec-blue underline">
-          Show all {works.length} →
-        </Link>
-      </div>
-      <div ref={deckRef} className="featured-deck mt-4 md:mt-10">
-        {works.slice(0, deckPose.length).map((project, i) => (
-          <DeckCard key={project.title} project={project} index={i} />
-        ))}
-      </div>
-      <div className="mt-2 flex justify-end gap-2 md:hidden">
-        <button
-          type="button"
-          aria-label="Previous project"
-          onClick={() => scrollDeck(-1)}
-          className="flex h-11 w-11 items-center justify-center border border-black/10 bg-white font-mono-ui text-[16px] text-spec-ink"
+export const WorkPreview = () => (
+  <section
+    aria-labelledby="work-preview-heading"
+    className="isolate border-t border-black/10 px-6 pt-8 pb-16 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all md:px-14 md:pt-18 md:pb-36"
+  >
+    <div className="mb-9 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start">
+      <div>
+        <p className={`mb-3 ${monoLabel}`}>01 — Featured projects</p>
+        <h2
+          id="work-preview-heading"
+          className="m-0 font-medium leading-none tracking-[-0.03em] text-[44px] md:text-[72px]"
         >
-          ←
-        </button>
-        <button
-          type="button"
-          aria-label="Next project"
-          onClick={() => scrollDeck(1)}
-          className="flex h-11 w-11 items-center justify-center border border-black/10 bg-white font-mono-ui text-[16px] text-spec-ink"
-        >
-          →
-        </button>
+          /work
+        </h2>
       </div>
-    </section>
-  );
-};
+      <Link to="/work" className="font-mono-ui text-[11px] uppercase tracking-wide text-spec-blue underline">
+        Show all {works.length} →
+      </Link>
+    </div>
+    <div className="featured-deck mt-4 md:mt-10">
+      {works.slice(0, deckPose.length).map((project, i) => (
+        <DeckCard key={project.title} project={project} index={i} />
+      ))}
+    </div>
+  </section>
+);
 
 const modelFills = [
   "var(--color-blue-soft)",
