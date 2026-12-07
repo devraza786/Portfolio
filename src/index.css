@@ -248,13 +248,18 @@ body {
     .featured-deck {
         position: relative;
         justify-content: flex-start;
+        gap: 16px;
         margin-inline: -24px;
         padding: 24px;
         scroll-snap-type: x mandatory;
         scroll-padding-inline: 24px;
     }
     .deck-card {
+        flex: 0 0 100%;
         scroll-snap-align: start;
+    }
+    .deck-card + .deck-card {
+        margin-left: 0;
     }
 }
 
