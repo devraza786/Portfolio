@@ -12,6 +12,8 @@ export const stackGroups = [
   {
     title: "Front-end",
     items: [
+      { label: "Next.js", desc: "React framework" },
+      { label: "TanStack", desc: "Data fetching & state" },
       { label: "React.js", desc: "Library" },
       { label: "Redux Toolkit", desc: "State management" },
       { label: "React Hooks", desc: "Component logic" },
