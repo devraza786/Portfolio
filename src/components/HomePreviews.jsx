@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { works } from "../utils/Work";
 import { services } from "../utils/Services";
 import { stackGroups } from "../utils/Stack";
+import { aboutStats, milestones } from "../utils/Journey";
 
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500";
 
@@ -349,6 +350,27 @@ export const AboutPreview = () => (
       </div>
       <AboutList heading="Experience" items={aboutExperience} />
       <AboutList heading="Education" items={aboutEducation} />
+    </div>
+    <div className="mt-14 grid grid-cols-2 border-y border-black/10">
+      {aboutStats.map(({ value, caption }, i) => (
+        <div
+          key={caption}
+          className={"flex flex-col gap-3 py-8 px-4 md:px-8 " + (i > 0 ? "border-l border-black/10" : "")}
+        >
+          <p className="font-grotesk text-[64px] font-medium leading-none tracking-[-0.04em]">{value}</p>
+          <p className={monoLabel}>{caption}</p>
+        </div>
+      ))}
+    </div>
+    <p className={`mt-14 ${monoLabel}`}>Journey</p>
+    <div className="mt-4 grid md:grid-cols-4 border-t border-l border-black/10">
+      {milestones.map(({ step, title, desc, color }) => (
+        <div key={step} className="p-6 md:p-8 border-r border-b border-black/10">
+          <p className={`font-mono-ui text-[11px] uppercase tracking-wide ${color}`}>● {step}</p>
+          <h3 className="mt-6 font-grotesk text-[26px] font-medium tracking-[-0.03em]">{title}</h3>
+          <p className="mt-3 text-[14px] leading-relaxed text-neutral-700">{desc}</p>
+        </div>
+      ))}
     </div>
   </section>
 );

@@ -1,23 +1,12 @@
 import { Link } from "react-router-dom";
 import DownloadCv from "./DownloadCv";
-
-const stats = [
-  { value: "4", caption: "Work experiences" },
-  { value: "5", caption: "Projects shipped" },
-];
+import { aboutStats, milestones } from "../utils/Journey";
 
 const principles = [
   "Ship small pieces early, then improve them.",
   "Keep components simple and easy to read.",
   "Build for mobile first, then scale up.",
   "Learn the tools that make apps faster.",
-];
-
-const milestones = [
-  { step: "01", title: "Foundations", desc: "Front-end development training at Simplilearn, completed September 2025.", color: "text-spec-blue" },
-  { step: "02", title: "MERN stack", desc: "MERN Stack Developer, Computer Science, at Saylani Mass I.T. Training, 2023 to 2025.", color: "text-spec-green" },
-  { step: "03", title: "Experience", desc: "Front-end and web developer roles from October 2025 at CodeAlpha, DevelopersHub and Linkage, plus an administrative role at Al Munaf Traders from February 2025.", color: "text-spec-orange" },
-  { step: "04", title: "Next", desc: "Agentic AI training at Saylani until July 2026, and an experienced developer role where I can contribute.", color: "text-spec-ink" },
 ];
 
 const process = [
@@ -66,7 +55,7 @@ const About = () => {
         </div>
 
         <div className="mt-14 grid grid-cols-2 border-y border-black/10">
-          {stats.map(({ value, caption }, i) => (
+          {aboutStats.map(({ value, caption }, i) => (
             <div
               key={caption}
               className={"flex flex-col gap-3 py-8 px-4 md:px-8 " + (i > 0 ? "border-l border-black/10" : "")}
