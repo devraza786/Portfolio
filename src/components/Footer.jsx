@@ -15,8 +15,8 @@ const Footer = () => {
       <section id="contact" className="px-6 md:px-10 pt-20 pb-16 md:pt-24 md:pb-20">
         <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">§ 06 — Initiate contact</p>
         <div className="mt-10 grid gap-12 md:grid-cols-2 md:items-end">
-          <div>
-            <h2 className="font-grotesk font-medium leading-[0.95] tracking-[-0.05em] text-[clamp(3.5rem,8vw,7.5rem)]">
+          <div className="min-w-0">
+            <h2 className="font-grotesk font-medium leading-[0.95] tracking-[-0.05em] text-[clamp(3rem,8vw,7.5rem)]">
               Ready when
               <br />
               you are.
@@ -29,11 +29,11 @@ const Footer = () => {
             </Link>
           </div>
 
-          <dl className="border-l border-white/10 pl-8 font-mono-ui text-[11px] uppercase tracking-wide">
+          <dl className="min-w-0 border-t border-white/10 pt-6 font-mono-ui text-[11px] uppercase tracking-wide md:border-t-0 md:border-l md:pt-0 md:pl-8">
             {details.map(({ label, value, href }) => (
-              <div key={label} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-white/10 py-4 first:pt-0">
+              <div key={label} className="grid gap-1 border-b border-white/10 py-4 first:pt-0 sm:grid-cols-[9rem_1fr] sm:gap-4">
                 <dt className="text-neutral-500">{label}</dt>
-                <dd className="normal-case tracking-normal text-[13px] text-[#ffffff]">
+                <dd className="min-w-0 break-words normal-case tracking-normal text-[13px] text-[#ffffff]">
                   {href ? (
                     <a href={href} className="hover:underline">
                       {value}
