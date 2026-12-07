@@ -32,7 +32,7 @@ export const socials = [
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/raza-ur-rehman786/'
+    href: 'https://www.linkedin.com/in/raza-urrehman786/'
   },
   {
     label: 'Twitter X',

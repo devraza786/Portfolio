@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import DownloadCv from "./DownloadCv";
 
 const stats = [
-  { label: "Years", value: "12", suffix: "", caption: "Years in operation", color: "text-spec-ink" },
-  { label: "Clients", value: "50", suffix: "+", caption: "Clients shipped", color: "text-spec-blue" },
-  { label: "Users", value: "250", suffix: "K", caption: "Daily active users", color: "text-spec-green" },
-  { label: "Countries", value: "10", suffix: "+", caption: "Countries served", color: "text-spec-orange" },
-  { label: "Verticals", value: "20", suffix: "+", caption: "Industry verticals", color: "text-spec-ink" },
+  { label: "Roles", value: "4", suffix: "", caption: "Work experiences", color: "text-spec-ink" },
+  { label: "Projects", value: "5", suffix: "", caption: "Web apps shipped", color: "text-spec-blue" },
+  { label: "Certs", value: "3", suffix: "", caption: "Certifications", color: "text-spec-green" },
+  { label: "Languages", value: "3", suffix: "", caption: "English, Urdu, German", color: "text-spec-orange" },
+  { label: "Education", value: "3", suffix: "", caption: "Education and training", color: "text-spec-ink" },
 ];
 
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide";
@@ -33,16 +34,19 @@ const Hero = () => {
             <div className="border-l border-black/10 pl-6 lg:ml-2">
               <p className={`${monoLabel} text-neutral-500`}>Abstract</p>
               <p className="mt-3 text-[14px] leading-[1.6]">
-                Self-motivated developer skilled in MongoDB, Express.js, React.js, and Node.js. I build everything from
-                small projects to full-stack systems, and I am looking for an entry-level role to grow with a team.
+                Self-motivated MERN Stack Developer building responsive interfaces and RESTful APIs with React.js,
+                Node.js, Express.js and MongoDB. I am looking for an entry-level role where I can contribute and grow.
               </p>
-              <Link
-                to="/contact"
-                className="mt-6 flex w-full items-center font-mono-ui text-[12px] md:inline-flex md:w-auto"
-              >
-                <span className="bg-spec-blue px-3.5 py-3 text-white">→</span>
-                <span className="flex-1 bg-spec-ink px-4.5 py-3 text-center text-white md:flex-none">CONTACT ME</span>
-              </Link>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to="/contact"
+                  className="flex w-full items-center font-mono-ui text-[12px] md:inline-flex md:w-auto"
+                >
+                  <span className="bg-spec-blue px-3.5 py-3 text-white">→</span>
+                  <span className="flex-1 bg-spec-ink px-4.5 py-3 text-center text-white md:flex-none">CONTACT ME</span>
+                </Link>
+                <DownloadCv />
+              </div>
             </div>
           </div>
         </div>

@@ -1,0 +1,115 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+6 0 obj
+<< /Length 4604 >>
+stream
+BT /F2 20 Tf 227.5 780 Td (Raza Ur Rehman) Tj ET
+BT /F1 11 Tf 242.5 764 Td (MERN Stack Developer) Tj ET
+BT /F1 9.5 Tf 169.2 749.5 Td (Karachi, Sindh, Pakistan | 0347-0120960 | 0320-1273743) Tj ET
+BT /F1 9.5 Tf 216.8 735.0 Td (Email: dev.razaurrehaman@gmail.com) Tj ET
+BT /F1 9.5 Tf 105.1 720.5 Td (LinkedIn: linkedin.com/in/raza-urrehman786 | Portfolio: raza-ur-rehman.vercel.app) Tj ET
+BT /F2 11 Tf 50 698.5 Td (PROFESSIONAL SUMMARY) Tj ET
+0.6 w 50 694.5 m 545 694.5 l S
+BT /F1 9.5 Tf 50 677.0 Td (MERN Stack Developer with hands-on experience building and maintaining full-stack web applications using) Tj ET
+BT /F1 9.5 Tf 50 664.5 Td (React.js, Node.js, Express.js, and MongoDB. Skilled in developing responsive user interfaces, RESTful) Tj ET
+BT /F1 9.5 Tf 50 652.0 Td (APIs, and secure back-end logic, with a strong foundation in Agile collaboration and continuous) Tj ET
+BT /F1 9.5 Tf 50 639.5 Td (learning, including exploration of Agentic AI for modern web applications.) Tj ET
+BT /F2 11 Tf 50 619.5 Td (SKILLS) Tj ET
+0.6 w 50 615.5 m 545 615.5 l S
+BT /F2 9.5 Tf 50 598.0 Td (Programming Languages: JavaScript \(ES6+\), TypeScript, HTML5, CSS3, Python \(Basic\)) Tj ET
+BT /F2 9.5 Tf 50 584.5 Td (Front-End: React.js, Redux Toolkit, React Hooks, Context API, Tailwind CSS, Bootstrap, Responsive Design) Tj ET
+BT /F2 9.5 Tf 50 571.0 Td (Back-End: Node.js, Express.js, RESTful API Design, JWT Authentication, CORS) Tj ET
+BT /F2 9.5 Tf 50 557.5 Td (Databases and Cloud: MongoDB, Mongoose, Firebase, Supabase) Tj ET
+BT /F2 9.5 Tf 50 544.0 Td (Tools and Methods: Git, GitHub, Figma, Agile, Code Reviews, MS Office) Tj ET
+BT /F2 9.5 Tf 50 530.5 Td (AI: Agentic AI, Artificial Intelligence) Tj ET
+BT /F2 11 Tf 50 509.5 Td (WORK EXPERIENCE) Tj ET
+0.6 w 50 505.5 m 545 505.5 l S
+BT /F2 10.5 Tf 50 487.0 Td (Web Developer) Tj ET
+BT /F3 9 Tf 50 476.0 Td (Linkage, Karachi, Pakistan | December 2025 - 2026) Tj ET
+BT /F1 9.5 Tf 60 462.5 Td (- Developed and maintained full-stack web features using React.js, Node.js, Express.js, and MongoDB as) Tj ET
+BT /F1 9.5 Tf 60 450.0 Td (  part of an Agile product team.) Tj ET
+BT /F1 9.5 Tf 60 436.5 Td (- Built reusable, accessible UI components and managed application state with React Hooks, Context API,) Tj ET
+BT /F1 9.5 Tf 60 424.0 Td (  and Redux Toolkit for a consistent, maintainable codebase.) Tj ET
+BT /F1 9.5 Tf 60 410.5 Td (- Designed and consumed RESTful APIs, handling authentication with JWT and cross-origin requests with) Tj ET
+BT /F1 9.5 Tf 60 398.0 Td (  CORS to keep data secure.) Tj ET
+BT /F1 9.5 Tf 60 384.5 Td (- Translated Figma designs into responsive, cross-browser layouts using Tailwind CSS and modern) Tj ET
+BT /F1 9.5 Tf 60 372.0 Td (  JavaScript \(ES6+\); took part in code reviews to maintain quality.) Tj ET
+BT /F2 10.5 Tf 50 353.5 Td (Front-End Developer) Tj ET
+BT /F3 9 Tf 50 342.5 Td (DevelopersHub Corporation, Karachi, Pakistan | November 2025 - December 2025) Tj ET
+BT /F1 9.5 Tf 60 329.0 Td (- Built responsive front-end features with React.js, JavaScript, HTML5, and CSS3 for client-facing web) Tj ET
+BT /F1 9.5 Tf 60 316.5 Td (  applications.) Tj ET
+BT /F1 9.5 Tf 60 303.0 Td (- Converted UI/UX mockups into functional, pixel-accurate components consistent across browsers and) Tj ET
+BT /F1 9.5 Tf 60 290.5 Td (  screen sizes.) Tj ET
+BT /F1 9.5 Tf 60 277.0 Td (- Integrated REST APIs to fetch and render dynamic content; followed Git version control and code) Tj ET
+BT /F1 9.5 Tf 60 264.5 Td (  documentation best practices with senior developers.) Tj ET
+BT /F2 10.5 Tf 50 246.0 Td (Frontend Developer) Tj ET
+BT /F3 9 Tf 50 235.0 Td (CodeAlpha, Remote | October 2025) Tj ET
+BT /F1 9.5 Tf 60 221.5 Td (- Delivered interactive web page features using HTML, CSS, and JavaScript within a fast-paced,) Tj ET
+BT /F1 9.5 Tf 60 209.0 Td (  short-term development sprint.) Tj ET
+BT /F1 9.5 Tf 60 195.5 Td (- Applied responsive design principles and resolved frontend bugs to keep layouts consistent and) Tj ET
+BT /F1 9.5 Tf 60 183.0 Td (  reliable across device sizes.) Tj ET
+BT /F2 10.5 Tf 50 164.5 Td (Administrative Assistant) Tj ET
+BT /F3 9 Tf 50 153.5 Td (Al Munaf Traders, Karachi, Pakistan | February 2025 - May 2026) Tj ET
+BT /F1 9.5 Tf 60 140.0 Td (- Managed day-to-day administrative operations, including documentation, scheduling, and) Tj ET
+BT /F1 9.5 Tf 60 127.5 Td (  correspondence, to keep departmental workflow running smoothly.) Tj ET
+BT /F1 9.5 Tf 60 114.0 Td (- Prepared reports and maintained accurate records using MS Office tools while coordinating across) Tj ET
+BT /F1 9.5 Tf 60 101.5 Td (  departments.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 1058 >>
+stream
+BT /F2 11 Tf 50 789 Td (EDUCATION) Tj ET
+0.6 w 50 785 m 545 785 l S
+BT /F2 10.5 Tf 50 766.5 Td (Agentic AI) Tj ET
+BT /F3 9 Tf 50 755.5 Td (Saylani Mass IT Training Center, Karachi, Pakistan | October 2025 - July 2026) Tj ET
+BT /F2 10.5 Tf 50 739.0 Td (MERN Stack Developer, Computer Science) Tj ET
+BT /F3 9 Tf 50 728.0 Td (Saylani Mass I.T. Training \(S.M.I.T\), Karachi, Pakistan | December 2023 - April 2025) Tj ET
+BT /F2 10.5 Tf 50 711.5 Td (Front End Development, Computer Science) Tj ET
+BT /F3 9 Tf 50 700.5 Td (Simplilearn Alumni | September 2025) Tj ET
+BT /F2 11 Tf 50 677.5 Td (CERTIFICATIONS) Tj ET
+0.6 w 50 673.5 m 545 673.5 l S
+BT /F1 9.5 Tf 50 656.0 Td (Microsoft Certified: Data Analyst 101; HP Certificate - AI for Beginners; HackerRank - Python \(Basic\)) Tj ET
+BT /F2 11 Tf 50 636.0 Td (ADDITIONAL INFORMATION) Tj ET
+0.6 w 50 632.0 m 545 632.0 l S
+BT /F2 9.5 Tf 50 614.5 Td (Languages: English, Urdu, German \(Elementary\)) Tj ET
+BT /F2 9.5 Tf 50 601.0 Td (Soft Skills: Self-motivated, adaptable, collaborative, reliable, quick learner) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000344 00000 n 
+0000005000 00000 n 
+0000005146 00000 n 
+0000006256 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+6402
+%%EOF

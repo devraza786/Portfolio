@@ -1,5 +1,61 @@
 export const stackGroups = [
-  { title: "Languages & markup", items: ["HTML5", "CSS", "JavaScript"] },
-  { title: "Frameworks & libraries", items: ["React", "ExpressJS", "TailwindCSS"] },
-  { title: "Platform & data", items: ["NodeJS", "MongoDB"] },
+  {
+    title: "Programming languages",
+    items: [
+      { label: "JavaScript", desc: "ES6+" },
+      { label: "TypeScript", desc: "Typed JavaScript" },
+      { label: "HTML5", desc: "Structure" },
+      { label: "CSS3", desc: "Styling" },
+      { label: "Python", desc: "Basic" },
+    ],
+  },
+  {
+    title: "Front-end",
+    items: [
+      { label: "React.js", desc: "Library" },
+      { label: "Redux Toolkit", desc: "State management" },
+      { label: "React Hooks", desc: "Component logic" },
+      { label: "Context API", desc: "Shared state" },
+      { label: "Tailwind CSS", desc: "Utility CSS" },
+      { label: "Bootstrap", desc: "UI framework" },
+      { label: "Responsive design", desc: "Layouts" },
+    ],
+  },
+  {
+    title: "Back-end",
+    items: [
+      { label: "Node.js", desc: "Runtime" },
+      { label: "Express.js", desc: "Web framework" },
+      { label: "RESTful APIs", desc: "API design" },
+      { label: "JWT authentication", desc: "Security" },
+      { label: "CORS", desc: "Cross-origin requests" },
+    ],
+  },
+  {
+    title: "Databases & cloud",
+    items: [
+      { label: "MongoDB", desc: "Database" },
+      { label: "Mongoose", desc: "ODM" },
+      { label: "Firebase", desc: "Backend platform" },
+      { label: "Supabase", desc: "Backend platform" },
+    ],
+  },
+  {
+    title: "Tools & methods",
+    items: [
+      { label: "Git", desc: "Version control" },
+      { label: "GitHub", desc: "Hosting" },
+      { label: "Figma", desc: "Design" },
+      { label: "Agile", desc: "Process" },
+      { label: "Code reviews", desc: "Quality" },
+      { label: "MS Office", desc: "Documents" },
+    ],
+  },
+  {
+    title: "AI",
+    items: [
+      { label: "Agentic AI", desc: "Exploring" },
+      { label: "Artificial Intelligence", desc: "Learning" },
+    ],
+  },
 ];

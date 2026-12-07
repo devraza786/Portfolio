@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
+import DownloadCv from "./DownloadCv";
 
 const stats = [
-  { value: "5", caption: "Projects built" },
-  { value: "1", caption: "Year of experience" },
+  { value: "4", caption: "Work experiences" },
+  { value: "5", caption: "Projects shipped" },
 ];
 
 const principles = [
@@ -13,10 +14,10 @@ const principles = [
 ];
 
 const milestones = [
-  { step: "01", title: "Foundations", desc: "HTML, CSS and JavaScript for building interactive pages.", color: "text-spec-blue" },
-  { step: "02", title: "MERN stack", desc: "React, Express.js, Node.js and MongoDB for full-stack apps.", color: "text-spec-green" },
-  { step: "03", title: "Projects", desc: "Five shipped apps, from generators to e-commerce and blogging.", color: "text-spec-orange" },
-  { step: "04", title: "Next", desc: "An entry-level role where I can contribute and keep growing.", color: "text-spec-ink" },
+  { step: "01", title: "Foundations", desc: "Front-end development training at Simplilearn, completed September 2025.", color: "text-spec-blue" },
+  { step: "02", title: "MERN stack", desc: "MERN Stack Developer, Computer Science, at Saylani Mass I.T. Training, 2023 to 2025.", color: "text-spec-green" },
+  { step: "03", title: "Experience", desc: "Front-end and web developer roles from October 2025 at CodeAlpha, DevelopersHub and Linkage.", color: "text-spec-orange" },
+  { step: "04", title: "Next", desc: "Agentic AI training at Saylani until July 2026, and an entry-level role where I can contribute.", color: "text-spec-ink" },
 ];
 
 const process = [
@@ -44,10 +45,12 @@ const About = () => {
               A self-motivated MERN Stack Developer, looking for an entry-level role where I can contribute and grow.
             </p>
             <p className="mt-8 max-w-[60ch] text-[15px] leading-relaxed text-neutral-700">
-              I work with MongoDB, Express.js, React.js and Node.js, and enjoy building dynamic web apps, from small
-              projects to full-stack systems. I keep exploring new technologies to improve performance and user
-              experience.
+              I build responsive user interfaces and RESTful APIs with MongoDB, Express.js, React.js and Node.js, from
+              small projects to full-stack systems. I am also exploring Agentic AI for modern web applications.
             </p>
+            <div className="mt-10">
+              <DownloadCv />
+            </div>
           </div>
 
           <div>
@@ -68,10 +71,7 @@ const About = () => {
               key={caption}
               className={"flex flex-col gap-3 py-8 px-4 md:px-8 " + (i > 0 ? "border-l border-black/10" : "")}
             >
-              <p className="font-grotesk text-[64px] font-medium leading-none tracking-[-0.04em]">
-                {value}
-                <span className="text-spec-blue">+</span>
-              </p>
+              <p className="font-grotesk text-[64px] font-medium leading-none tracking-[-0.04em]">{value}</p>
               <p className={monoLabel}>{caption}</p>
             </div>
           ))}

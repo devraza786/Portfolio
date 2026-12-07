@@ -2,11 +2,14 @@ import { useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import DownloadCv from "./DownloadCv";
 
 const channels = [
   { label: "Email", value: "dev.razaurrehaman@gmail.com", href: "mailto:dev.razaurrehaman@gmail.com" },
+  { label: "Phone", value: "0347-0120960", href: "tel:+923470120960" },
   { label: "GitHub", value: "github.com/Raza-ur-Rehman", href: "https://www.github.com/Raza-ur-Rehman" },
-  { label: "LinkedIn", value: "linkedin.com/in/raza-ur-rehman786", href: "https://www.linkedin.com/in/raza-ur-rehman786/" },
+  { label: "LinkedIn", value: "linkedin.com/in/raza-urrehman786", href: "https://www.linkedin.com/in/raza-urrehman786/" },
+  { label: "Portfolio", value: "raza-ur-rehman.vercel.app", href: "https://raza-ur-rehman.vercel.app" },
 ];
 
 const engagements = ["Web app", "Front-end UI", "API and database", "Bug fix or upgrade", "Other"];
@@ -113,6 +116,10 @@ const Contact = () => {
               </li>
             ))}
           </ul>
+
+          <div className="mt-8">
+            <DownloadCv />
+          </div>
 
           <p className={`mt-12 ${monoLabel}`}>Availability</p>
           <p className="mt-3 font-grotesk text-[22px] leading-tight tracking-[-0.02em]">Open to entry-level roles.</p>

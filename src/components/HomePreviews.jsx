@@ -235,9 +235,9 @@ export const StackPreview = () => (
             {title}
           </p>
           <ul>
-            {items.map((item) => (
-              <li key={item} className="py-3 border-b border-black/10 font-grotesk text-[17px]">
-                {item}
+            {items.map(({ label }) => (
+              <li key={label} className="py-3 border-b border-black/10 font-grotesk text-[17px]">
+                {label}
               </li>
             ))}
           </ul>
