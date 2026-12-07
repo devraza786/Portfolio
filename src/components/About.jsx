@@ -34,8 +34,9 @@ const About = () => {
               A self-motivated MERN Stack Developer, seeking experienced developer roles where I can contribute and grow.
             </p>
             <p className="mt-8 max-w-[60ch] text-[15px] leading-relaxed text-neutral-700">
-              I build responsive user interfaces and RESTful APIs with Neon, Express.js, React.js and Node.js, from
-              small projects to full-stack systems. I also work with Next.js and TanStack for modern web applications.
+              Frontend and web developer specializing in responsive, high-performance interfaces with React.js and
+              Next.js. Full-stack experience with Node.js, Express.js and MongoDB, building RESTful APIs and web
+              applications.
             </p>
             <div className="mt-10">
               <DownloadCv />
