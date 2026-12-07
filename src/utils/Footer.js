@@ -28,11 +28,11 @@ export const sitemap = [
 export const socials = [
   {
     label: 'GitHub',
-    href: 'https://www.github.com/Raza-ur-Rehman'
+    href: 'https://github.com/devraza786/'
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/raza-urrehman786/'
+    href: 'https://www.linkedin.com/in/raza-ur-rehman786'
   },
   {
     label: 'Twitter X',
