@@ -1,73 +1,73 @@
+import { Link } from "react-router-dom";
 import { sitemap, socials } from "../utils/Footer";
-import { ButtonPrimary } from "./Button";
+
+const details = [
+  { label: "Email", value: "dev.razaurrehaman@gmail.com", href: "mailto:dev.razaurrehaman@gmail.com" },
+  { label: "Availability", value: "Seeking experienced developer roles" },
+  { label: "Focus", value: "MERN stack developer" },
+];
 
 const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="section">
-      <div className="container">
-        <div className="lg:grid lg:grid-cols-2">
-          <div className="mb-10">
-            <h2 className="headline_1 mb-8 lg:max-w-[12ch]">
-              Let&apos;s work together today!
+    <footer className="bg-[#111111] text-[#ffffff]">
+      <section id="contact" className="px-6 md:px-10 pt-20 pb-16 md:pt-24 md:pb-20">
+        <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">§ 06 — Initiate contact</p>
+        <div className="mt-10 grid gap-12 md:grid-cols-2 md:items-end">
+          <div>
+            <h2 className="font-grotesk font-medium leading-[0.95] tracking-[-0.05em] text-[clamp(3.5rem,8vw,7.5rem)]">
+              Ready when
+              <br />
+              you are.
             </h2>
-
-            <ButtonPrimary
-              href="mailto:dev.razaurrehaman@gmail.com"
-              label="Connect"
-              icon="chevron_right"
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-4 lg:pl-20">
-            <div>
-              <p className="mb-2">Sitemap</p>
-              <ul>
-                {sitemap.map(({ label, href }, key) => (
-                  <li key={key}>
-                    <a
-                      href={href}
-                      className="block text-sm text-zinc-400 py-1 transition-colors hover:text-zinc-200"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className="mb-2">Socials</p>
-              <ul>
-                {socials.map(({ label, href }, key) => (
-                  <li key={key}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      className="block text-sm text-zinc-400 py-1 transition-colors hover:text-zinc-200"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex item-center justify-between pt-10 mb-8">
-          <a href="" className="">
-            <img src="/images/logo.svg" alt="logo" width={25} height={25} />
-          </a>
-          <div className="flex items-center px-4">
-            <p className="text-zinc-500 text-sm ">
-              &copy; {year}{" "}
-              <span className="text-zinc-200">
-                Raza-ur-Rehman. All rights reserved.
+            <Link to="/contact" className="mt-12 inline-flex h-11 items-stretch bg-[#ffffff] font-mono-ui text-[11px] uppercase tracking-wide text-[#111111]">
+              <span className="flex w-11 items-center justify-center bg-spec-blue text-[#ffffff]" aria-hidden="true">
+                ↓
               </span>
-            </p>
+              <span className="flex items-center px-5">Open brief form</span>
+            </Link>
           </div>
+
+          <dl className="border-l border-white/10 pl-8 font-mono-ui text-[11px] uppercase tracking-wide">
+            {details.map(({ label, value, href }) => (
+              <div key={label} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-white/10 py-4 first:pt-0">
+                <dt className="text-neutral-500">{label}</dt>
+                <dd className="normal-case tracking-normal text-[13px] text-[#ffffff]">
+                  {href ? (
+                    <a href={href} className="hover:underline">
+                      {value}
+                    </a>
+                  ) : (
+                    value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
+      </section>
+
+      <div className="flex flex-col gap-4 border-t border-[#d9dadd] bg-[#ffffff] px-6 py-4 font-mono-ui text-[10px] uppercase tracking-wide text-[#111111] dark:border-white/10 dark:bg-[#0a0a0b] dark:text-[#f2f2f2] md:flex-row md:items-stretch md:justify-between md:px-10 md:py-0">
+        <p className="flex items-center">&copy; {year} Raza Ur Rehman. All rights reserved</p>
+        <nav className="flex flex-wrap md:items-stretch">
+          {sitemap.map(({ label, to }) => (
+            <Link key={label} to={to} className="flex items-center border-l border-[#d9dadd] px-4 dark:border-white/10 py-3 hover:text-spec-blue md:py-4">
+              {label}
+            </Link>
+          ))}
+          {socials.map(({ label, href }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center border-l border-[#d9dadd] px-4 dark:border-white/10 py-3 hover:text-spec-blue md:py-4"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
   );

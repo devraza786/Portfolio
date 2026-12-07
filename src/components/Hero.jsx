@@ -1,57 +1,73 @@
-/* ___________________________ *\
- * components
-\* ___________________________ */
+import { Link } from "react-router-dom";
+import DownloadCv from "./DownloadCv";
 
-import { ButtonOutline, ButtonPrimary } from "./Button";
+const stats = [
+  { label: "Roles", value: "4", suffix: "+", caption: "Work experiences", color: "text-spec-ink" },
+  { label: "Projects", value: "30", suffix: "+", caption: "Web apps shipped", color: "text-spec-blue" },
+  { label: "Certs", value: "5", suffix: "+", caption: "Certifications", color: "text-spec-green" },
+  { label: "Education", value: "3", suffix: "+", caption: "Education and training", color: "text-spec-ink" },
+];
+
+const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide";
 
 const Hero = () => {
   return (
-    <section className="pt-28 lg:pt-36  ">
-      <div className="container items-center lg:grid lg:grid-cols-2 lg:gap-16 ">
-        <div>
-          <div className="flex items-center gap-4">
-            <figure className="img-wrapper w-9 h-9 rounded-lg">
-              <img
-                src="/images/vector1.svg"
-                width={40}
-                height={40}
-                className="img-cover "
-                alt="Avatar"
-              />
-              
-            </figure>
-            <div className="flex items-center gap-1.5 text-sm text-zinc-400 tracking-wide">
-              <span className="relative w-2 h-2 rounded-full bg-emerald-400">
-                <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping"></span>
-              </span>
-              Available for work
+    <section className="bg-white text-spec-ink pt-11">
+      <div className="spec-grid-lines relative">
+        <div className="absolute left-0 bottom-12 hidden md:flex flex-col gap-[7px]" aria-hidden="true">
+          <span className="w-1 h-[27px] bg-spec-orange" />
+          <span className="w-1 h-[27px] bg-spec-blue" />
+          <span className="w-1 h-[27px] bg-spec-green" />
+        </div>
+
+        <div className="relative z-10 px-6 py-8 md:px-14 md:py-20 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all">
+          <p className={`${monoLabel} mb-8 text-neutral-500`}>§ 00 — Raza Ur Rehman</p>
+          <div className="grid gap-10 lg:grid-cols-[3fr_1fr] lg:gap-20">
+            <h1 className="m-0 font-medium leading-[0.94] tracking-[-0.04em] text-[48px] md:text-[96px] lg:text-[120px]">
+              MERN Stack
+              <br />
+              Developer.
+              <br />
+              <span className="text-[24px] md:text-[48px] lg:text-[60px]">Building dynamic web apps</span>
+            </h1>
+            <div className="border-l border-black/10 pl-6 lg:ml-2">
+              <p className={`${monoLabel} text-neutral-500`}>Abstract</p>
+              <p className="mt-3 text-[14px] leading-[1.6]">
+                Self-motivated MERN Stack Developer building responsive interfaces and RESTful APIs with React.js,
+                Node.js, Express.js and MongoDB. I am seeking experienced developer roles where I can contribute and grow.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to="/contact"
+                  className="flex w-full items-center font-mono-ui text-[12px] md:inline-flex md:w-auto"
+                >
+                  <span className="bg-spec-blue px-3.5 py-3 text-white">→</span>
+                  <span className="flex-1 bg-spec-ink px-4.5 py-3 text-center text-white md:flex-none">CONTACT ME</span>
+                </Link>
+                <DownloadCv />
+              </div>
             </div>
           </div>
+        </div>
+      </div>
 
-          <h2 className="headline_1 max-w-[15ch] sm:max-w-[20ch] lg:max-w-[15ch] mt-5 mb-8 lg:mb-10">
-            Building Scalable Modern Websites for the Future
-          </h2>
-          <div className="flex items-center gap-4">
-            <ButtonPrimary 
-            label="Download CV"
-            icon="download" />
-            <ButtonOutline 
-            href="#about"
-            label="Scroll Down"
-            icon="arrow_downward" />
+      <div className="grid grid-cols-2 md:grid-cols-4 border-y border-black/10">
+        {stats.map(({ label, value, suffix, caption, color }, i) => (
+          <div
+            key={label}
+            className={
+              "flex flex-col items-center text-center px-3 py-8 border-black/10 md:border-r md:last:border-r-0 max-md:border-b " +
+              (i % 2 === 0 ? "max-md:border-r" : "")
+            }
+          >
+            <span className={`${monoLabel} text-[10px] font-medium ${color}`}>{label}</span>
+            <span className={`mt-4 leading-none tracking-[-0.03em] text-[clamp(2.5rem,4vw,3.75rem)] ${color}`}>
+              {value}
+              {suffix && <span className="text-[0.5em] tracking-normal">{suffix}</span>}
+            </span>
+            <span className={`mt-4 ${monoLabel} text-[10px] text-neutral-500`}>{caption}</span>
           </div>
-        </div>
-        <div className="">
-          <figure className="">
-            <img
-              src="/images/vector2.svg"
-              width={500}
-              height={500}
-              alt="Hero Image "
-              className="hidden lg:block"
-            />
-          </figure>
-        </div>
+        ))}
       </div>
     </section>
   );

@@ -1,39 +1,36 @@
-import { skillItem } from "../utils/Skill";
-import SkillCard from "./SkillCard";
-
-
+import { stackGroups } from "../utils/Stack";
 
 const Skill = () => {
-
-
-
-
-
-
   return (
-    <section className="section">
-      <div className="container ">
-        <h2 className="headline_2 reveal-up">Essential Tools I use</h2>
-        <p className="text-zinc-400 mt-3 mb-8 max-w-[50ch] ">
-          Discover the powerful tools and technologies I use to create
-          exceptional, high-performing websites & applications.
-        </p>
-        <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
-          {
-            skillItem.map(({imgSrc, label,desc},key ) => 
-            (
-              <SkillCard
-              imgSrc={imgSrc}
-              label={label}
-              desc={desc}
-              key={key}
-              classes="reveal-up"                               
-              />
-            ) )
-          }
-        </div>
+    <div className="px-6 md:px-10 pt-28 pb-24">
+      <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">§ 05 — Tech stack</p>
+      <h2 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(4rem,10vw,9rem)]">
+        /stack
+      </h2>
+
+      <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-x-0 md:gap-y-14">
+        {stackGroups.map(({ title, items }, i) => (
+          <div key={title} className={"md:px-6 " + (i % 3 > 0 ? "md:border-l border-black/10" : "md:pl-0")}>
+            <p className="pb-3 border-b border-black/10 font-mono-ui text-[10px] uppercase tracking-wide text-neutral-500">
+              {title}
+            </p>
+            <ul>
+              {items.map(({ label, desc }) => (
+                <li
+                  key={label}
+                  className="flex items-center justify-between gap-4 py-3 border-b border-black/10 font-grotesk text-[17px]"
+                >
+                  <span>{label}</span>
+                  <span className="text-right font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">
+                    {desc}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </section>
+    </div>
   );
 };
 

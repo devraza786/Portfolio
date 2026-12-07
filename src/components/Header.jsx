@@ -1,50 +1,55 @@
-/* ___________________________ *\
- * Node module
-\* ___________________________ */
-import { useState } from "react"
-
-/* ___________________________ *\
- * components
-\* ___________________________ */
-import Navbar from "./Navbar"
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import Navbar from "./Navbar";
 
 const Header = () => {
-
   const [navOpen, setNavOpen] = useState(false);
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+
+  const toggleTheme = () => {
+    const next = !dark;
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("theme", next ? "dark" : "light");
+    setDark(next);
+  };
 
   return (
-    <header className="fixed  top-0 left-0 w-full h-20 flex items-center z-90 bg-gradient-to-b from-zinc-900 to-zinc-900/0">
-        <div className="max-w-screen-2xl w-full mx-auto px-4 flex justify-between items-center, md:px-6  place-items-center">
-          <h1 className="flex items-center gap-1 font-bold text-3xl">
-            <a href="/" className="logo w-full h-full rounded-xl flex items-center justify-center">
-                <img src="/images/logo.svg" width={25}
-                height={25}
-                alt="Raza" />
-            </a>
-            aza
-          </h1>
-          <div className="relative md:justify-self-center bg-zinc-700/20 p-1 rounded-xl">
-            <button 
-            className=" menu-btn, md:hidden  " 
-            onClick={() => setNavOpen((prev) => !prev)}
-            >
-              <span className="material-symbols-rounded w-8 h-8 grid place-items-center text-zinc-200">
-                {navOpen ? 'close' : 'menu'}
-              </span>
-            </button>
+    <header className="fixed top-0 left-0 w-full h-11 z-90 flex items-stretch bg-white text-spec-ink border-b border-black/10">
+      <Link to="/" className="flex items-center px-5 border-r border-black/10">
+        <img src="/images/logo-light.webp" alt="RAZA" className="h-4 w-auto dark:hidden" />
+        <img src="/images/logo-dark.webp" alt="RAZA" className="hidden h-4 w-auto dark:block" />
+      </Link>
 
-            <Navbar navOpen={navOpen} />
-          </div>
-          <div className="max-md:hidden">
-            <a href="#contact"
-          className="btn btn-secondary md:justify-self-end "
-          >
-            Contact Me
-          </a>
-          </div>
-        </div>
+      <Navbar navOpen={navOpen} onNavigate={() => setNavOpen(false)} />
+
+      <div className="ml-auto flex items-center gap-1.5 pr-4 md:pr-6 font-mono-ui text-[11px] uppercase tracking-wide font-medium text-spec-green">
+        <span aria-hidden="true">●</span>
+        <span className="max-sm:hidden">Accepting new work</span>
+      </div>
+
+      <button
+        type="button"
+        aria-label="Toggle colour mode"
+        onClick={toggleTheme}
+        className="grid place-items-center w-11 border-l border-black/10"
+      >
+        <span className="material-symbols-rounded text-[20px]! text-spec-ink">
+          {dark ? "light_mode" : "dark_mode"}
+        </span>
+      </button>
+
+      <button
+        type="button"
+        aria-label="Toggle menu"
+        onClick={() => setNavOpen((prev) => !prev)}
+        className="md:hidden grid place-items-center w-11 border-l border-black/10"
+      >
+        <span className="material-symbols-rounded text-[20px]! text-spec-ink">
+          {navOpen ? "close" : "menu"}
+        </span>
+      </button>
     </header>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;
