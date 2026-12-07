@@ -45,8 +45,8 @@ const About = () => {
               A self-motivated MERN Stack Developer, seeking experienced developer roles where I can contribute and grow.
             </p>
             <p className="mt-8 max-w-[60ch] text-[15px] leading-relaxed text-neutral-700">
-              I build responsive user interfaces and RESTful APIs with MongoDB, Express.js, React.js and Node.js, from
-              small projects to full-stack systems. I am also exploring Agentic AI for modern web applications.
+              I build responsive user interfaces and RESTful APIs with Neon, Express.js, React.js and Node.js, from
+              small projects to full-stack systems. I also work with Next.js and TanStack for modern web applications.
             </p>
             <div className="mt-10">
               <DownloadCv />
