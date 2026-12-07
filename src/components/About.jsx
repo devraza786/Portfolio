@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import DownloadCv from "./DownloadCv";
-import { aboutStats, milestones } from "../utils/Journey";
+import { aboutExperience, aboutStats, milestones } from "../utils/Journey";
 
 const principles = [
   "Ship small pieces early, then improve them.",
@@ -86,7 +86,24 @@ const About = () => {
       </section>
 
       <section className="mt-32">
-        <p className={monoLabel}>§ 04.2 — Process</p>
+        <p className={monoLabel}>§ 04.2 — Experience</p>
+        <h2 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(3.5rem,8vw,7rem)]">
+          /experience
+        </h2>
+
+        <div className="mt-14 border-t border-black/10">
+          {aboutExperience.map(({ title, detail, period }) => (
+            <div key={title} className="grid md:grid-cols-[1fr_1fr_1fr] gap-2 md:gap-6 py-5 border-b border-black/10">
+              <p className="font-grotesk text-[18px] font-medium tracking-[-0.01em]">{title}</p>
+              <p className="text-[14px] text-neutral-700">{detail}</p>
+              <p className={monoLabel}>{period}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-32">
+        <p className={monoLabel}>§ 04.3 — Process</p>
         <h2 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(3.5rem,8vw,7rem)]">
           /process
         </h2>

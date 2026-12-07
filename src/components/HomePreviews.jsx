@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { works } from "../utils/Work";
 import { services } from "../utils/Services";
 import { stackGroups } from "../utils/Stack";
-import { aboutStats, milestones } from "../utils/Journey";
+import { aboutExperience, aboutStats, milestones } from "../utils/Journey";
 
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500";
 
@@ -293,13 +293,6 @@ export const StackPreview = () => (
     </div>
   </section>
 );
-
-const aboutExperience = [
-  { title: "Web Developer", detail: "Linkage", period: "December 2025 to October 2026" },
-  { title: "Administrative Assistant", detail: "Al Munaf Traders", period: "February 2025 to May 2026" },
-  { title: "Front-End Development", detail: "DevelopersHub Corporation", period: "November 2025 to December 2025" },
-  { title: "Frontend Developer", detail: "CodeAlpha", period: "October 2025" },
-];
 
 const aboutEducation = [
   { title: "MERN Stack Developer, Computer Science", detail: "Saylani Mass I.T. Training", period: "2023 to 2025" },

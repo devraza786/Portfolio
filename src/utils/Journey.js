@@ -3,6 +3,13 @@ export const aboutStats = [
   { value: "5", caption: "Projects shipped" },
 ];
 
+export const aboutExperience = [
+  { title: "Web Developer", detail: "Linkage", period: "December 2025 to October 2026" },
+  { title: "Administrative Assistant", detail: "Al Munaf Traders", period: "February 2025 to May 2026" },
+  { title: "Front-End Development", detail: "DevelopersHub Corporation", period: "November 2025 to December 2025" },
+  { title: "Frontend Developer", detail: "CodeAlpha", period: "October 2025" },
+];
+
 export const milestones = [
   { step: "01", title: "Foundations", desc: "Front-end development training at Simplilearn, completed September 2025.", color: "text-spec-blue" },
   { step: "02", title: "MERN stack", desc: "MERN Stack Developer, Computer Science, at Saylani Mass I.T. Training, 2023 to 2025.", color: "text-spec-green" },
