@@ -236,13 +236,32 @@ body {
     }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 767px) {
     .model-card:nth-child(n) {
         border-right: 0;
         border-bottom: 1px solid #d9dadd;
     }
     .model-card:last-child {
         border-bottom: 0;
+    }
+
+    .featured-deck {
+        flex-direction: column;
+        justify-content: flex-start;
+        overflow: visible;
+        gap: 24px;
+        padding: 0;
+    }
+    .deck-card {
+        flex: none;
+        transform: none;
+    }
+    .deck-card + .deck-card {
+        margin-left: 0;
+    }
+    .deck-card:hover,
+    .deck-card:focus-within {
+        transform: none;
     }
 }
 

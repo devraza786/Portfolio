@@ -36,13 +36,10 @@ const Hero = () => {
                 Self-motivated MERN Stack Developer building responsive interfaces and RESTful APIs with React.js,
                 Node.js, Express.js and MongoDB. I am seeking experienced developer roles where I can contribute and grow.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  to="/contact"
-                  className="flex w-full items-center font-mono-ui text-[12px] md:inline-flex md:w-auto"
-                >
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link to="/contact" className="inline-flex items-center font-mono-ui text-[12px]">
                   <span className="bg-spec-blue px-3.5 py-3 text-white">→</span>
-                  <span className="flex-1 bg-spec-ink px-4.5 py-3 text-center text-white md:flex-none">CONTACT ME</span>
+                  <span className="bg-spec-ink px-4.5 py-3 text-white">CONTACT ME</span>
                 </Link>
                 <DownloadCv />
               </div>
