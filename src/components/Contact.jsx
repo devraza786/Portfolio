@@ -120,7 +120,7 @@ const Contact = () => {
           </div>
 
           <p className={`mt-12 ${monoLabel}`}>Availability</p>
-          <p className="mt-3 font-grotesk text-[22px] leading-tight tracking-[-0.02em]">Open to entry-level roles.</p>
+          <p className="mt-3 font-grotesk text-[22px] leading-tight tracking-[-0.02em]">Seeking experienced developer roles.</p>
 
           <p className={`mt-10 ${monoLabel}`}>Core stack</p>
           <div className="mt-4 flex flex-wrap gap-2 font-mono-ui text-[11px] uppercase tracking-wide">
