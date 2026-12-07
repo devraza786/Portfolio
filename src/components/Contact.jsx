@@ -6,7 +6,6 @@ import DownloadCv from "./DownloadCv";
 
 const channels = [
   { label: "Email", value: "dev.razaurrehaman@gmail.com", href: "mailto:dev.razaurrehaman@gmail.com" },
-  { label: "Phone", value: "0347-0120960", href: "tel:+923470120960" },
   { label: "GitHub", value: "github.com/devraza786", href: "https://github.com/devraza786/" },
   { label: "LinkedIn", value: "linkedin.com/in/raza-ur-rehman786", href: "https://www.linkedin.com/in/raza-ur-rehman786" },
 ];
