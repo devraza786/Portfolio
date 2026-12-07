@@ -39,6 +39,7 @@ export const stackGroups = [
       { label: "MongoDB", desc: "Database" },
       { label: "Neon", desc: "Serverless Postgres" },
       { label: "Firebase", desc: "Backend platform" },
+      { label: "Cloudflare", desc: "Edge platform" },
       { label: "Supabase", desc: "Backend platform" },
     ],
   },
@@ -60,6 +61,10 @@ export const stackGroups = [
     items: [
       { label: "Postman", desc: "API testing" },
       { label: "Vite", desc: "Build tooling" },
+      { label: "Vercel AI SDK", desc: "AI integration" },
+      { label: "OpenAI SDK", desc: "API client" },
+      { label: "OpenAI GPT", desc: "LLM API" },
+      { label: "Claude", desc: "LLM API" },
     ],
   },
 ];
