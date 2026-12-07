@@ -35,7 +35,7 @@ export const stackGroups = [
     title: "Databases & cloud",
     items: [
       { label: "MongoDB", desc: "Database" },
-      { label: "Mongoose", desc: "ODM" },
+      { label: "Neon", desc: "Serverless Postgres" },
       { label: "Firebase", desc: "Backend platform" },
       { label: "Supabase", desc: "Backend platform" },
     ],
