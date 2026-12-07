@@ -245,10 +245,10 @@ const stackColumns = [
     groups: ["Back-end", "Databases & cloud"],
   },
   {
-    title: "Tools & AI",
+    title: "Tools & workflow",
     text: "text-spec-ink",
     dot: "bg-spec-ink",
-    groups: ["Tools & methods", "AI"],
+    groups: ["Tools & methods", "Developer tools"],
   },
 ];
 

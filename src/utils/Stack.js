@@ -52,10 +52,10 @@ export const stackGroups = [
     ],
   },
   {
-    title: "AI",
+    title: "Developer tools",
     items: [
-      { label: "Agentic AI", desc: "Exploring" },
-      { label: "Artificial Intelligence", desc: "Learning" },
+      { label: "Postman", desc: "API testing" },
+      { label: "Vite", desc: "Build tooling" },
     ],
   },
 ];
