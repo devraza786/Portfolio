@@ -1,6 +1,6 @@
 export const aboutStats = [
   { value: "4", caption: "Work experiences" },
-  { value: "5", caption: "Projects shipped" },
+  { value: "30+", caption: "Projects shipped" },
 ];
 
 export const aboutExperience = [
