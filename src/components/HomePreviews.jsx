@@ -339,8 +339,9 @@ export const AboutPreview = () => (
           Raza Ur Rehman, a MERN Stack Developer.
         </p>
         <p className="mt-6 max-w-[48ch] text-[15px] leading-relaxed text-neutral-700">
-          I build responsive user interfaces and RESTful APIs with MongoDB, Express.js, React.js and Node.js, from
-          small projects to full-stack systems.
+          Frontend and web developer specializing in responsive, high-performance interfaces with React.js and
+          Next.js. Full-stack experience with Node.js, Express.js and MongoDB, building RESTful APIs and web
+          applications.
         </p>
       </div>
       <AboutList heading="Experience" items={aboutExperience} />
