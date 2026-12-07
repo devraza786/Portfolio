@@ -12,7 +12,7 @@ const channels = [
 
 const engagements = ["Web app", "Front-end UI", "API and database", "Bug fix or upgrade", "Other"];
 const timelines = ["ASAP", "1–3 months", "3–6 months", "Just exploring"];
-const stack = ["MongoDB", "Express.js", "React.js", "Node.js"];
+const stack = ["Next.js", "React.js", "Node.js", "Express.js", "Neon", "TanStack"];
 
 const initialForm = { name: "", email: "", engagement: "", timeline: "", message: "" };
 const EMAIL_PASSKEY = import.meta.env.VITE_EMAIL_PASSKEY;
