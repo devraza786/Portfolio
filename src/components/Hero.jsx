@@ -3,7 +3,7 @@ import DownloadCv from "./DownloadCv";
 
 const stats = [
   { label: "Roles", value: "4", suffix: "+", caption: "Work experiences", color: "text-spec-ink" },
-  { label: "Projects", value: "5", suffix: "+", caption: "Web apps shipped", color: "text-spec-blue" },
+  { label: "Projects", value: "30", suffix: "+", caption: "Web apps shipped", color: "text-spec-blue" },
   { label: "Certs", value: "3", suffix: "+", caption: "Certifications", color: "text-spec-green" },
   { label: "Education", value: "3", suffix: "+", caption: "Education and training", color: "text-spec-ink" },
 ];
