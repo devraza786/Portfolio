@@ -7,6 +7,7 @@ export const stackGroups = [
       { label: "HTML5", desc: "Structure" },
       { label: "CSS3", desc: "Styling" },
       { label: "Python", desc: "Basic" },
+      { label: "Node.js", desc: "Runtime" },
     ],
   },
   {
@@ -26,7 +27,6 @@ export const stackGroups = [
   {
     title: "Back-end",
     items: [
-      { label: "Node.js", desc: "Runtime" },
       { label: "Express.js", desc: "Web framework" },
       { label: "RESTful APIs", desc: "API design" },
       { label: "JWT authentication", desc: "Security" },
