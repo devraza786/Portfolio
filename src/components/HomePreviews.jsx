@@ -151,7 +151,7 @@ const ModelCard = ({ title, desc, items, index }) => {
         {title}
       </h3>
       <p className="mt-2.5 text-[14px] leading-[1.55] text-ink/75">{desc}</p>
-      <div className="mt-5 border-t border-[#d9dadd] pt-4">
+      <div className="mt-5 border-t border-[#d9dadd] pt-4 dark:border-white/10">
         {items.map((item) => (
           <div key={item} className="mb-1.5 flex gap-2.5 font-mono-ui text-[11px] tracking-[0.02em]">
             <span className={accent}>›</span>
@@ -177,7 +177,10 @@ ModelCard.propTypes = {
 };
 
 export const ServicesPreview = () => (
-  <section id="services" className="services-section border-t border-[#d9dadd] bg-paper px-6 py-8 md:px-14 md:py-18">
+  <section
+    id="services"
+    className="services-section border-t border-[#d9dadd] bg-paper px-6 py-8 dark:border-white/10 dark:bg-[#0f0f10] md:px-14 md:py-18"
+  >
     <div className="mb-12 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start">
       <div>
         <p className="mb-3 font-mono-ui text-[11px] uppercase tracking-wide text-ink/60">§ 02 — Services</p>
@@ -203,7 +206,7 @@ export const ServicesPreview = () => (
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 font-mono-ui text-[13px] md:justify-end">
           <Link to="/contact" className="flex w-full items-center md:inline-flex md:w-auto max-[359px]:text-[12px]">
-            <span className="bg-spec-blue px-[18px] py-4 text-white">→</span>
+            <span className="bg-spec-blue px-[18px] py-4 text-[#ffffff]">→</span>
             <span className="flex-1 bg-ink px-6 py-4 text-center text-white md:flex-none max-[359px]:px-3">
               CONTACT ME
             </span>
@@ -211,7 +214,7 @@ export const ServicesPreview = () => (
         </div>
       </div>
     </div>
-    <div className="grid grid-cols-2 border border-[#d9dadd] bg-white max-[359px]:grid-cols-1">
+    <div className="grid grid-cols-2 border border-[#d9dadd] bg-white dark:border-white/10 max-[359px]:grid-cols-1">
       {services.map((service, i) => (
         <ModelCard
           key={service.title}
