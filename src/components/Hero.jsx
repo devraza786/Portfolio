@@ -34,7 +34,7 @@ const Hero = () => {
               <p className={`${monoLabel} text-neutral-500`}>Abstract</p>
               <p className="mt-3 text-[14px] leading-[1.6]">
                 Self-motivated MERN Stack Developer building responsive interfaces and RESTful APIs with React.js,
-                Node.js, Express.js and MongoDB. I am looking for an entry-level role where I can contribute and grow.
+                Node.js, Express.js and MongoDB. I am seeking experienced developer roles where I can contribute and grow.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link

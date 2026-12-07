@@ -17,7 +17,7 @@ const milestones = [
   { step: "01", title: "Foundations", desc: "Front-end development training at Simplilearn, completed September 2025.", color: "text-spec-blue" },
   { step: "02", title: "MERN stack", desc: "MERN Stack Developer, Computer Science, at Saylani Mass I.T. Training, 2023 to 2025.", color: "text-spec-green" },
   { step: "03", title: "Experience", desc: "Front-end and web developer roles from October 2025 at CodeAlpha, DevelopersHub and Linkage, plus an administrative role at Al Munaf Traders from February 2025.", color: "text-spec-orange" },
-  { step: "04", title: "Next", desc: "Agentic AI training at Saylani until July 2026, and an entry-level role where I can contribute.", color: "text-spec-ink" },
+  { step: "04", title: "Next", desc: "Agentic AI training at Saylani until July 2026, and an experienced developer role where I can contribute.", color: "text-spec-ink" },
 ];
 
 const process = [
@@ -42,7 +42,7 @@ const About = () => {
         <div className="mt-14 grid gap-12 border-t border-black/10 pt-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
           <div>
             <p className="font-grotesk text-[28px] leading-snug tracking-[-0.02em] md:text-[34px]">
-              A self-motivated MERN Stack Developer, looking for an entry-level role where I can contribute and grow.
+              A self-motivated MERN Stack Developer, seeking experienced developer roles where I can contribute and grow.
             </p>
             <p className="mt-8 max-w-[60ch] text-[15px] leading-relaxed text-neutral-700">
               I build responsive user interfaces and RESTful APIs with MongoDB, Express.js, React.js and Node.js, from
