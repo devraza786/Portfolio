@@ -139,7 +139,6 @@ body {
 
 .featured-deck {
     display: flex;
-    justify-content: center;
     overflow-x: auto;
     padding: 24px 24px 40px;
     scrollbar-width: none;
@@ -154,6 +153,12 @@ body {
 }
 .deck-card + .deck-card {
     margin-left: -36px;
+}
+.deck-card:first-child {
+    margin-left: auto;
+}
+.deck-card:last-child {
+    margin-right: auto;
 }
 .deck-card:hover,
 .deck-card:focus-within {
@@ -195,85 +200,9 @@ body {
     --color-magenta-soft: #2e1a2c;
 }
 
-.dark .services-section .model-card {
-    border-color: rgb(255 255 255 / 0.1);
-}
-
-.model-card {
-    display: block;
-    font-family: var(--font-body);
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 24px;
-    color: var(--color-ink);
-    background-color: var(--fill);
-    background-image: linear-gradient(135deg, var(--fill) 0%, var(--fill) 49%, var(--color-white) 51%, var(--color-white) 100%);
-    background-size: 400% 400%;
-    background-position: 100% 100%;
-    border-bottom: 1px solid #d9dadd;
-    cursor: crosshair;
-    transition: all;
-}
-
-.model-card:nth-child(odd) {
-    border-right: 1px solid #d9dadd;
-}
-
-.model-card:nth-child(n + 3) {
-    border-bottom: 0;
-}
-
-.model-card.is-in {
-    animation: model-fill 0.9s cubic-bezier(0.33, 0.9, 0.3, 1) var(--in-delay, 0ms) forwards;
-}
-
-@keyframes model-fill {
-    from {
-        background-position: 100% 100%;
-    }
-    to {
-        background-position: 0% 0%;
-    }
-}
-
-@media (max-width: 767px) {
-    .model-card:nth-child(n) {
-        border-right: 0;
-        border-bottom: 1px solid #d9dadd;
-    }
-    .model-card:last-child {
-        border-bottom: 0;
-    }
-
-    .featured-deck {
-        flex-direction: column;
-        justify-content: flex-start;
-        overflow: visible;
-        gap: 24px;
-        padding: 0;
-    }
-    .deck-card {
-        flex: none;
-        transform: none;
-    }
-    .deck-card + .deck-card {
-        margin-left: 0;
-    }
-    .deck-card:hover,
-    .deck-card:focus-within {
-        transform: none;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .deck-card {
         transition: none;
-    }
-    .model-card {
-        background-position: 0% 0%;
-    }
-    .model-card.is-in {
-        animation: none;
     }
 }
 

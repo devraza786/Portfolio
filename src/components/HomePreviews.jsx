@@ -1,5 +1,4 @@
 import PropTypes from "prop-types";
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { works } from "../utils/Work";
 import { services } from "../utils/Services";
@@ -110,65 +109,23 @@ export const WorkPreview = () => (
   </section>
 );
 
-const modelFills = [
-  "var(--color-blue-soft)",
-  "var(--color-green-soft)",
-  "var(--color-orange-soft)",
-  "var(--color-magenta-soft)",
-];
-
-const modelAccents = ["text-spec-blue", "text-spec-green", "text-spec-orange", "text-ink"];
-
-const ModelCard = ({ title, desc, items, index }) => {
-  const ref = useRef(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio >= 0.99) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 1 },
-    );
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const accent = modelAccents[index];
-
-  return (
-    <div
-      ref={ref}
-      className={`model-card p-5 md:p-8 ${inView ? "is-in" : ""}`}
-      style={{ "--fill": modelFills[index], "--in-delay": `${(index % 2) * 110}ms` }}
-    >
-      <span className={`font-mono-ui text-[11px] font-semibold uppercase tracking-wide ${accent}`}>
-        MODEL.0{index + 1}
-      </span>
-      <h3 className="mt-3.5 m-0 font-grotesk text-[22px] leading-[1.2] font-medium tracking-[-0.015em] md:text-[30px] md:leading-[1.1]">
-        {title}
-      </h3>
-      <p className="mt-2.5 text-[14px] leading-[1.55] text-ink/75">{desc}</p>
-      <div className="mt-5 border-t border-[#d9dadd] pt-4 dark:border-white/10">
-        {items.map((item) => (
-          <div key={item} className="mb-1.5 flex gap-2.5 font-mono-ui text-[11px] tracking-[0.02em]">
-            <span className={accent}>›</span>
-            <span>{item}</span>
-          </div>
-        ))}
-      </div>
-      <Link
-        to="/services"
-        className={`mt-4 inline-block font-mono-ui text-[11px] tracking-[0.02em] underline ${accent}`}
-      >
-        {title.toUpperCase()} →
-      </Link>
-    </div>
-  );
-};
+const ModelCard = ({ title, desc, items, index }) => (
+  <div className="p-8 md:p-10 border-r border-b border-black/10">
+    <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">[ 0{index + 1} ]</p>
+    <h3 className="mt-4 font-grotesk text-[28px] font-medium tracking-[-0.03em]">{title}</h3>
+    <p className="mt-3 max-w-[48ch] text-[14px] leading-relaxed text-neutral-700">{desc}</p>
+    <ul className="mt-6 font-mono-ui text-[12px] text-neutral-700">
+      {items.map((item) => (
+        <li key={item} className="py-1">
+          — {item}
+        </li>
+      ))}
+    </ul>
+    <Link to="/work" className="mt-6 inline-block font-mono-ui text-[11px] uppercase tracking-wide text-spec-blue hover:underline">
+      See projects →
+    </Link>
+  </div>
+);
 
 ModelCard.propTypes = {
   title: PropTypes.string.isRequired,
@@ -215,7 +172,7 @@ export const ServicesPreview = () => (
         </div>
       </div>
     </div>
-    <div className="grid grid-cols-1 border border-[#d9dadd] bg-white dark:border-white/10 md:grid-cols-2">
+    <div className="grid border-t border-l border-black/10 md:grid-cols-2">
       {services.map((service, i) => (
         <ModelCard
           key={service.title}
