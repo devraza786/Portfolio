@@ -27,7 +27,8 @@ const Header = () => {
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="ml-auto flex items-center gap-1.5 pr-4 md:pr-6 font-mono-ui text-[11px] uppercase tracking-wide font-medium text-spec-green hover:underline"
+        aria-label="Chat on WhatsApp"
+        className="ml-auto flex h-11 items-center gap-1.5 px-4 md:px-6 border-l border-black/10 font-mono-ui text-[11px] uppercase tracking-wide font-medium text-spec-green transition-colors hover:bg-black/5 hover:underline"
       >
         <span aria-hidden="true" className="animate-pulse motion-reduce:animate-none">●</span>
         <span className="max-sm:hidden">Accepting new work</span>
