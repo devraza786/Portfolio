@@ -237,6 +237,12 @@ body {
 }
 
 @media (max-width: 767px) {
+    .mobile-deck-slide .deck-card {
+        flex-basis: min(78vw, 320px);
+    }
+}
+
+@media (max-width: 767px) {
     .model-card:nth-child(n) {
         border-right: 0;
         border-bottom: 1px solid #d9dadd;

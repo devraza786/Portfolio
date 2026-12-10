@@ -155,7 +155,7 @@ const MobileDeck = ({ projects }) => {
           style={{ transform: `translateX(calc(${-index * 100}% + ${dragX}px))` }}
         >
           {projects.map((project, i) => (
-            <div key={project.title} className="flex w-full shrink-0 justify-center py-6">
+            <div key={project.title} className="mobile-deck-slide flex w-full shrink-0 justify-center py-6">
               <DeckCard project={project} index={i} />
             </div>
           ))}
