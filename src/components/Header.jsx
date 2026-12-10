@@ -16,8 +16,8 @@ const Header = () => {
   return (
     <header className="fixed top-0 left-0 w-full h-11 z-90 flex items-stretch bg-white text-spec-ink border-b border-black/10">
       <Link to="/" className="flex items-center px-5 border-r border-black/10">
-        <img src="/images/logo-light.webp" alt="RAZA" className="h-4 w-auto object-contain dark:hidden" />
-        <img src="/images/logo-dark.webp" alt="RAZA" className="hidden h-4 w-auto object-contain dark:block" />
+        <img src="/images/logo-light.webp" alt="RAZA" className="h-6 w-auto object-contain dark:hidden" />
+        <img src="/images/logo-dark.webp" alt="RAZA" className="hidden h-6 w-auto object-contain dark:block" />
       </Link>
 
       <Navbar navOpen={navOpen} onNavigate={() => setNavOpen(false)} />
