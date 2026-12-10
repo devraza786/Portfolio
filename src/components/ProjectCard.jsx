@@ -1,5 +1,27 @@
 import PropTypes from "prop-types";
 
+export const ProjectMonogram = ({ title }) => {
+  const initials = title
+    .replace(/[^A-Za-z0-9\s]/g, "")
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
+
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-full w-full items-center justify-center bg-neutral-50 font-grotesk text-[64px] font-medium leading-none tracking-[-0.04em] text-spec-ink"
+    >
+      {initials}
+    </div>
+  );
+};
+
+ProjectMonogram.propTypes = {
+  title: PropTypes.string.isRequired,
+};
+
 const ProjectCard = ({ number, imgSrc, title, tags, projectLink, tint }) => {
   return (
     <a
@@ -20,12 +42,16 @@ const ProjectCard = ({ number, imgSrc, title, tags, projectLink, tint }) => {
         </span>
       </div>
       <div className="aspect-[4/3] overflow-hidden border border-black/10 bg-white">
-        <img
-          src={imgSrc}
-          alt={title}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        {imgSrc ? (
+          <img
+            src={imgSrc}
+            alt={title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <ProjectMonogram title={title} />
+        )}
       </div>
       <div>
         <p className="font-grotesk text-[22px] font-medium leading-tight tracking-[-0.02em]">{title}</p>
@@ -37,7 +63,7 @@ const ProjectCard = ({ number, imgSrc, title, tags, projectLink, tint }) => {
 
 ProjectCard.propTypes = {
   number: PropTypes.string.isRequired,
-  imgSrc: PropTypes.string.isRequired,
+  imgSrc: PropTypes.string,
   title: PropTypes.string.isRequired,
   tags: PropTypes.array.isRequired,
   projectLink: PropTypes.string,

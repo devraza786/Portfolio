@@ -5,6 +5,7 @@ import { works } from "../utils/Work";
 import { services } from "../utils/Services";
 import { stackGroups } from "../utils/Stack";
 import { aboutExperience, aboutStats, milestones } from "../utils/Journey";
+import { ProjectMonogram } from "./ProjectCard";
 
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500";
 
@@ -40,7 +41,7 @@ const faceBase =
   "deck-face flex flex-col p-4 overflow-hidden border border-[#d9dadd] font-body font-normal text-base leading-6 text-ink bg-magenta-soft shadow-2xl cursor-pointer";
 
 const projectShape = PropTypes.shape({
-  imgSrc: PropTypes.string.isRequired,
+  imgSrc: PropTypes.string,
   title: PropTypes.string.isRequired,
   tags: PropTypes.array.isRequired,
   projectLink: PropTypes.string.isRequired,
@@ -56,7 +57,11 @@ const DeckFace = ({ project, index }) => {
         <span>[ {number} ]</span>
       </div>
       <div className="min-h-0 flex-1 overflow-hidden border border-black/10 bg-white">
-        <img src={project.imgSrc} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+        {project.imgSrc ? (
+          <img src={project.imgSrc} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+        ) : (
+          <ProjectMonogram title={project.title} />
+        )}
       </div>
       <div>
         <h3 className="font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
