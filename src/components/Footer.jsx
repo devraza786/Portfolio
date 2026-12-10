@@ -8,7 +8,6 @@ const navLinkClass =
 
 const details = [
   { label: "Email", value: "hello@razaurrehman.online", href: "mailto:hello@razaurrehman.online" },
-  { label: "WhatsApp", value: <WhatsAppIcon className="h-4 w-4" />, href: WHATSAPP_URL, ariaLabel: "Chat on WhatsApp" },
   { label: "Availability", value: "Seeking experienced developer roles" },
   { label: "Focus", value: "MERN stack developer" },
 ];
@@ -27,21 +26,34 @@ const Footer = () => {
               <br />
               you are.
             </h2>
-            <Link to="/contact" className="mt-12 inline-flex h-11 items-stretch bg-[#ffffff] font-mono-ui text-[11px] uppercase tracking-wide text-[#111111]">
-              <span className="flex w-11 items-center justify-center bg-spec-blue text-[#ffffff]" aria-hidden="true">
-                ↓
-              </span>
-              <span className="flex items-center px-5">Open brief form</span>
-            </Link>
+            <div className="mt-12 flex flex-wrap gap-3">
+              <Link to="/contact" className="inline-flex h-11 items-stretch bg-[#ffffff] font-mono-ui text-[11px] uppercase tracking-wide text-[#111111]">
+                <span className="flex w-11 items-center justify-center bg-spec-blue text-[#ffffff]" aria-hidden="true">
+                  ↓
+                </span>
+                <span className="flex items-center px-5">Open brief form</span>
+              </Link>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-stretch bg-[#ffffff] font-mono-ui text-[11px] uppercase tracking-wide text-[#111111]"
+              >
+                <span className="flex w-11 items-center justify-center bg-spec-blue text-[#ffffff]" aria-hidden="true">
+                  <WhatsAppIcon className="h-5 w-5" />
+                </span>
+                <span className="flex items-center px-5">Chat on WhatsApp</span>
+              </a>
+            </div>
           </div>
 
           <dl className="border-l border-white/10 pl-5 md:pl-8 font-mono-ui text-[11px] uppercase tracking-wide">
-            {details.map(({ label, value, href, ariaLabel }) => (
+            {details.map(({ label, value, href }) => (
               <div key={label} className="relative grid gap-1 border-b border-white/10 py-4 first:pt-0 md:grid-cols-[9rem_1fr] md:items-center md:gap-4">
                 <dt className="leading-5 text-neutral-500">{label}</dt>
                 <dd className="break-words normal-case tracking-normal text-[13px] leading-5 text-[#ffffff]">
                   {href ? (
-                    <a href={href} aria-label={ariaLabel} className="inline-flex h-5 items-center hover:underline after:absolute after:inset-0 after:content-['']">
+                    <a href={href} className="inline-flex h-5 items-center hover:underline after:absolute after:inset-0 after:content-['']">
                       {value}
                     </a>
                   ) : (
