@@ -49,12 +49,10 @@ const projectShape = PropTypes.shape({
 const DeckFace = ({ project, index }) => {
   const { accent } = deckPose[index];
   const number = String(index + 1).padStart(2, "0");
-  const host = new URL(project.projectLink).host;
 
   return (
     <div className={faceBase}>
-      <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
-        <span className="normal-case underline">{host}</span>
+      <div className="flex justify-end font-mono-ui text-[10px] uppercase tracking-wide">
         <span>[ {number} ]</span>
       </div>
       <div className="min-h-0 flex-1 overflow-hidden border border-black/10 bg-white">
@@ -157,16 +155,8 @@ const MobileDeck = ({ projects }) => {
           style={{ transform: `translateX(calc(${-index * 100}% + ${dragX}px))` }}
         >
           {projects.map((project, i) => (
-            <div key={project.title} className="w-full shrink-0 px-1 py-3">
-              <a
-                href={project.projectLink}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Visit ${project.title} live site`}
-                className="relative block h-[400px]"
-              >
-                <DeckFace project={project} index={i} />
-              </a>
+            <div key={project.title} className="flex w-full shrink-0 justify-center py-6">
+              <DeckCard project={project} index={i} />
             </div>
           ))}
         </div>
