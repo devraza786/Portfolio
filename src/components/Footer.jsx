@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
 import { sitemap, socials } from "../utils/Footer";
-import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "../utils/whatsapp";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { WHATSAPP_URL } from "../utils/whatsapp";
 
 const navLinkClass =
   "flex items-center py-1 border-[#d9dadd] dark:border-white/10 hover:text-spec-blue md:border-l md:px-4 md:py-4";
 
 const details = [
   { label: "Email", value: "hello@razaurrehman.online", href: "mailto:hello@razaurrehman.online" },
-  { label: "WhatsApp", value: WHATSAPP_DISPLAY, href: WHATSAPP_URL },
+  { label: "WhatsApp", value: <WhatsAppIcon className="h-4 w-4" />, href: WHATSAPP_URL, ariaLabel: "Chat on WhatsApp" },
   { label: "Availability", value: "Seeking experienced developer roles" },
   { label: "Focus", value: "MERN stack developer" },
 ];
@@ -35,12 +36,12 @@ const Footer = () => {
           </div>
 
           <dl className="border-l border-white/10 pl-5 md:pl-8 font-mono-ui text-[11px] uppercase tracking-wide">
-            {details.map(({ label, value, href }) => (
+            {details.map(({ label, value, href, ariaLabel }) => (
               <div key={label} className="grid gap-1 border-b border-white/10 py-4 first:pt-0 md:grid-cols-[9rem_1fr] md:gap-4">
                 <dt className="text-neutral-500">{label}</dt>
                 <dd className="break-words normal-case tracking-normal text-[13px] text-[#ffffff]">
                   {href ? (
-                    <a href={href} className="hover:underline">
+                    <a href={href} aria-label={ariaLabel} className="inline-flex items-center hover:underline">
                       {value}
                     </a>
                   ) : (
