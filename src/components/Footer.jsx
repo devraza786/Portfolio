@@ -39,7 +39,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="inline-flex h-11 items-stretch bg-[#ffffff] font-mono-ui text-[11px] uppercase tracking-wide text-[#111111]"
               >
-                <span className="flex w-11 items-center justify-center bg-spec-blue text-[#ffffff]" aria-hidden="true">
+                <span className="flex w-11 items-center justify-center bg-[#128C7E] text-[#ffffff]" aria-hidden="true">
                   <WhatsAppIcon className="h-5 w-5" />
                 </span>
                 <span className="flex items-center px-5">Chat on WhatsApp</span>
