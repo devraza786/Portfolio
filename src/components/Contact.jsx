@@ -10,7 +10,7 @@ const channels = [
   { label: "LinkedIn", value: "linkedin.com/in/raza-ur-rehman786", href: "https://www.linkedin.com/in/raza-ur-rehman786" },
 ];
 
-const engagements = ["Web app", "Front-end UI", "API and database", "Bug fix or upgrade", "Other"];
+const engagements = ["Web app", "Website design", "Front-end UI", "API and database", "Bug fix or upgrade", "Other"];
 const timelines = ["ASAP", "1–3 months", "3–6 months", "Just exploring"];
 const stack = ["Next.js", "React.js", "Node.js", "Express.js", "Neon", "TanStack"];
 
