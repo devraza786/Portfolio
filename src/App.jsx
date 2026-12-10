@@ -12,6 +12,7 @@ gsap.registerPlugin(useGSAP);
 import { ToastContainer } from "react-toastify"
 import About from "./components/About"
 import Contact from "./components/Contact"
+import CustomCursor from "./components/CustomCursor"
 import Header from "./components/Header"
 import Hero from "./components/Hero"
 import Services from "./components/Services"
@@ -85,6 +86,7 @@ const App = () => {
   return (
     <ReactLenis root options={{ smoothWheel: !prefersReducedMotion(), lerp: 0.1 }}>
       <Header />
+      <CustomCursor />
       <ScrollManager />
       <Seo />
       <main>
