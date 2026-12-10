@@ -1,6 +1,6 @@
 //****node modules***
 import { useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Route, useLocation } from 'react-router-dom'
 import { ReactLenis, useLenis } from 'lenis/react'
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -22,8 +22,8 @@ import Footer from "./components/Footer"
 import Seo from "./components/Seo"
 import Privacy from "./components/Privacy"
 import NotFound from "./components/NotFound"
+import PageTransition from "./components/PageTransition"
 import { AboutPreview, ContactPreview, ServicesPreview, StackPreview, WorkPreview } from "./components/HomePreviews"
-import { prefersReducedMotion, useRouteTransition } from "./utils/useRouteTransition"
 
 const Home = () => (
   <>
@@ -39,7 +39,7 @@ const Home = () => (
 
 const ScrollManager = () => {
   const lenis = useLenis();
-  const { pathname, hash } = useLocation();
+  const { hash } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -47,14 +47,14 @@ const ScrollManager = () => {
     } else {
       lenis?.scrollTo(0, { immediate: true });
     }
-  }, [lenis, pathname, hash]);
+  }, [lenis, hash]);
 
   return null;
 };
 
-const App = () => {
-  const { routeLocation, exiting } = useRouteTransition();
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const App = () => {
   useGSAP(() => {
     const elements = gsap.utils.toArray('.reveal-up');
 
@@ -89,18 +89,16 @@ const App = () => {
       <Seo />
       <main>
         <ToastContainer />
-        <div key={routeLocation.pathname} className={exiting ? "route-exit" : "route-enter"}>
-          <Routes location={routeLocation}>
-            <Route path="/" element={<Home />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/stack" element={<Skill />} />
-            <Route path="/work" element={<Work />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </div>
+        <PageTransition>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/stack" element={<Skill />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="*" element={<NotFound />} />
+        </PageTransition>
       </main>
       <Footer />
     </ReactLenis>
