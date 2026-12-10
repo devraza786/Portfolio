@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
 
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "923470120960";
 const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 const Header = () => {
