@@ -39,10 +39,44 @@ SectionHeader.propTypes = {
 const faceBase =
   "deck-face flex flex-col p-4 overflow-hidden border border-[#d9dadd] font-body font-normal text-base leading-6 text-ink bg-magenta-soft shadow-2xl cursor-pointer";
 
-const DeckCard = ({ project, index }) => {
-  const { tilt, rise, accent } = deckPose[index];
+const projectShape = PropTypes.shape({
+  imgSrc: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+  tags: PropTypes.array.isRequired,
+  projectLink: PropTypes.string.isRequired,
+});
+
+const DeckFace = ({ project, index }) => {
+  const { accent } = deckPose[index];
   const number = String(index + 1).padStart(2, "0");
   const host = new URL(project.projectLink).host;
+
+  return (
+    <div className={faceBase}>
+      <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
+        <span className="normal-case underline">{host}</span>
+        <span>[ {number} ]</span>
+      </div>
+      <div className="min-h-0 flex-1 overflow-hidden border border-black/10 bg-white">
+        <img src={project.imgSrc} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+      </div>
+      <div>
+        <h3 className="font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
+        <p className={`mt-2 font-mono-ui text-[10px] uppercase tracking-wide ${accent}`}>
+          {project.tags.join(" / ")}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+DeckFace.propTypes = {
+  project: projectShape.isRequired,
+  index: PropTypes.number.isRequired,
+};
+
+const DeckCard = ({ project, index }) => {
+  const { tilt, rise } = deckPose[index];
   const style = { "--tilt": `${tilt}deg`, "--rise": `${rise}px`, "--z": index + 1 };
 
   return (
@@ -54,33 +88,106 @@ const DeckCard = ({ project, index }) => {
       className="deck-card"
       style={style}
     >
-      <div className={faceBase}>
-        <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
-          <span className="normal-case underline">{host}</span>
-          <span>[ {number} ]</span>
-        </div>
-        <div className="min-h-0 flex-1 overflow-hidden border border-black/10 bg-white">
-          <img src={project.imgSrc} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
-        </div>
-        <div>
-          <h3 className="font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
-          <p className={`mt-2 font-mono-ui text-[10px] uppercase tracking-wide ${accent}`}>
-            {project.tags.join(" / ")}
-          </p>
-        </div>
-      </div>
+      <DeckFace project={project} index={index} />
     </a>
   );
 };
 
 DeckCard.propTypes = {
-  project: PropTypes.shape({
-    imgSrc: PropTypes.string.isRequired,
-    title: PropTypes.string.isRequired,
-    tags: PropTypes.array.isRequired,
-    projectLink: PropTypes.string.isRequired,
-  }).isRequired,
+  project: projectShape.isRequired,
   index: PropTypes.number.isRequired,
+};
+
+const SWIPE_THRESHOLD = 50;
+const DRAG_TOLERANCE = 5;
+
+const MobileDeck = ({ projects }) => {
+  const [index, setIndex] = useState(0);
+  const [dragX, setDragX] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const startX = useRef(null);
+  const moved = useRef(false);
+  const last = projects.length - 1;
+
+  const goTo = (next) => setIndex(Math.min(Math.max(next, 0), last));
+
+  const handlePointerDown = (e) => {
+    startX.current = e.clientX;
+    moved.current = false;
+    setDragging(true);
+  };
+
+  const handlePointerMove = (e) => {
+    if (startX.current === null) return;
+    const dx = e.clientX - startX.current;
+    if (Math.abs(dx) > DRAG_TOLERANCE) moved.current = true;
+    setDragX(dx);
+  };
+
+  const handlePointerEnd = () => {
+    if (startX.current === null) return;
+    startX.current = null;
+    setDragging(false);
+    setDragX(0);
+    if (dragX <= -SWIPE_THRESHOLD) goTo(index + 1);
+    else if (dragX >= SWIPE_THRESHOLD) goTo(index - 1);
+  };
+
+  const handleClickCapture = (e) => {
+    if (moved.current) e.preventDefault();
+  };
+
+  const counter = (n) => String(n).padStart(2, "0");
+  const arrowClass =
+    "grid h-11 w-11 place-items-center border border-black/10 bg-white text-spec-ink disabled:opacity-30";
+
+  return (
+    <div className="md:hidden">
+      <div
+        className="touch-pan-y overflow-hidden"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        onPointerLeave={handlePointerEnd}
+        onClickCapture={handleClickCapture}
+      >
+        <div
+          className={`flex ${dragging ? "" : "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"}`}
+          style={{ transform: `translateX(calc(${-index * 100}% + ${dragX}px))` }}
+        >
+          {projects.map((project, i) => (
+            <div key={project.title} className="w-full shrink-0 px-1 py-3">
+              <a
+                href={project.projectLink}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Visit ${project.title} live site`}
+                className="relative block h-[400px]"
+              >
+                <DeckFace project={project} index={i} />
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="mt-4 flex items-center justify-between">
+        <button type="button" aria-label="Previous project" disabled={index === 0} onClick={() => goTo(index - 1)} className={arrowClass}>
+          <span className="material-symbols-rounded text-[20px]!">arrow_back</span>
+        </button>
+        <span className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">
+          {counter(index + 1)} / {counter(projects.length)}
+        </span>
+        <button type="button" aria-label="Next project" disabled={index === last} onClick={() => goTo(index + 1)} className={arrowClass}>
+          <span className="material-symbols-rounded text-[20px]!">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  );
+};
+
+MobileDeck.propTypes = {
+  projects: PropTypes.arrayOf(projectShape).isRequired,
 };
 
 export const WorkPreview = () => (
@@ -102,10 +209,15 @@ export const WorkPreview = () => (
         Show all {works.length} →
       </Link>
     </div>
-    <div className="featured-deck mt-4 md:mt-10">
-      {works.slice(0, deckPose.length).map((project, i) => (
-        <DeckCard key={project.title} project={project} index={i} />
-      ))}
+    <div className="mt-4 md:mt-10">
+      <div className="hidden md:block">
+        <div className="featured-deck">
+          {works.slice(0, deckPose.length).map((project, i) => (
+            <DeckCard key={project.title} project={project} index={i} />
+          ))}
+        </div>
+      </div>
+      <MobileDeck projects={works.slice(0, deckPose.length)} />
     </div>
   </section>
 );
