@@ -19,4 +19,9 @@ export const services = [
     desc: "Deploying projects to Vercel, Netlify or GitHub Pages and fixing issues after release.",
     items: ["Deployment setup", "Bug fixes", "Feature updates"],
   },
+  {
+    title: "Web design",
+    desc: "Clean, modern layouts and visual identities designed for clarity and conversion, then built in code.",
+    items: ["Layout and visual design", "Brand-consistent styling", "Mobile-first design"],
+  },
 ];
