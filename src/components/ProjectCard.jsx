@@ -12,7 +12,12 @@ const ProjectCard = ({ number, imgSrc, title, tags, projectLink, tint }) => {
     >
       <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
         <span>[ {number} ]</span>
-        <span className="text-neutral-500 group-hover:text-spec-ink">Live ↗</span>
+        <span className="text-neutral-500 group-hover:text-spec-ink">
+          Live{" "}
+          <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none">
+            ↗
+          </span>
+        </span>
       </div>
       <div className="aspect-[4/3] overflow-hidden border border-black/10 bg-white">
         <img
