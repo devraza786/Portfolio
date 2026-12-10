@@ -21,14 +21,14 @@ const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral
 
 const About = () => {
   return (
-    <div className="px-6 md:px-10 pt-28 pb-24">
+    <div className="px-6 md:px-10 pt-16 pb-12">
       <section>
         <p className={monoLabel}>§ 04 — About me</p>
         <h1 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(4rem,10vw,9rem)]">
           /about
         </h1>
 
-        <div className="mt-14 grid gap-12 border-t border-black/10 pt-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
+        <div className="mt-10 grid gap-12 border-t border-black/10 pt-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
           <div>
             <p className="font-grotesk text-[28px] leading-snug tracking-[-0.02em] md:text-[34px]">
               Frontend-focused MERN stack developer building responsive, high-performance web applications. Seeking experienced developer roles.
@@ -55,7 +55,7 @@ const About = () => {
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 border-y border-black/10">
+        <div className="mt-10 grid grid-cols-2 border-y border-black/10">
           {aboutStats.map(({ value, caption }, i) => (
             <div
               key={caption}
@@ -68,13 +68,13 @@ const About = () => {
         </div>
       </section>
 
-      <section className="mt-32">
+      <section className="mt-20">
         <p className={monoLabel}>§ 04.1 — Journey</p>
         <h2 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(3.5rem,8vw,7rem)]">
           /journey
         </h2>
 
-        <div className="mt-14 grid md:grid-cols-4 border-t border-l border-black/10">
+        <div className="mt-10 grid md:grid-cols-4 border-t border-l border-black/10">
           {milestones.map(({ step, title, desc, color }) => (
             <div key={step} className="p-6 md:p-8 border-r border-b border-black/10">
               <p className={`font-mono-ui text-[11px] uppercase tracking-wide ${color}`}>● {step}</p>
@@ -85,13 +85,13 @@ const About = () => {
         </div>
       </section>
 
-      <section className="mt-32">
+      <section className="mt-20">
         <p className={monoLabel}>§ 04.2 — Experience</p>
         <h2 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(3.5rem,8vw,7rem)]">
           /experience
         </h2>
 
-        <div className="mt-14 border-t border-black/10">
+        <div className="mt-10 border-t border-black/10">
           {aboutExperience.map(({ title, detail, period }) => (
             <div key={title} className="grid md:grid-cols-[1fr_1fr_1fr] gap-2 md:gap-6 py-5 border-b border-black/10">
               <p className="font-grotesk text-[18px] font-medium tracking-[-0.01em]">{title}</p>
@@ -102,13 +102,13 @@ const About = () => {
         </div>
       </section>
 
-      <section className="mt-32">
+      <section className="mt-20">
         <p className={monoLabel}>§ 04.3 — Process</p>
         <h2 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(3.5rem,8vw,7rem)]">
           /process
         </h2>
 
-        <div className="mt-14 border-t border-black/10">
+        <div className="mt-10 border-t border-black/10">
           <div className="max-md:hidden grid grid-cols-[0.5fr_1fr_2fr_1fr] gap-6 py-3 border-b border-black/10 font-mono-ui text-[10px] uppercase tracking-wide text-neutral-500">
             <span>Step</span>
             <span>Phase</span>
@@ -129,7 +129,7 @@ const About = () => {
         </div>
       </section>
 
-      <section className="mt-32 flex flex-col gap-8 border-t border-black/10 pt-12 md:flex-row md:items-end md:justify-between">
+      <section className="mt-20 flex flex-col gap-8 border-t border-black/10 pt-12 md:flex-row md:items-end md:justify-between">
         <p className="font-grotesk text-[32px] leading-tight tracking-[-0.03em] md:text-[44px]">
           Have a project in mind?
           <br />

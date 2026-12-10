@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import DownloadCv from "./DownloadCv";
 
 const stats = [
-  { label: "Roles", value: "4", suffix: "+", caption: "Work experiences", color: "text-spec-ink" },
+  { label: "Roles", value: "5", suffix: "+", caption: "Work experiences", color: "text-spec-ink" },
   { label: "Projects", value: "30", suffix: "+", caption: "Web apps shipped", color: "text-spec-blue" },
   { label: "Certs", value: "5", suffix: "+", caption: "Certifications", color: "text-spec-green" },
   { label: "Education", value: "3", suffix: "+", caption: "Education and training", color: "text-spec-ink" },
@@ -20,7 +20,7 @@ const Hero = () => {
           <span className="w-1 h-[27px] bg-spec-green" />
         </div>
 
-        <div className="relative z-10 px-6 py-8 md:px-14 md:py-20 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all">
+        <div className="relative z-10 px-4 py-8 md:px-14 md:py-20 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all">
           <p className={`${monoLabel} mb-8 text-neutral-500`}>§ 00 — Raza Ur Rehman</p>
           <div className="grid gap-10 lg:grid-cols-[3fr_1fr] lg:gap-20">
             <h1 className="m-0 font-medium leading-[0.94] tracking-[-0.04em] text-[48px] md:text-[96px] lg:text-[120px]">

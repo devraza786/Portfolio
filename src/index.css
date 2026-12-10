@@ -121,10 +121,10 @@ body {
 }
 .door-arrow {
     display: inline-block;
-    transition: transform 300ms ease;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .door-group:hover .door-arrow {
-    transform: translateX(4px);
+    transform: rotate(-45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -139,7 +139,7 @@ body {
 
 .featured-deck {
     display: flex;
-    justify-content: center;
+    justify-content: safe center;
     overflow-x: auto;
     padding: 24px 24px 40px;
     scrollbar-width: none;
@@ -237,6 +237,12 @@ body {
 }
 
 @media (max-width: 767px) {
+    .mobile-deck-slide .deck-card {
+        flex-basis: min(78vw, 320px);
+    }
+}
+
+@media (max-width: 767px) {
     .model-card:nth-child(n) {
         border-right: 0;
         border-bottom: 1px solid #d9dadd;
@@ -245,24 +251,6 @@ body {
         border-bottom: 0;
     }
 
-    .featured-deck {
-        flex-direction: column;
-        justify-content: flex-start;
-        overflow: visible;
-        gap: 24px;
-        padding: 0;
-    }
-    .deck-card {
-        flex: none;
-        transform: none;
-    }
-    .deck-card + .deck-card {
-        margin-left: 0;
-    }
-    .deck-card:hover,
-    .deck-card:focus-within {
-        transform: none;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,10 +1,13 @@
 import PropTypes from "prop-types";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { works } from "../utils/Work";
 import { services } from "../utils/Services";
 import { stackGroups } from "../utils/Stack";
 import { aboutExperience, aboutStats, milestones } from "../utils/Journey";
+import { ProjectMonogram } from "./ProjectCard";
+import ModelCard from "./ModelCard";
+import { getModelAccent } from "../utils/modelPalette";
 
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500";
 
@@ -39,10 +42,46 @@ SectionHeader.propTypes = {
 const faceBase =
   "deck-face flex flex-col p-4 overflow-hidden border border-[#d9dadd] font-body font-normal text-base leading-6 text-ink bg-magenta-soft shadow-2xl cursor-pointer";
 
-const DeckCard = ({ project, index }) => {
-  const { tilt, rise, accent } = deckPose[index];
+const projectShape = PropTypes.shape({
+  imgSrc: PropTypes.string,
+  title: PropTypes.string.isRequired,
+  tags: PropTypes.array.isRequired,
+  projectLink: PropTypes.string.isRequired,
+});
+
+const DeckFace = ({ project, index }) => {
+  const { accent } = deckPose[index];
   const number = String(index + 1).padStart(2, "0");
-  const host = new URL(project.projectLink).host;
+
+  return (
+    <div className={faceBase}>
+      <div className="flex justify-end font-mono-ui text-[10px] uppercase tracking-wide">
+        <span>[ {number} ]</span>
+      </div>
+      <div className="min-h-0 flex-1 overflow-hidden border border-black/10 bg-white">
+        {project.imgSrc ? (
+          <img src={project.imgSrc} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+        ) : (
+          <ProjectMonogram title={project.title} />
+        )}
+      </div>
+      <div>
+        <h3 className="font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
+        <p className={`mt-2 font-mono-ui text-[10px] uppercase tracking-wide ${accent}`}>
+          {project.tags.join(" / ")}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+DeckFace.propTypes = {
+  project: projectShape.isRequired,
+  index: PropTypes.number.isRequired,
+};
+
+const DeckCard = ({ project, index }) => {
+  const { tilt, rise } = deckPose[index];
   const style = { "--tilt": `${tilt}deg`, "--rise": `${rise}px`, "--z": index + 1 };
 
   return (
@@ -54,39 +93,106 @@ const DeckCard = ({ project, index }) => {
       className="deck-card"
       style={style}
     >
-      <div className={faceBase}>
-        <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
-          <span className="normal-case underline">{host}</span>
-          <span>[ {number} ]</span>
-        </div>
-        <div className="min-h-0 flex-1 overflow-hidden border border-black/10 bg-white">
-          <img src={project.imgSrc} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
-        </div>
-        <div>
-          <h3 className="font-grotesk text-[24px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h3>
-          <p className={`mt-2 font-mono-ui text-[10px] uppercase tracking-wide ${accent}`}>
-            {project.tags.join(" / ")}
-          </p>
-        </div>
-      </div>
+      <DeckFace project={project} index={index} />
     </a>
   );
 };
 
 DeckCard.propTypes = {
-  project: PropTypes.shape({
-    imgSrc: PropTypes.string.isRequired,
-    title: PropTypes.string.isRequired,
-    tags: PropTypes.array.isRequired,
-    projectLink: PropTypes.string.isRequired,
-  }).isRequired,
+  project: projectShape.isRequired,
   index: PropTypes.number.isRequired,
 };
+
+const SWIPE_THRESHOLD = 50;
+const DRAG_TOLERANCE = 5;
+
+const MobileDeck = ({ projects }) => {
+  const [index, setIndex] = useState(0);
+  const [dragX, setDragX] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const startX = useRef(null);
+  const moved = useRef(false);
+  const last = projects.length - 1;
+
+  const goTo = (next) => setIndex(Math.min(Math.max(next, 0), last));
+
+  const handlePointerDown = (e) => {
+    startX.current = e.clientX;
+    moved.current = false;
+    setDragging(true);
+  };
+
+  const handlePointerMove = (e) => {
+    if (startX.current === null) return;
+    const dx = e.clientX - startX.current;
+    if (Math.abs(dx) > DRAG_TOLERANCE) moved.current = true;
+    setDragX(dx);
+  };
+
+  const handlePointerEnd = () => {
+    if (startX.current === null) return;
+    startX.current = null;
+    setDragging(false);
+    setDragX(0);
+    if (dragX <= -SWIPE_THRESHOLD) goTo(index + 1);
+    else if (dragX >= SWIPE_THRESHOLD) goTo(index - 1);
+  };
+
+  const handleClickCapture = (e) => {
+    if (moved.current) e.preventDefault();
+  };
+
+  const counter = (n) => String(n).padStart(2, "0");
+  const arrowClass =
+    "grid h-11 w-11 place-items-center border border-black/10 bg-white text-spec-ink disabled:opacity-30";
+
+  return (
+    <div className="md:hidden">
+      <div
+        className="touch-pan-y overflow-hidden"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        onPointerLeave={handlePointerEnd}
+        onClickCapture={handleClickCapture}
+      >
+        <div
+          className={`flex ${dragging ? "" : "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"}`}
+          style={{ transform: `translateX(calc(${-index * 100}% + ${dragX}px))` }}
+        >
+          {projects.map((project, i) => (
+            <div key={project.title} className="mobile-deck-slide flex w-full shrink-0 justify-center py-6">
+              <DeckCard project={project} index={i} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="mt-4 flex items-center justify-between">
+        <button type="button" aria-label="Previous project" disabled={index === 0} onClick={() => goTo(index - 1)} className={arrowClass}>
+          <span className="material-symbols-rounded text-[20px]!">arrow_back</span>
+        </button>
+        <span className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">
+          {counter(index + 1)} / {counter(projects.length)}
+        </span>
+        <button type="button" aria-label="Next project" disabled={index === last} onClick={() => goTo(index + 1)} className={arrowClass}>
+          <span className="material-symbols-rounded text-[20px]!">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  );
+};
+
+MobileDeck.propTypes = {
+  projects: PropTypes.arrayOf(projectShape).isRequired,
+};
+
+const featuredProjects = works.slice(-deckPose.length).reverse();
 
 export const WorkPreview = () => (
   <section
     aria-labelledby="work-preview-heading"
-    className="isolate border-t border-black/10 px-6 pt-8 pb-16 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all md:px-14 md:pt-18 md:pb-36"
+    className="isolate border-t border-black/10 px-4 pt-8 pb-16 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all md:px-14 md:pt-18 md:pb-24"
   >
     <div className="mb-9 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start">
       <div>
@@ -102,85 +208,23 @@ export const WorkPreview = () => (
         Show all {works.length} →
       </Link>
     </div>
-    <div className="featured-deck mt-4 md:mt-10">
-      {works.slice(0, deckPose.length).map((project, i) => (
-        <DeckCard key={project.title} project={project} index={i} />
-      ))}
+    <div className="mt-4 md:mt-10">
+      <div className="hidden md:block">
+        <div className="featured-deck">
+          {featuredProjects.map((project, i) => (
+            <DeckCard key={project.title} project={project} index={i} />
+          ))}
+        </div>
+      </div>
+      <MobileDeck projects={featuredProjects} />
     </div>
   </section>
 );
 
-const modelFills = [
-  "var(--color-blue-soft)",
-  "var(--color-green-soft)",
-  "var(--color-orange-soft)",
-  "var(--color-magenta-soft)",
-];
-
-const modelAccents = ["text-spec-blue", "text-spec-green", "text-spec-orange", "text-ink"];
-
-const ModelCard = ({ title, desc, items, index }) => {
-  const ref = useRef(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio >= 0.99) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 1 },
-    );
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const accent = modelAccents[index];
-
-  return (
-    <div
-      ref={ref}
-      className={`model-card p-5 md:p-8 ${inView ? "is-in" : ""}`}
-      style={{ "--fill": modelFills[index], "--in-delay": `${(index % 2) * 110}ms` }}
-    >
-      <span className={`font-mono-ui text-[11px] font-semibold uppercase tracking-wide ${accent}`}>
-        MODEL.0{index + 1}
-      </span>
-      <h3 className="mt-3.5 m-0 font-grotesk text-[22px] leading-[1.2] font-medium tracking-[-0.015em] md:text-[30px] md:leading-[1.1]">
-        {title}
-      </h3>
-      <p className="mt-2.5 text-[14px] leading-[1.55] text-ink/75">{desc}</p>
-      <div className="mt-5 border-t border-[#d9dadd] pt-4 dark:border-white/10">
-        {items.map((item) => (
-          <div key={item} className="mb-1.5 flex gap-2.5 font-mono-ui text-[11px] tracking-[0.02em]">
-            <span className={accent}>›</span>
-            <span>{item}</span>
-          </div>
-        ))}
-      </div>
-      <Link
-        to="/services"
-        className={`mt-4 inline-block font-mono-ui text-[11px] tracking-[0.02em] underline ${accent}`}
-      >
-        {title.toUpperCase()} →
-      </Link>
-    </div>
-  );
-};
-
-ModelCard.propTypes = {
-  title: PropTypes.string.isRequired,
-  desc: PropTypes.string.isRequired,
-  items: PropTypes.arrayOf(PropTypes.string).isRequired,
-  index: PropTypes.number.isRequired,
-};
-
 export const ServicesPreview = () => (
   <section
     id="services"
-    className="services-section border-t border-[#d9dadd] bg-paper px-6 py-8 dark:border-white/10 dark:bg-[#0f0f10] md:px-14 md:py-18"
+    className="services-section border-t border-[#d9dadd] bg-paper px-4 py-8 dark:border-white/10 dark:bg-[#0f0f10] md:px-14 md:py-18"
   >
     <div className="mb-8 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start md:mb-12">
       <div>
@@ -217,13 +261,14 @@ export const ServicesPreview = () => (
     </div>
     <div className="grid grid-cols-1 border border-[#d9dadd] bg-white dark:border-white/10 md:grid-cols-2">
       {services.map((service, i) => (
-        <ModelCard
-          key={service.title}
-          title={service.title}
-          desc={service.desc}
-          items={service.items}
-          index={i}
-        />
+        <ModelCard key={service.title} title={service.title} desc={service.desc} items={service.items} index={i}>
+          <Link
+            to="/services"
+            className={`mt-4 inline-block font-mono-ui text-[11px] tracking-[0.02em] underline ${getModelAccent(i)}`}
+          >
+            {service.title.toUpperCase()} →
+          </Link>
+        </ModelCard>
       ))}
     </div>
   </section>
@@ -257,9 +302,9 @@ const stackColumns = [
 ];
 
 export const StackPreview = () => (
-  <section className="px-6 md:px-10 pt-24 pb-24 border-t border-black/10">
+  <section className="px-4 md:px-10 pt-[30px] pb-[30px] border-t border-black/10">
     <SectionHeader label="§ 05 — Tech stack" title="/stack" to="/stack" />
-    <div className="mt-14 grid grid-cols-1 border border-[#d9dadd] bg-white md:grid-cols-4">
+    <div className="mt-10 grid grid-cols-1 border border-[#d9dadd] bg-white md:grid-cols-4">
       {stackColumns.map(({ title, text, dot, groups }) => (
         <div
           key={title}
@@ -327,9 +372,9 @@ AboutList.propTypes = {
 };
 
 export const AboutPreview = () => (
-  <section className="px-6 md:px-10 pt-16 pb-16 md:pt-24 md:pb-24 border-t border-black/10">
+  <section className="mt-[3px] px-4 md:px-10 pt-9 pb-9 md:pt-18 md:pb-18 border-t border-black/10">
     <SectionHeader label="§ 04 — About me" title="/about" to="/about" />
-    <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.2fr_1fr_1fr]">
+    <div className="mt-10 grid gap-10 md:mt-10 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.2fr_1fr_1fr]">
       <div className="md:col-span-2 lg:col-span-1">
         <p className={monoLabel}>Profile</p>
         <p className="mt-4 font-grotesk text-[26px] leading-snug tracking-[-0.02em] md:text-[34px]">
@@ -344,7 +389,7 @@ export const AboutPreview = () => (
       <AboutList heading="Experience" items={aboutExperience} />
       <AboutList heading="Education" items={aboutEducation} />
     </div>
-    <div className="mt-14 grid grid-cols-2 border-y border-black/10">
+    <div className="mt-10 grid grid-cols-2 border-y border-black/10">
       {aboutStats.map(({ value, caption }, i) => (
         <div
           key={caption}
@@ -355,7 +400,7 @@ export const AboutPreview = () => (
         </div>
       ))}
     </div>
-    <p className={`mt-14 ${monoLabel}`}>Journey</p>
+    <p className={`mt-10 ${monoLabel}`}>Journey</p>
     <div className="mt-4 grid md:grid-cols-4 border-t border-l border-black/10">
       {milestones.map(({ step, title, desc, color }) => (
         <div key={step} className="p-6 md:p-8 border-r border-b border-black/10">
@@ -369,9 +414,9 @@ export const AboutPreview = () => (
 );
 
 export const ContactPreview = () => (
-  <section className="px-6 md:px-10 pt-24 pb-24 border-t border-black/10">
+  <section className="px-4 md:px-10 pt-[30px] pb-[30px] border-t border-black/10">
     <SectionHeader label="§ 06 — Contact" title="/contact" to="/contact" />
-    <div className="mt-14 flex flex-col gap-8 border-t border-black/10 pt-10 md:flex-row md:items-end md:justify-between">
+    <div className="mt-10 flex flex-col gap-8 border-t border-black/10 pt-10 md:flex-row md:items-end md:justify-between">
       <p className="font-grotesk text-[32px] leading-tight tracking-[-0.03em] md:text-[44px]">
         Have a project in mind?
         <br />
