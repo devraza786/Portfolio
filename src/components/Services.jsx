@@ -7,9 +7,9 @@ const Services = () => {
       <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">§ 02 — Services</p>
-          <h2 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(4rem,10vw,9rem)]">
+          <h1 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(4rem,10vw,9rem)]">
             /services
-          </h2>
+          </h1>
         </div>
         <div className="md:max-w-[320px]">
           <p className="font-grotesk text-[22px] leading-tight tracking-[-0.02em]">Something else in mind?</p>

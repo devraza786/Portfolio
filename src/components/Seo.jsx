@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const SITE_URL = "https://razaurrehman.online";
+const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 const pages = {
   "/": {
@@ -28,6 +29,16 @@ const pages = {
     title: "Contact | Raza Ur Rehman",
     description: "Get in touch with Raza Ur Rehman about developer roles or web development projects.",
   },
+  "/privacy": {
+    title: "Privacy Policy | Raza Ur Rehman",
+    description: "How Raza Ur Rehman handles personal information submitted through this website, including contact form enquiries.",
+  },
+};
+
+const notFound = {
+  title: "Page Not Found | Raza Ur Rehman",
+  description: "The page you are looking for does not exist on the Raza Ur Rehman portfolio.",
+  robots: "noindex, follow",
 };
 
 const setMeta = (attr, key, content) => {
@@ -44,16 +55,21 @@ const Seo = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const page = pages[pathname] ?? pages["/"];
-    const url = `${SITE_URL}${pathname}`;
+    const route = pathname.replace(/\/+$/, "") || "/";
+    const isKnownRoute = Object.hasOwn(pages, route);
+    const page = pages[route] ?? notFound;
+    const url = isKnownRoute ? `${SITE_URL}${route}` : `${SITE_URL}/`;
 
     document.title = page.title;
     setMeta("name", "description", page.description);
+    setMeta("name", "robots", page.robots ?? "index, follow");
     setMeta("property", "og:title", page.title);
     setMeta("property", "og:description", page.description);
     setMeta("property", "og:url", url);
+    setMeta("property", "og:image", OG_IMAGE);
     setMeta("name", "twitter:title", page.title);
     setMeta("name", "twitter:description", page.description);
+    setMeta("name", "twitter:image", OG_IMAGE);
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) {

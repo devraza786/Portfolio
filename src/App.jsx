@@ -20,8 +20,9 @@ import Start from "./components/Start"
 import Work from "./components/Work"
 import Footer from "./components/Footer"
 import Seo from "./components/Seo"
+import Privacy from "./components/Privacy"
+import NotFound from "./components/NotFound"
 import { AboutPreview, ContactPreview, ServicesPreview, StackPreview, WorkPreview } from "./components/HomePreviews"
-import { element } from 'prop-types';
 
 const Home = () => (
   <>
@@ -50,10 +51,17 @@ const ScrollManager = () => {
   return null;
 };
 
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const App = () => {
 
   useGSAP(() => {
     const elements = gsap.utils.toArray('.reveal-up');
+
+    if (prefersReducedMotion()) {
+      gsap.set(elements, { y: 0, opacity: 1 });
+      return;
+    }
 
     elements.forEach((element)=> {
       gsap.to(element, {
@@ -75,7 +83,7 @@ const App = () => {
 });
 
   return (
-    <ReactLenis root options={{ smooth: true, lerp: 0.1 }}>
+    <ReactLenis root options={{ smoothWheel: !prefersReducedMotion(), lerp: 0.1 }}>
       <Header />
       <ScrollManager />
       <Seo />
@@ -88,6 +96,8 @@ const App = () => {
           <Route path="/work" element={<Work />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

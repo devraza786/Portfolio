@@ -49,8 +49,18 @@ const Footer = () => {
       </section>
 
       <div className="flex flex-col gap-4 border-t border-[#d9dadd] bg-[#ffffff] px-6 py-4 font-mono-ui text-[10px] uppercase tracking-wide text-[#111111] dark:border-white/10 dark:bg-[#0a0a0b] dark:text-[#f2f2f2] md:flex-row md:items-stretch md:justify-between md:px-10 md:py-0">
-        <p className="flex items-center">&copy; {year} Raza Ur Rehman. All rights reserved</p>
-        <nav className="flex flex-wrap md:items-stretch">
+        <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-6">
+          <p className="flex items-center">&copy; {year} Raza Ur Rehman. All rights reserved</p>
+          <a
+            href="https://vizentrasolutions.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-500 transition-colors duration-200 hover:text-spec-blue hover:underline underline-offset-4 dark:text-neutral-400"
+          >
+            Made By Vizentra Solutions
+          </a>
+        </div>
+        <nav aria-label="Footer" className="flex flex-wrap md:items-stretch">
           {sitemap.map(({ label, to }) => (
             <Link key={label} to={to} className="flex items-center border-l border-[#d9dadd] px-4 dark:border-white/10 py-3 hover:text-spec-blue md:py-4">
               {label}
