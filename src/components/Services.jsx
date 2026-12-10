@@ -3,7 +3,7 @@ import { services } from "../utils/Services";
 
 const Services = () => {
   return (
-    <div className="px-6 md:px-10 pt-28 pb-24">
+    <div className="px-6 md:px-10 pt-16 pb-12">
       <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">§ 02 — Services</p>

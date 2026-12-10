@@ -88,13 +88,13 @@ const Contact = () => {
   };
 
   return (
-    <div className="px-6 md:px-10 pt-28 pb-24">
+    <div className="px-6 md:px-10 pt-16 pb-12">
       <p className={monoLabel}>§ 05 — Project intake</p>
       <h1 className="mt-6 font-grotesk font-medium leading-[0.9] tracking-[-0.05em] text-[clamp(4rem,10vw,9rem)]">
         /contact
       </h1>
 
-      <div className="mt-14 grid border-t border-black/10 lg:grid-cols-[1fr_1.6fr]">
+      <div className="mt-10 grid border-t border-black/10 lg:grid-cols-[1fr_1.6fr]">
         <aside className="py-10 lg:pr-12 lg:border-r lg:border-black/10">
           <p className={monoLabel}>Direct channels</p>
           <ul className="mt-5 border-t border-black/10">

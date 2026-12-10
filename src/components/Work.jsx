@@ -10,7 +10,7 @@ const Work = () => {
   const visible = active === "All" ? works : works.filter(({ tags }) => tags.includes(active));
 
   return (
-    <section className="px-6 md:px-10 pt-28 pb-28">
+    <section className="px-6 md:px-10 pt-16 pb-12">
       <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">§ 03 — Selected work</p>

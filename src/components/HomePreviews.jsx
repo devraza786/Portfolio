@@ -183,7 +183,7 @@ MobileDeck.propTypes = {
 export const WorkPreview = () => (
   <section
     aria-labelledby="work-preview-heading"
-    className="isolate border-t border-black/10 px-4 pt-8 pb-16 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all md:px-14 md:pt-18 md:pb-36"
+    className="isolate border-t border-black/10 px-4 pt-8 pb-16 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all md:px-14 md:pt-18 md:pb-24"
   >
     <div className="mb-9 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start">
       <div>
@@ -361,7 +361,7 @@ const stackColumns = [
 export const StackPreview = () => (
   <section className="px-4 md:px-10 pt-[30px] pb-[30px] border-t border-black/10">
     <SectionHeader label="§ 05 — Tech stack" title="/stack" to="/stack" />
-    <div className="mt-14 grid grid-cols-1 border border-[#d9dadd] bg-white md:grid-cols-4">
+    <div className="mt-10 grid grid-cols-1 border border-[#d9dadd] bg-white md:grid-cols-4">
       {stackColumns.map(({ title, text, dot, groups }) => (
         <div
           key={title}
@@ -429,9 +429,9 @@ AboutList.propTypes = {
 };
 
 export const AboutPreview = () => (
-  <section className="mt-[3px] px-4 md:px-10 pt-9 pb-9 md:pt-24 md:pb-24 border-t border-black/10">
+  <section className="mt-[3px] px-4 md:px-10 pt-9 pb-9 md:pt-18 md:pb-18 border-t border-black/10">
     <SectionHeader label="§ 04 — About me" title="/about" to="/about" />
-    <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.2fr_1fr_1fr]">
+    <div className="mt-10 grid gap-10 md:mt-10 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.2fr_1fr_1fr]">
       <div className="md:col-span-2 lg:col-span-1">
         <p className={monoLabel}>Profile</p>
         <p className="mt-4 font-grotesk text-[26px] leading-snug tracking-[-0.02em] md:text-[34px]">
@@ -446,7 +446,7 @@ export const AboutPreview = () => (
       <AboutList heading="Experience" items={aboutExperience} />
       <AboutList heading="Education" items={aboutEducation} />
     </div>
-    <div className="mt-14 grid grid-cols-2 border-y border-black/10">
+    <div className="mt-10 grid grid-cols-2 border-y border-black/10">
       {aboutStats.map(({ value, caption }, i) => (
         <div
           key={caption}
@@ -457,7 +457,7 @@ export const AboutPreview = () => (
         </div>
       ))}
     </div>
-    <p className={`mt-14 ${monoLabel}`}>Journey</p>
+    <p className={`mt-10 ${monoLabel}`}>Journey</p>
     <div className="mt-4 grid md:grid-cols-4 border-t border-l border-black/10">
       {milestones.map(({ step, title, desc, color }) => (
         <div key={step} className="p-6 md:p-8 border-r border-b border-black/10">
@@ -473,7 +473,7 @@ export const AboutPreview = () => (
 export const ContactPreview = () => (
   <section className="px-4 md:px-10 pt-[30px] pb-[30px] border-t border-black/10">
     <SectionHeader label="§ 06 — Contact" title="/contact" to="/contact" />
-    <div className="mt-14 flex flex-col gap-8 border-t border-black/10 pt-10 md:flex-row md:items-end md:justify-between">
+    <div className="mt-10 flex flex-col gap-8 border-t border-black/10 pt-10 md:flex-row md:items-end md:justify-between">
       <p className="font-grotesk text-[32px] leading-tight tracking-[-0.03em] md:text-[44px]">
         Have a project in mind?
         <br />
