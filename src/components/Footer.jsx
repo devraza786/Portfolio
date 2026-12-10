@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 import { sitemap, socials } from "../utils/Footer";
 import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "../utils/whatsapp";
 
+const navLinkClass =
+  "flex items-center py-1 border-[#d9dadd] dark:border-white/10 hover:text-spec-blue md:border-l md:px-4 md:py-4";
+
 const details = [
   { label: "Email", value: "hello@razaurrehman.online", href: "mailto:hello@razaurrehman.online" },
   { label: "WhatsApp", value: WHATSAPP_DISPLAY, href: WHATSAPP_URL },
@@ -62,9 +65,12 @@ const Footer = () => {
             Made By Vizentra Solutions
           </a>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap md:items-stretch">
+        <nav
+          aria-label="Footer"
+          className="grid grid-cols-3 gap-x-4 gap-y-3 border-t border-[#d9dadd] pt-4 dark:border-white/10 md:flex md:flex-wrap md:gap-0 md:border-t-0 md:pt-0"
+        >
           {sitemap.map(({ label, to }) => (
-            <Link key={label} to={to} className="flex items-center border-l border-[#d9dadd] px-4 dark:border-white/10 py-3 hover:text-spec-blue md:py-4">
+            <Link key={label} to={to} className={navLinkClass}>
               {label}
             </Link>
           ))}
@@ -74,7 +80,7 @@ const Footer = () => {
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center border-l border-[#d9dadd] px-4 dark:border-white/10 py-3 hover:text-spec-blue md:py-4"
+              className={navLinkClass}
             >
               {label}
             </a>
