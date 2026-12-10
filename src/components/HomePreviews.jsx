@@ -246,13 +246,14 @@ const ModelCard = ({ title, desc, items, index }) => {
     return () => observer.disconnect();
   }, []);
 
-  const accent = modelAccents[index];
+  const paletteIndex = index % modelFills.length;
+  const accent = modelAccents[paletteIndex];
 
   return (
     <div
       ref={ref}
       className={`model-card p-5 md:p-8 ${inView ? "is-in" : ""}`}
-      style={{ "--fill": modelFills[index], "--in-delay": `${(index % 2) * 110}ms` }}
+      style={{ "--fill": modelFills[paletteIndex], "--in-delay": `${(index % 2) * 110}ms` }}
     >
       <span className={`font-mono-ui text-[11px] font-semibold uppercase tracking-wide ${accent}`}>
         MODEL.0{index + 1}
