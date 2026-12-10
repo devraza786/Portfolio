@@ -139,7 +139,7 @@ body {
 
 .featured-deck {
     display: flex;
-    justify-content: center;
+    justify-content: safe center;
     overflow-x: auto;
     padding: 24px 24px 40px;
     scrollbar-width: none;
@@ -245,24 +245,6 @@ body {
         border-bottom: 0;
     }
 
-    .featured-deck {
-        flex-direction: column;
-        justify-content: flex-start;
-        overflow: visible;
-        gap: 24px;
-        padding: 0;
-    }
-    .deck-card {
-        flex: none;
-        transform: none;
-    }
-    .deck-card + .deck-card {
-        margin-left: 0;
-    }
-    .deck-card:hover,
-    .deck-card:focus-within {
-        transform: none;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
