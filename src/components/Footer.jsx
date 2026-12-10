@@ -8,7 +8,7 @@ const navLinkClass =
 
 const details = [
   { label: "Email", value: "hello@razaurrehman.online", href: "mailto:hello@razaurrehman.online" },
-  { label: "WhatsApp", value: <WhatsAppIcon className="h-4 w-4" />, href: WHATSAPP_URL, ariaLabel: "Chat on WhatsApp" },
+  { label: "WhatsApp", value: <WhatsAppIcon className="h-4 w-4" />, href: WHATSAPP_URL, ariaLabel: "Chat on WhatsApp", iconOnly: true },
   { label: "Availability", value: "Seeking experienced developer roles" },
   { label: "Focus", value: "MERN stack developer" },
 ];
@@ -36,12 +36,16 @@ const Footer = () => {
           </div>
 
           <dl className="border-l border-white/10 pl-5 md:pl-8 font-mono-ui text-[11px] uppercase tracking-wide">
-            {details.map(({ label, value, href, ariaLabel }) => (
+            {details.map(({ label, value, href, ariaLabel, iconOnly }) => (
               <div key={label} className="grid gap-1 border-b border-white/10 py-4 first:pt-0 md:grid-cols-[9rem_1fr] md:items-center md:gap-4">
                 <dt className="leading-5 text-neutral-500">{label}</dt>
                 <dd className="break-words normal-case tracking-normal text-[13px] leading-5 text-[#ffffff]">
                   {href ? (
-                    <a href={href} aria-label={ariaLabel} className="inline-flex h-5 items-center hover:underline">
+                    <a
+                      href={href}
+                      aria-label={ariaLabel}
+                      className={`inline-flex h-8 items-center border border-white/25 transition-colors hover:bg-white hover:text-[#111111] ${iconOnly ? "w-8 justify-center" : "px-3"}`}
+                    >
                       {value}
                     </a>
                   ) : (
