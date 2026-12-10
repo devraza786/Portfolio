@@ -37,11 +37,11 @@ const Footer = () => {
 
           <dl className="border-l border-white/10 pl-5 md:pl-8 font-mono-ui text-[11px] uppercase tracking-wide">
             {details.map(({ label, value, href, ariaLabel }) => (
-              <div key={label} className="grid gap-1 border-b border-white/10 py-4 first:pt-0 md:grid-cols-[9rem_1fr] md:gap-4">
-                <dt className="text-neutral-500">{label}</dt>
-                <dd className="break-words normal-case tracking-normal text-[13px] text-[#ffffff]">
+              <div key={label} className="grid gap-1 border-b border-white/10 py-4 first:pt-0 md:grid-cols-[9rem_1fr] md:items-center md:gap-4">
+                <dt className="leading-5 text-neutral-500">{label}</dt>
+                <dd className="break-words normal-case tracking-normal text-[13px] leading-5 text-[#ffffff]">
                   {href ? (
-                    <a href={href} aria-label={ariaLabel} className="inline-flex items-center hover:underline">
+                    <a href={href} aria-label={ariaLabel} className="inline-flex h-5 items-center hover:underline">
                       {value}
                     </a>
                   ) : (
