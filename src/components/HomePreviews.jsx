@@ -183,7 +183,7 @@ MobileDeck.propTypes = {
 export const WorkPreview = () => (
   <section
     aria-labelledby="work-preview-heading"
-    className="isolate border-t border-black/10 px-6 pt-8 pb-16 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all md:px-14 md:pt-18 md:pb-36"
+    className="isolate border-t border-black/10 px-4 pt-8 pb-16 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair transition-all md:px-14 md:pt-18 md:pb-36"
   >
     <div className="mb-9 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start">
       <div>
@@ -282,7 +282,7 @@ ModelCard.propTypes = {
 export const ServicesPreview = () => (
   <section
     id="services"
-    className="services-section border-t border-[#d9dadd] bg-paper px-6 py-8 dark:border-white/10 dark:bg-[#0f0f10] md:px-14 md:py-18"
+    className="services-section border-t border-[#d9dadd] bg-paper px-4 py-8 dark:border-white/10 dark:bg-[#0f0f10] md:px-14 md:py-18"
   >
     <div className="mb-8 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start md:mb-12">
       <div>
@@ -429,7 +429,7 @@ AboutList.propTypes = {
 };
 
 export const AboutPreview = () => (
-  <section className="px-6 md:px-10 pt-16 pb-16 md:pt-24 md:pb-24 border-t border-black/10">
+  <section className="mt-[3px] px-4 md:px-10 pt-9 pb-9 md:pt-24 md:pb-24 border-t border-black/10">
     <SectionHeader label="§ 04 — About me" title="/about" to="/about" />
     <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.2fr_1fr_1fr]">
       <div className="md:col-span-2 lg:col-span-1">

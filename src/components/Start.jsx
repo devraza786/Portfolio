@@ -159,7 +159,7 @@ const Start = () => {
   return (
     <section
       aria-labelledby="start-heading"
-      className="border-b border-black/10 px-6 py-8 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair md:px-14 md:py-18"
+      className="border-b border-black/10 px-4 py-8 font-grotesk text-base leading-6 text-spec-ink cursor-crosshair md:px-14 md:py-18"
     >
       <div className="mb-9 flex items-end justify-between gap-4 max-[359px]:flex-col max-[359px]:items-start">
         <div>

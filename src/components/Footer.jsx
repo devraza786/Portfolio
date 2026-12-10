@@ -12,7 +12,7 @@ const Footer = () => {
 
   return (
     <footer className="bg-[#111111] text-[#ffffff]">
-      <section id="contact" className="px-6 md:px-10 pt-20 pb-16 md:pt-24 md:pb-20">
+      <section id="contact" className="mt-[-2px] px-4 md:px-10 pt-[25px] pb-[25px] md:pt-24 md:pb-20">
         <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">§ 06 — Initiate contact</p>
         <div className="mt-10 grid gap-12 md:grid-cols-2 md:items-end">
           <div>
