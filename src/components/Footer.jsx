@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { sitemap, socials } from "../utils/Footer";
 
 const details = [
-  { label: "Email", value: "dev.razaurrehaman@gmail.com", href: "mailto:dev.razaurrehaman@gmail.com" },
+  { label: "Email", value: "hello@razaurrehman.online", href: "mailto:hello@razaurrehman.online" },
   { label: "Availability", value: "Seeking experienced developer roles" },
   { label: "Focus", value: "MERN stack developer" },
 ];
