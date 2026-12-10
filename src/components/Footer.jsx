@@ -29,11 +29,11 @@ const Footer = () => {
             </Link>
           </div>
 
-          <dl className="border-l border-white/10 pl-8 font-mono-ui text-[11px] uppercase tracking-wide">
+          <dl className="border-l border-white/10 pl-5 md:pl-8 font-mono-ui text-[11px] uppercase tracking-wide">
             {details.map(({ label, value, href }) => (
-              <div key={label} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-white/10 py-4 first:pt-0">
+              <div key={label} className="grid gap-1 border-b border-white/10 py-4 first:pt-0 md:grid-cols-[9rem_1fr] md:gap-4">
                 <dt className="text-neutral-500">{label}</dt>
-                <dd className="normal-case tracking-normal text-[13px] text-[#ffffff]">
+                <dd className="break-words normal-case tracking-normal text-[13px] text-[#ffffff]">
                   {href ? (
                     <a href={href} className="hover:underline">
                       {value}

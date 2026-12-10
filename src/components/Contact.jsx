@@ -104,10 +104,10 @@ const Contact = () => {
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
-                  className="group flex items-center justify-between gap-4 py-4 font-grotesk text-[17px] hover:text-spec-blue"
+                  className="group flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-4 font-grotesk text-[17px] hover:text-spec-blue"
                 >
                   <span>{label}</span>
-                  <span className="font-mono-ui text-[12px] text-neutral-500 group-hover:text-spec-blue">
+                  <span className="min-w-0 break-words font-mono-ui text-[12px] text-neutral-500 group-hover:text-spec-blue">
                     {value} ↗
                   </span>
                 </a>
