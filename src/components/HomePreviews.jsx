@@ -185,6 +185,8 @@ MobileDeck.propTypes = {
   projects: PropTypes.arrayOf(projectShape).isRequired,
 };
 
+const featuredProjects = works.slice(-deckPose.length).reverse();
+
 export const WorkPreview = () => (
   <section
     aria-labelledby="work-preview-heading"
@@ -207,12 +209,12 @@ export const WorkPreview = () => (
     <div className="mt-4 md:mt-10">
       <div className="hidden md:block">
         <div className="featured-deck">
-          {works.slice(0, deckPose.length).map((project, i) => (
+          {featuredProjects.map((project, i) => (
             <DeckCard key={project.title} project={project} index={i} />
           ))}
         </div>
       </div>
-      <MobileDeck projects={works.slice(0, deckPose.length)} />
+      <MobileDeck projects={featuredProjects} />
     </div>
   </section>
 );
