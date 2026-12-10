@@ -56,7 +56,7 @@ export const works = [
   { imgSrc: '/images/projects/next-level-land-management.jpg', title: 'Next Level Land Management', tags: ['Web-design', 'Development'], projectLink: 'https://next-level-land-management.vercel.app' },
   { imgSrc: '/images/projects/rozen-detailing.jpg', title: 'Rozen Detailing', tags: ['Web-design', 'Development'], projectLink: 'https://rozen-detailing.vercel.app' },
   { imgSrc: '/images/projects/pantera-junk-removal-movers.jpg', title: 'Pantera Junk Removal & Movers', tags: ['Web-design', 'Development'], projectLink: 'https://pantera-junk-removal-movers.vercel.app' },
-  { imgSrc: '/images/projects/jerardo-detailing.jpg', title: 'Jerardo Detailing', tags: ['Web-design', 'Development'], projectLink: 'https://jerardo-detailing-909.vercel.app' },
+  { imgSrc: 'https://cdn.builder.io/api/v1/image/assets%2F71ae8a9a633e426ab4335c54d9678baa%2F25f5b7cd19e4493abaaa1104d942ad73?format=webp&width=800&height=1200', title: 'Jerardo Detailing', tags: ['Web-design', 'Development'], projectLink: 'https://jerardo-detailing-909.vercel.app' },
   { imgSrc: '/images/projects/lassen-lawn-care.jpg', title: 'Lassen Lawn Care', tags: ['Web-design', 'Development'], projectLink: 'https://lassen-lawn-care-jade.vercel.app' },
   { imgSrc: '/images/projects/2-yong-haulers.jpg', title: '2 Yong Haulers', tags: ['Web-design', 'Development'], projectLink: 'https://2-yong-haulers.vercel.app' },
   { imgSrc: '/images/projects/liberty-hauling-junk-removal.jpg', title: 'Liberty Hauling & Junk Removal', tags: ['Web-design', 'Development'], projectLink: 'https://liberty-hauling-junk-removal.vercel.app' },
