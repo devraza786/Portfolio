@@ -48,7 +48,7 @@ export const works = [
   { imgSrc: '/images/projects/space-age-sealants.jpg', title: 'Space Age Sealants LLC', tags: ['Web-design', 'Development'], projectLink: 'https://space-age-sealants-llc.vercel.app' },
   { imgSrc: '/images/projects/haul-clear.jpg', title: 'Haul Clear', tags: ['Web-design', 'Development'], projectLink: 'https://haul-clear.vercel.app' },
   { imgSrc: '/images/projects/nova-land-solutions.jpg', title: 'Nova Land Solutions', tags: ['Web-design', 'Development'], projectLink: 'https://nova-land-solutions.vercel.app/' },
-  { imgSrc: '/images/projects/paws-claws-pet-services.jpg', title: 'Paws & Claws Pet Services', tags: ['Web-design', 'Development'], projectLink: 'https://paws-claws-pet-services.vercel.app' },
+  { imgSrc: 'https://cdn.builder.io/api/v1/image/assets%2F71ae8a9a633e426ab4335c54d9678baa%2F3034d64070e64f8c9accbcf41c0ad3e6?format=webp&width=800&height=1200', title: 'Paws & Claws Pet Services', tags: ['Web-design', 'Development'], projectLink: 'https://paws-claws-pet-services.vercel.app' },
   { imgSrc: '/images/projects/junkfoot-bros.jpg', title: 'Junkfoot Bros', tags: ['Web-design', 'Development'], projectLink: 'https://junkfoot-bros.vercel.app' },
   { imgSrc: '/images/projects/clearpath-property-home-services.jpg', title: 'Clearpath Property Home Services', tags: ['Web-design', 'Development'], projectLink: 'https://clearpath-property-home-services.vercel.app' },
   { imgSrc: '/images/projects/farrell-son-construction-services.jpg', title: 'Farrell & Son Construction Services', tags: ['Web-design', 'Development'], projectLink: 'https://farrell-son-construction-services-sigma.vercel.app/' },

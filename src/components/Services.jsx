@@ -44,6 +44,14 @@ const Services = () => {
             >
               See projects →
             </Link>
+            <div className="mt-6">
+              <Link
+                to="/contact"
+                className="inline-flex h-10 items-center px-4 bg-spec-blue font-mono-ui text-[11px] uppercase tracking-wide text-white"
+              >
+                Start a project →
+              </Link>
+            </div>
           </div>
         ))}
       </div>
