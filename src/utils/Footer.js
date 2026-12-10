@@ -29,7 +29,13 @@ export const sitemap = [
   }
 ];
 
+import { WHATSAPP_URL } from './whatsapp';
+
 export const socials = [
+  {
+    label: 'WhatsApp',
+    href: WHATSAPP_URL
+  },
   {
     label: 'GitHub',
     href: 'https://github.com/devraza786/'

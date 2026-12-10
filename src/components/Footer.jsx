@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { sitemap, socials } from "../utils/Footer";
+import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "../utils/whatsapp";
 
 const details = [
   { label: "Email", value: "hello@razaurrehman.online", href: "mailto:hello@razaurrehman.online" },
+  { label: "WhatsApp", value: WHATSAPP_DISPLAY, href: WHATSAPP_URL },
   { label: "Availability", value: "Seeking experienced developer roles" },
   { label: "Focus", value: "MERN stack developer" },
 ];

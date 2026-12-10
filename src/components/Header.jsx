@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
-
-const WHATSAPP_NUMBER = "923470120960";
-const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}`;
+import { WHATSAPP_URL } from "../utils/whatsapp";
 
 const Header = () => {
   const [navOpen, setNavOpen] = useState(false);
@@ -26,7 +24,7 @@ const Header = () => {
       <Navbar navOpen={navOpen} onNavigate={() => setNavOpen(false)} />
 
       <a
-        href={whatsappUrl}
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="ml-auto flex items-center gap-1.5 pr-4 md:pr-6 font-mono-ui text-[11px] uppercase tracking-wide font-medium text-spec-green hover:underline"

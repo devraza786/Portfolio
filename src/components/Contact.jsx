@@ -3,9 +3,11 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import DownloadCv from "./DownloadCv";
+import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "../utils/whatsapp";
 
 const channels = [
   { label: "Email", value: "hello@razaurrehman.online", href: "mailto:hello@razaurrehman.online" },
+  { label: "WhatsApp", value: WHATSAPP_DISPLAY, href: WHATSAPP_URL },
   { label: "GitHub", value: "github.com/devraza786", href: "https://github.com/devraza786/" },
   { label: "LinkedIn", value: "linkedin.com/in/raza-ur-rehman786", href: "https://www.linkedin.com/in/raza-ur-rehman786" },
 ];
