@@ -1,7 +1,4 @@
 import { useState } from "react";
-import axios from "axios";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import DownloadCv from "./DownloadCv";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { WHATSAPP_URL } from "../utils/whatsapp";
@@ -18,7 +15,19 @@ const timelines = ["ASAP", "1–3 months", "3–6 months", "Just exploring"];
 const stack = ["Next.js", "React.js", "Node.js", "Express.js", "Neon", "TanStack"];
 
 const initialForm = { name: "", email: "", engagement: "", timeline: "", message: "" };
-const EMAIL_PASSKEY = import.meta.env.VITE_EMAIL_PASSKEY;
+
+const buildWhatsAppMessage = ({ name, email, engagement, timeline, message }) =>
+  [
+    "Hello Raza, I would like to discuss a project.",
+    "",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Engagement: ${engagement || "Not specified"}`,
+    `Timeline: ${timeline || "Not specified"}`,
+    "",
+    "Project brief:",
+    message,
+  ].join("\n");
 
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500";
 
@@ -50,44 +59,15 @@ const Chips = ({ label, options, value, onSelect }) => (
 
 const Contact = () => {
   const [form, setForm] = useState(initialForm);
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const updateField = (field) => (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
   const toggleChoice = (field, option) =>
     setForm((prev) => ({ ...prev, [field]: prev[field] === option ? "" : option }));
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!EMAIL_PASSKEY) {
-      toast.warn("Missing VITE_EMAIL_PASSKEY. Add it to your .env and restart the dev server.");
-      return;
-    }
-
-    setIsSubmitting(true);
-    try {
-      const payload = new FormData();
-      payload.append("access_key", EMAIL_PASSKEY);
-      payload.append("name", form.name);
-      payload.append("email", form.email);
-      payload.append("engagement", form.engagement);
-      payload.append("timeline", form.timeline);
-      payload.append("message", form.message);
-
-      const response = await axios.post("https://api.web3forms.com/submit", payload);
-
-      if (response?.data?.success) {
-        toast.success("Message sent successfully!");
-        setForm(initialForm);
-      } else {
-        toast.error(response?.data?.message || "Please enter correct data.");
-      }
-    } catch (error) {
-      const detail = error?.response?.data || error.message || "Unknown error";
-      toast.warn(`Submission failed: ${JSON.stringify(detail)}`);
-    } finally {
-      setIsSubmitting(false);
-    }
+    const text = encodeURIComponent(buildWhatsAppMessage(form));
+    window.open(`${WHATSAPP_URL}?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -201,13 +181,12 @@ const Contact = () => {
           </div>
 
           <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <p className={monoLabel}>Sent over HTTPS. Never shared.</p>
+            <p className={monoLabel}>Opens WhatsApp with your brief pre-filled.</p>
             <button
               type="submit"
-              disabled={isSubmitting}
-              className="h-11 px-6 bg-spec-ink font-mono-ui text-[11px] uppercase tracking-wide text-white transition-opacity disabled:opacity-60"
+              className="h-11 px-6 bg-spec-ink font-mono-ui text-[11px] uppercase tracking-wide text-white"
             >
-              + {isSubmitting ? "Sending…" : "Submit brief"}
+              + Send on WhatsApp
             </button>
           </div>
         </form>
