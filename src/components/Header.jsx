@@ -23,7 +23,7 @@ const Header = () => {
       <Navbar navOpen={navOpen} onNavigate={() => setNavOpen(false)} />
 
       <div className="ml-auto flex items-center gap-1.5 pr-4 md:pr-6 font-mono-ui text-[11px] uppercase tracking-wide font-medium text-spec-green">
-        <span aria-hidden="true">●</span>
+        <span aria-hidden="true" className="animate-pulse motion-reduce:animate-none">●</span>
         <span className="max-sm:hidden">Accepting new work</span>
       </div>
 
