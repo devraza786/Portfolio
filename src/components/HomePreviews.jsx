@@ -359,7 +359,7 @@ const stackColumns = [
 ];
 
 export const StackPreview = () => (
-  <section className="px-6 md:px-10 pt-24 pb-24 border-t border-black/10">
+  <section className="px-4 md:px-10 pt-[30px] pb-[30px] border-t border-black/10">
     <SectionHeader label="§ 05 — Tech stack" title="/stack" to="/stack" />
     <div className="mt-14 grid grid-cols-1 border border-[#d9dadd] bg-white md:grid-cols-4">
       {stackColumns.map(({ title, text, dot, groups }) => (
@@ -471,7 +471,7 @@ export const AboutPreview = () => (
 );
 
 export const ContactPreview = () => (
-  <section className="px-6 md:px-10 pt-24 pb-24 border-t border-black/10">
+  <section className="px-4 md:px-10 pt-[30px] pb-[30px] border-t border-black/10">
     <SectionHeader label="§ 06 — Contact" title="/contact" to="/contact" />
     <div className="mt-14 flex flex-col gap-8 border-t border-black/10 pt-10 md:flex-row md:items-end md:justify-between">
       <p className="font-grotesk text-[32px] leading-tight tracking-[-0.03em] md:text-[44px]">
