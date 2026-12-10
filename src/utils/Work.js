@@ -42,7 +42,7 @@ export const works = [
   { imgSrc: '/images/projects/christmas-cowboys-lighting.jpg', title: 'Christmas Cowboys Lighting', tags: ['Web-design', 'Development'], projectLink: 'https://christmas-cowboys-lighting.vercel.app' },
   { imgSrc: '/images/projects/mikeys-landscaping.jpg', title: 'Mikey\'s Landscaping', tags: ['Web-design', 'Development'], projectLink: 'https://mikey-s-landscaping.vercel.app' },
   { imgSrc: '/images/projects/absolute-handyman.jpg', title: 'Absolute Handyman', tags: ['Web-design', 'Development'], projectLink: 'https://absolute-handyman.vercel.app' },
-  { imgSrc: '/images/projects/marios-construction-and-landscaping.jpg', title: 'Mario\'s Construction and Landscaping', tags: ['Web-design', 'Development'], projectLink: 'https://mario-s-construction-and-landscapin.vercel.app' },
+  { imgSrc: 'https://cdn.builder.io/api/v1/image/assets%2F71ae8a9a633e426ab4335c54d9678baa%2Fbeba032a2ab14cda9ff9bba8a20d9302?format=webp&width=800&height=1200', title: 'Mario\'s Construction and Landscaping', tags: ['Web-design', 'Development'], projectLink: 'https://mario-s-construction-and-landscapin.vercel.app' },
   { imgSrc: '/images/projects/olivelle-cleaning-corp.jpg', title: 'Olivelle Cleaning Corp', tags: ['Web-design', 'Development'], projectLink: 'https://olivelle-cleaning-corp.vercel.app' },
   { imgSrc: '/images/projects/preferred-outdoor-solutions.jpg', title: 'Preferred Outdoor Solutions', tags: ['Web-design', 'Development'], projectLink: 'https://preferred-outdoor-solutions.vercel.app' },
   { imgSrc: '/images/projects/space-age-sealants.jpg', title: 'Space Age Sealants LLC', tags: ['Web-design', 'Development'], projectLink: 'https://space-age-sealants-llc.vercel.app' },
