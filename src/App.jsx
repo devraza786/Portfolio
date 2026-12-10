@@ -23,6 +23,7 @@ import Seo from "./components/Seo"
 import Privacy from "./components/Privacy"
 import NotFound from "./components/NotFound"
 import { AboutPreview, ContactPreview, ServicesPreview, StackPreview, WorkPreview } from "./components/HomePreviews"
+import { prefersReducedMotion, useRouteTransition } from "./utils/useRouteTransition"
 
 const Home = () => (
   <>
@@ -51,10 +52,8 @@ const ScrollManager = () => {
   return null;
 };
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 const App = () => {
-  const { pathname } = useLocation();
+  const { routeLocation, exiting } = useRouteTransition();
 
   useGSAP(() => {
     const elements = gsap.utils.toArray('.reveal-up');
@@ -90,8 +89,8 @@ const App = () => {
       <Seo />
       <main>
         <ToastContainer />
-        <div key={pathname} className="route-view">
-          <Routes>
+        <div key={routeLocation.pathname} className={exiting ? "route-exit" : "route-enter"}>
+          <Routes location={routeLocation}>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
             <Route path="/stack" element={<Skill />} />
