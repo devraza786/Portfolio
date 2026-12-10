@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { services } from "../utils/Services";
+import ModelCard from "./ModelCard";
+import { getModelAccent } from "../utils/modelPalette";
 
 const Services = () => {
   return (
@@ -25,26 +27,16 @@ const Services = () => {
         </div>
       </div>
 
-      <div className="mt-16 grid md:grid-cols-2 border-t border-l border-black/10">
+      <div className="mt-16 grid grid-cols-1 border border-[#d9dadd] bg-white dark:border-white/10 md:grid-cols-2">
         {services.map(({ title, desc, items }, i) => (
-          <div key={title} className="p-8 md:p-10 border-r border-b border-black/10">
-            <p className="font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500">[ 0{i + 1} ]</p>
-            <h3 className="mt-4 font-grotesk text-[28px] font-medium tracking-[-0.03em]">{title}</h3>
-            <p className="mt-3 max-w-[48ch] text-[14px] leading-relaxed text-neutral-700">{desc}</p>
-            <ul className="mt-6 font-mono-ui text-[12px] text-neutral-700">
-              {items.map((item) => (
-                <li key={item} className="py-1">
-                  — {item}
-                </li>
-              ))}
-            </ul>
-            <Link
-              to="/work"
-              className="mt-6 inline-block font-mono-ui text-[11px] uppercase tracking-wide text-spec-blue hover:underline"
-            >
-              See projects →
-            </Link>
-            <div className="mt-6">
+          <ModelCard key={title} title={title} desc={desc} items={items} index={i}>
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link
+                to="/work"
+                className={`font-mono-ui text-[11px] tracking-[0.02em] underline ${getModelAccent(i)}`}
+              >
+                See projects →
+              </Link>
               <Link
                 to="/contact"
                 className="inline-flex h-10 items-center px-4 bg-spec-blue font-mono-ui text-[11px] uppercase tracking-wide text-white"
@@ -52,7 +44,7 @@ const Services = () => {
                 Start a project →
               </Link>
             </div>
-          </div>
+          </ModelCard>
         ))}
       </div>
     </div>

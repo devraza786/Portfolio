@@ -1,11 +1,13 @@
 import PropTypes from "prop-types";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { works } from "../utils/Work";
 import { services } from "../utils/Services";
 import { stackGroups } from "../utils/Stack";
 import { aboutExperience, aboutStats, milestones } from "../utils/Journey";
 import { ProjectMonogram } from "./ProjectCard";
+import ModelCard from "./ModelCard";
+import { getModelAccent } from "../utils/modelPalette";
 
 const monoLabel = "font-mono-ui text-[11px] uppercase tracking-wide text-neutral-500";
 
@@ -219,74 +221,6 @@ export const WorkPreview = () => (
   </section>
 );
 
-const modelFills = [
-  "var(--color-blue-soft)",
-  "var(--color-green-soft)",
-  "var(--color-orange-soft)",
-  "var(--color-magenta-soft)",
-];
-
-const modelAccents = ["text-spec-blue", "text-spec-green", "text-spec-orange", "text-ink"];
-
-const ModelCard = ({ title, desc, items, index }) => {
-  const ref = useRef(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio >= 0.99) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 1 },
-    );
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const paletteIndex = index % modelFills.length;
-  const accent = modelAccents[paletteIndex];
-
-  return (
-    <div
-      ref={ref}
-      className={`model-card p-5 md:p-8 ${inView ? "is-in" : ""}`}
-      style={{ "--fill": modelFills[paletteIndex], "--in-delay": `${(index % 2) * 110}ms` }}
-    >
-      <span className={`font-mono-ui text-[11px] font-semibold uppercase tracking-wide ${accent}`}>
-        MODEL.0{index + 1}
-      </span>
-      <h3 className="mt-3.5 m-0 font-grotesk text-[22px] leading-[1.2] font-medium tracking-[-0.015em] md:text-[30px] md:leading-[1.1]">
-        {title}
-      </h3>
-      <p className="mt-2.5 text-[14px] leading-[1.55] text-ink/75">{desc}</p>
-      <div className="mt-5 border-t border-[#d9dadd] pt-4 dark:border-white/10">
-        {items.map((item) => (
-          <div key={item} className="mb-1.5 flex gap-2.5 font-mono-ui text-[11px] tracking-[0.02em]">
-            <span className={accent}>›</span>
-            <span>{item}</span>
-          </div>
-        ))}
-      </div>
-      <Link
-        to="/services"
-        className={`mt-4 inline-block font-mono-ui text-[11px] tracking-[0.02em] underline ${accent}`}
-      >
-        {title.toUpperCase()} →
-      </Link>
-    </div>
-  );
-};
-
-ModelCard.propTypes = {
-  title: PropTypes.string.isRequired,
-  desc: PropTypes.string.isRequired,
-  items: PropTypes.arrayOf(PropTypes.string).isRequired,
-  index: PropTypes.number.isRequired,
-};
-
 export const ServicesPreview = () => (
   <section
     id="services"
@@ -327,13 +261,14 @@ export const ServicesPreview = () => (
     </div>
     <div className="grid grid-cols-1 border border-[#d9dadd] bg-white dark:border-white/10 md:grid-cols-2">
       {services.map((service, i) => (
-        <ModelCard
-          key={service.title}
-          title={service.title}
-          desc={service.desc}
-          items={service.items}
-          index={i}
-        />
+        <ModelCard key={service.title} title={service.title} desc={service.desc} items={service.items} index={i}>
+          <Link
+            to="/services"
+            className={`mt-4 inline-block font-mono-ui text-[11px] tracking-[0.02em] underline ${getModelAccent(i)}`}
+          >
+            {service.title.toUpperCase()} →
+          </Link>
+        </ModelCard>
       ))}
     </div>
   </section>
